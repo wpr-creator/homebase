@@ -374,6 +374,8 @@ body {
 
 .detention-note{margin-top:18px;font-size:14px;line-height:1.5;color:var(--muted)}.detention-note a{color:var(--navy-dark);text-decoration:underline;text-underline-offset:3px}
 @media(min-width:701px) and (max-width:1000px){.detention-note{grid-column:1/-1}}
+
+#free-tardy-names .tardy-detail{display:block;font:400 14px/1.5 "Public Sans",Arial,sans-serif;color:var(--muted);margin:2px 0 8px}
 </style>
 <style>
 :root{--paper:#ffffff;--ink:#102946;--line:#d8e1ec;--muted:#526174}
@@ -470,7 +472,12 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
       </section>
       <section class="detention-type" aria-labelledby="free-tardy-title">
         <h3 id="free-tardy-title">Free Tardy of the Month Used</h3>
-        <ul class="detention-names" id="free-tardy-names" aria-label="Students who have used their free tardy this month"></ul>
+        <ul class="detention-names" id="free-tardy-names" aria-label="Students who have used their free tardy this month">
+          <li>Amin <span class="tardy-detail">Dec. 2, Period 1B</span></li>
+          <li>Eliana <span class="tardy-detail">Dec. 3, Period 1A</span></li>
+          <li>Yvan <span class="tardy-detail">Dec. 8, Period 3B</span></li>
+          <li>Darla <span class="tardy-detail">Dec. 9, Period 1A</span></li>
+        </ul>
       </section>
     </aside>
 </div></section>
