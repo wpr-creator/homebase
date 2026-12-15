@@ -770,15 +770,22 @@
         padding: 8px;
         font-size: 15px;
       }
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
       #menu div {
         position: absolute;
         right: 0;
-        top: 100%;
+        bottom: 100%;
         z-index: 5;
         background: white;
-        padding: 12px;
-        width: 230px;
-        box-shadow: 0 10px 36px #153e3626;
+        padding: 10px;
+        width: min(240px, 85vw);
+        max-height: 65vh;
+        overflow: auto;
+        box-shadow: 0 8px 24px #153e3626;
         border: 1px solid var(--line);
         border-radius: 14px;
         display: grid;
@@ -972,7 +979,7 @@
       }
       @media (max-width: 520px) {
         header .brand {
-          font-size: 0 !important;
+          font-size: 18px;
         }
         header .brand i {
           font-size: 18px;
@@ -1459,26 +1466,24 @@
   <body>
     <header>
       <a class="brand" href="#home"><i>Ch</i> Chemistry Studio</a>
-      <nav aria-label="Study">
-        <a href="#home">My plan</a><a href="#skills">Topics</a>
-        <details id="menu">
-          <summary>More</summary>
-          <div>
-            <a id="miss" href="#missed">Retry</a><a href="#book">My work</a
-            ><a href="#info">Final &amp; milestones</a>
-            <a href="#focus">20 practice questions</a
-            ><a href="#mix">12 mixed questions</a
-            ><a href="#test">Practice test · 20</a
-            ><a href="#exam">Expert Test · 40</a><a href="#write">Writing</a
-            ><a href="#words">Glossary</a
-            ><button id="sound" type="button">Sound on</button>
-          </div>
-        </details>
-      </nav>
     </header>
     <div id="warn" role="status"></div>
     <main tabindex="-1"></main>
-    <footer><a href="../">← Homebase</a></footer>
+    <footer>
+      <a href="../">← Homebase</a>
+      <details id="menu">
+        <summary>Study tools</summary>
+        <div>
+          <a id="miss" href="#missed">Retry</a>
+          <a href="#book">My work</a>
+          <a href="#words">Glossary</a>
+          <a href="#write">Writing</a>
+          <a href="#mix">Mixed practice</a>
+          <a href="#info">Final &amp; milestones</a>
+          <button id="sound" type="button">Sound on</button>
+        </div>
+      </details>
+    </footer>
     <div id="print"></div>
     <script>
       "use strict";
