@@ -1292,24 +1292,53 @@
           font-size: 14px;
         }
       }
-      .classReview {
-        padding: 18px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .classReview h2 {
-        font-size: clamp(23px, 3vw, 30px);
-        margin: 0;
-      }
       .classReview .links {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px 24px;
-        margin: 6px 0;
+        align-items: center;
+        gap: 12px 22px;
         font-weight: 650;
       }
-      .classReview p {
+      .classReview .links a:first-child {
+        background: var(--lime);
+        color: var(--ink);
+        padding: 11px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+      }
+      .classReview .links a:hover {
+        text-decoration: underline;
+      }
+      .classReview .links a:focus-visible {
+        outline: 3px solid white;
+        outline-offset: 4px;
+      }
+      .homePractice {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        padding: 14px 2% 24px;
+      }
+      .homePractice div {
+        flex: 1 1 360px;
+      }
+      .homePractice h2 {
+        margin: 4px 0;
+        font-size: 30px;
+      }
+      .homePractice p {
         margin: 0;
         font-size: 16px;
+      }
+      @media (max-width: 680px) {
+        .classReview .links {
+          display: grid;
+          justify-items: start;
+        }
+        .hero.classReview svg {
+          display: none;
+        }
       }
       .testRoute {
         display: flex;
@@ -5864,16 +5893,17 @@
           : exam
             ? "Resume the full practice test"
             : "Try the full practice test";
-        main.innerHTML = `<section class="classReview" aria-labelledby="wardHeading">
- <h2 id="wardHeading">Start with Mr. Ward’s materials</h2>
+        main.innerHTML = `<section class="hero start classReview" aria-labelledby="wardHeading"><div>
+ <small>Start here · Chemistry · Fall 2026</small>
+ <h1 id="wardHeading">Mr. Ward’s<br><em>final review</em></h1>
+ <p>Start with Mr. Ward’s study guide and follow his directions for the final. Use his class site to review a topic, then try his practice exam.</p>
  <div class="links">
  <a href="https://drive.google.com/file/d/1RpiCH8PiDwKbOwUR4PhOL_Ip00YOxkJH/view">Study guide ↗</a>
  <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Semester 1 site ↗</a>
  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDry6Db-8s6Couj3OUHJlGo700vlZXo9jd5g6bWxC8jVz4-g/viewform">Practice exam ↗</a>
  </div>
- <p>Follow Mr. Ward’s directions for the final. I made Chemistry Studio for our Homebase students who’d like a little extra practice. — Mr. Rogers</p>
- </section>
- <section class="hero start"><div><small>O’Farrell · Semester 1 · 2026</small><h1>Chemistry<br><em>final prep.</em></h1><p>${message}</p><a class="btn go" href="#${dest}">${action}</a></div>${art}</section>
+</div>${art}</section>
+ <section class="homePractice"><div><small>Optional Homebase practice</small><h2>Chemistry Studio</h2><p>${message}</p></div><a class="btn go" href="#${dest}">${action === "Begin here →" ? "Try a set →" : action}</a></section>
  <a class="testRoute" href="#test"><div><small>${exam?.finished ? "Your results" : exam ? "Pick up where you left off" : "Feeling confident?"}</small><strong>${test}</strong><span>${exam?.finished ? exam.items.filter((x) => x.ok).length + " of 20 correct" : exam ? exam.items.filter((x) => x.x).length + " of 20 answered" : "20 multiple-choice questions · Score at the end"}</span></div><svg aria-hidden="true" viewBox="0 0 80 60"><path d="M6 30H72M47 5L72 30L47 55" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  ${state.miss.length || state.focusFinished || exam?.finished ? '<p class="followup">' + (state.miss.length ? '<a href="#missed">Retry missed questions (' + state.miss.length + ") →</a>" : '<a href="#write">Practice two written responses on paper →</a>') + "</p>" : ""}
  <section class="studyTopics" aria-labelledby="studyHeading"><h2 id="studyHeading">Study by topic</h2>${topicList()}<p><a href="#extra">Heating curves and candle combustion →</a></p></section>
