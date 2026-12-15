@@ -1293,10 +1293,8 @@
       <a href="../">← Mr. Rogers’ Homebase</a> · O’Farrell Charter School ·
       December 2026
       <p>
-        Progress, sketches and writing stay in this browser profile on this
-        device. Nothing syncs or goes to a teacher. Anyone using this profile
-        can see your work. Use My work to copy, print or clear it before leaving
-        a shared device.
+        Progress and sketches stay in this browser. Nothing syncs or goes to
+        your teacher. On a shared device, clear your work under More → My work.
       </p>
     </footer>
     <div id="print"></div>
@@ -1377,7 +1375,7 @@
           "Safety & labels",
           "You spot a chipped flask. What happens before anyone pours?",
           "Read the procedure and labels. Put on goggles and required PPE, secure hair and clothing, and check glassware. Locate the eyewash and shower. Keep food and drinks outside.",
-          "A crack can spread when heated. Set the flask aside, alert your teacher and request a replacement. For a spill, injury or break, stop, warn others and tell the teacher immediately. Keep clear and follow directions.",
+          "A crack can spread when heated. Leave the flask where it is, tell your teacher and request a replacement. For a spill, injury or break, stop, warn others and tell the teacher immediately. Keep clear and follow directions.",
           "Why does an oxidizer need special care around a flame?",
           "An oxidizer can intensify a fire even if it is not itself the fuel.",
           3,
@@ -1397,12 +1395,12 @@
           "A capital letter starts a new symbol. Co is cobalt. CO contains carbon and oxygen. A group runs down a column and a period runs across a row. Atomic number counts protons.",
           "In 2Ca(NO₃)₂, each unit has one Ca and two nitrate groups. Multiply every count by two for 2 Ca, 4 N and 12 O.",
           "What changes when you put a 3 before H₂O instead of changing the 2?",
-          "A coefficient counts whole molecules. A subscript changes the composition of each molecule.",
+          "3H₂O counts three water molecules. Changing the subscript on H changes the number of hydrogen atoms in each molecule.",
           9,
         ],
         [
           "Atoms, ions & isotopes",
-          "Which particle can you change without changing the element?",
+          "Which changes make an isotope or an ion while keeping the same element?",
           "Protons (+) identify the element. Neutrons (0) join them in the nucleus. Electrons (−) occupy the cloud. Mass number = p + n. Charge = p − e.",
           "²⁷₁₃Al³⁺ has 13 protons, 27 − 13 = 14 neutrons and 13 − 3 = 10 electrons. For a sample with 75% at 10 amu and 25% at 12 amu, use 0.75 × 10 + 0.25 × 12 = 10.5 amu.",
           "How could two atoms have the same identity but different masses?",
@@ -1412,7 +1410,7 @@
         [
           "Light & spectra",
           "Can one bright line identify a sample?",
-          "Energy absorbed can lift an electron above its ground state. When it drops, a photon carries away the difference. A bigger drop means higher energy and a shorter wavelength.",
+          "Energy absorbed can lift an electron above its ground state. When it drops and emits light, the photon carries away the energy difference. A bigger drop means higher energy and a shorter wavelength.",
           "A 410 nm photon carries more energy than a 590 nm photon. A spectroscope separates lines by wavelength. If both references include 410 nm, look for additional matches.",
           "Why is a Bohr level drawing useful but incomplete?",
           "It shows discrete energies. The quantum model uses orbitals, regions of high probability, instead of exact paths.",
@@ -1448,10 +1446,10 @@
         [
           "Energy & reactivity",
           "Remove, gain or share an electron?",
-          "First ionization energy removes one electron from a neutral gas atom. Electron affinity is the energy change on gaining one. Electronegativity measures pull on shared electrons.",
+          "First ionization energy is the energy required to remove one electron from a neutral gaseous atom. Electron affinity is the energy change on gaining one. Electronegativity measures pull on shared electrons.",
           "Ionization energy and electronegativity generally rise toward the upper right among main-group elements with defined values. Fluorine pulls hardest in bonds. Measured data win over arrows. Mg requires more removal energy than Al because Al loses a higher-energy 3p electron.",
           "Why does Group 1 become more reactive going down while halogens generally become less reactive?",
-          "Shielding and distance ease electron loss for alkali metals but weaken attraction for an incoming electron in halogens.",
+          "Down group 1, shielding and distance make the outer electron easier to lose. Down group 17, the halogens generally become weaker oxidizing agents. Reactivity depends on the whole reaction.",
           1,
         ],
         [
@@ -1477,7 +1475,7 @@
           "How many ions make the smallest neutral group?",
           "Write the positive ion first. Balance charges in the smallest whole numbers. Keep polyatomic ions intact. Use -ide for single-atom anions and preserve group names.",
           "FeCl₃ has three chloride ions totaling −3. One Fe must be +3, so iron(III) chloride. In Mg(NO₃)₂ the outside 2 doubles the entire nitrate group.",
-          "Why is Ca₂O₂ reduced to CaO but Ca(NO₃)₂ keeps the 2?",
+          "Why do Ca²⁺ and O²⁻ combine in a 1 to 1 ratio, while Ca²⁺ and NO₃⁻ combine in a 1 to 2 ratio?",
           "One calcium balances one oxide. Two separate nitrate ions are needed to balance one calcium ion.",
           2,
         ],
@@ -2102,7 +2100,7 @@
                       (b === (a === 2 ? 1 : 2) ? "Right. " : "Reconsider. ") +
                         (a === 1
                           ? "The 3p electron on Al is easier to remove."
-                          : "The lower atom has an extra shell."),
+                          : "The atom farther down group 1 has an extra occupied shell."),
                     ),
             );
             break;
@@ -2277,7 +2275,7 @@
           "A label shows " + x.toLowerCase() + ". Which warning fits?",
           risks[j],
           risks.slice(j + 1).concat(risks),
-          "The extra circle, the location of a splash or the shape inside the diamond matters.",
+          "Look at the symbol inside the diamond. A circle under a flame changes the warning.",
           x +
             " signals " +
             risks[j].toLowerCase() +
@@ -2441,7 +2439,7 @@
             " electrons). Use ordinary digits like 1s2.",
           full.join(" "),
           "Fill 1s, 2s, 2p, 3s, 3p, 4s with capacities 2, 2, 6, 2, 6, 2.",
-          "Read the exponents as counts. " +
+          "Read the superscripts as electron counts. " +
             full.join(" + ") +
             " accounts for " +
             z +
@@ -2474,7 +2472,7 @@
           "Count valence electrons in " + full.join(" ") + ".",
           val(z),
           "Which leading number is highest?",
-          "Add exponents belonging to level " +
+          "Add the superscripts belonging to level " +
             full.at(-1)[0] +
             ". The inner levels are core electrons.",
         );
@@ -2662,7 +2660,7 @@
       for (let [j, q, a, h, s] of [
         [
           8,
-          "Removal of an electron from a neutral gas atom",
+          "Energy required to remove the first electron from a neutral gaseous atom",
           "First ionization energy",
           "Energy is put in.",
           "Removal creates a cation.",
@@ -2683,7 +2681,7 @@
         ],
         [
           8,
-          "A solid forms in a solution",
+          "A reaction in solution produces an insoluble solid",
           "Precipitate",
           "Look for a new solid.",
           "A solid from solution shows limited solubility under those conditions.",
@@ -2743,11 +2741,11 @@
       );
       choice(
         8,
-        "Which is generally the more reactive halogen?",
+        "Which halogen attracts a shared electron pair most strongly in a bond?",
         "F",
         ["Cl", "Br", "I"],
-        "Compare the pull on an incoming electron.",
-        "Fluorine is the smallest of these halogens, with little shielding.",
+        "Look for the highest electronegativity in group 17.",
+        "Fluorine has the highest electronegativity. Electron affinity describes a separate change when a gaseous atom gains an electron.",
       );
       for (let [x, a] of [
         ["Na", 1],
@@ -2763,7 +2761,7 @@
       ])
         add(
           9,
-          "Predict the usual ion charge of " +
+          "Predict the usual monatomic ion charge of " +
             x +
             ". Use a signed number like +2 or -1.",
           a > 0 ? "+" + a : a,
@@ -2801,7 +2799,7 @@
       ])
         choice(
           10,
-          "What explains electrical behavior in " + x + "?",
+          "What explains electrical conductivity in " + x + "?",
           a,
           [
             "Mobile ions",
@@ -3007,7 +3005,7 @@
         ],
         [
           "Use a fingerprint of light",
-          "An electron absorbs energy to go up. It releases a photon on the way down. Larger drops mean shorter wavelengths.",
+          "An electron absorbs energy to move up. When it emits light on the way down, the photon carries away that energy difference. Larger drops mean shorter wavelengths.",
           "Cross out wavelengths that both samples share. Match at least two distinctive lines and check the whole pattern.",
           "Which has more energy, a 430 nm photon or a 620 nm photon? Include nm.",
           "430 nm",
@@ -3323,7 +3321,7 @@
         );
       mc(
         13,
-        "Which drawing gives both N atoms an octet using 10 electrons?",
+        "Which Lewis structure gives both N atoms an octet using 10 electrons?",
         "Triple bond, one lone pair per atom",
         [
           "Double bond, two lone pairs per atom",
@@ -3445,7 +3443,7 @@
         ],
         [
           3,
-          "A neutral atom gains one proton in its nucleus. What must change?",
+          "Two nuclei differ by one proton. What must be different?",
           "Element identity",
           ["Number of neutrons", "Number of electrons", "Electron spin"],
           "Which count gives atomic number?",
@@ -3661,7 +3659,7 @@
               n: items.filter((x) => unit(bank[x.id].t) === j && x.ok).length,
             }))
             .sort((a, b) => a.n - b.n);
-          main.innerHTML = `<div class="work"><small>Practice results · multiple choice</small><h1>${items.filter((x) => x.ok).length} / 40</h1><p>Writing is separate. Use two prompts to finish your rehearsal.</p>${scores.map(({ u, j, n }) => '<div class="line"><b>' + u + "</b> " + themes[j] + "<span>" + n + "/10</span></div>").join("")}<p>${scores[0].n < 10 ? "Start with " + scores[0].u + ". Open a missed question, compare your setup, then retry on paper." : "Ready to explain your reasoning? Choose two written prompts."}</p><div class="row">${state.miss.length ? '<a class="btn go" href="#missed">Retry misses →</a>' : '<a class="btn go" href="#write">Write two responses →</a>'}<button id="fresh">New test</button></div><h2>Check your work</h2>${items
+          main.innerHTML = `<div class="work"><small>Practice results · multiple choice</small><h1>${items.filter((x) => x.ok).length} / 40</h1><p>Practice two written responses on paper after reviewing your answers.</p>${scores.map(({ u, j, n }) => '<div class="line"><b>' + u + "</b> " + themes[j] + "<span>" + n + "/10</span></div>").join("")}<p>${scores[0].n < 10 ? "Start with " + scores[0].u + ". Open a missed question, compare your setup, then retry on paper." : "Ready to explain your reasoning? Choose two written prompts."}</p><div class="row">${state.miss.length ? '<a class="btn go" href="#missed">Try again →</a>' : '<a class="btn go" href="#write">Write two responses →</a>'}<button id="fresh">New test</button></div><h2>Check your work</h2>${items
             .map(({ id, x, ok }, j) => {
               let q = bank[id];
               return (
@@ -3761,32 +3759,18 @@
         writingTopics = [1, 4, 3, 5, 6, 7, 8, 7, 6, 9, 10, 12];
       const prompts = [
         "Describe how to measure 13.5 mL of water and 4.5 g of salt without including the container.",
-        "Two references share a 470 nm line. Explain how light forms and how to decide between them.",
-        "An atom has 12 protons and 14 neutrons. Explain its identity, particle counts and why the tile mass may differ.",
-        "Use nitrogen (7 electrons) to connect filling order with row and outer count.",
-        "Compare electrical behavior in copper, germanium and sulfur.",
+        "An unknown gas and two reference gases share a 470 nm line. Explain how the light forms and what else you would check to identify the gas.",
+        "A neutral atom has 12 protons and 14 neutrons. Explain its identity, particle counts and why the tile mass may differ.",
+        "Write the electron configuration of neutral nitrogen (7 electrons). Explain the filling order, period and number of valence electrons.",
+        "Classify copper, germanium and sulfur. Compare how well each conducts electricity.",
         "Compare the energy needed to remove one electron from Na and Cl using their shared period.",
         "Explain why Na and Rb form similar ions but react differently.",
         "Explain the size of Mg compared with Ca and Cl using two different trends.",
         "Use the position of calcium to predict a property and an ion.",
         "Track electrons from magnesium to fluorine and justify the resulting formula and name.",
-        "Compare KCl, nitrogen gas and aluminum. Explain why one conducts when solid.",
+        "Compare the bonding and valence electrons in solid KCl, nitrogen gas and solid aluminum. Which conducts electricity, and why?",
         "Compare sharing and charge distribution in Cl–Cl and H–Cl.",
       ];
-      const field = (id, title) =>
-        "<label>" +
-        title +
-        '<textarea data-note="' +
-        id +
-        '">' +
-        esc(state.notes[id]) +
-        "</textarea></label>";
-      document.addEventListener("input", (e) => {
-        if (e.target.dataset.note) {
-          state.notes[e.target.dataset.note] = e.target.value;
-          save();
-        }
-      });
       const topLink = (i) => '<a href="#t' + i + '">' + topics[i][0] + "</a>";
       const stat = (i) => {
         let attempts = state.log.filter(
@@ -3969,7 +3953,7 @@
         return new Set(state.solo[i] || []).size;
       }
       function roadmap() {
-        return `<details><summary>My milestones · what counts?</summary><p>Finish the steps in a model to earn a guided skill. Get two different practice problems right on the first try without opening help to earn an independent skill. These are practice milestones, not a predicted exam grade.</p>${units
+        return `<details><summary>My milestones · what counts?</summary><p>Guided means you finished all three steps. Independent means you answered two different questions correctly on the first try without hints.</p>${units
           .map((u, j) => {
             let ts = topics.map((_, i) => i).filter((i) => unit(i) === j);
             return (
@@ -3999,8 +3983,8 @@
         if (wasMissed) {
           state.repaired[q.id] = true;
           box.innerHTML = banner(
-            "Correction made",
-            "Cover the solution. Explain what you changed, then try a fresh problem.",
+            "You got it",
+            "Can you explain what you changed?",
           );
           cue(1);
           return;
@@ -4016,8 +4000,8 @@
           state.solo[i] = [...new Set([...(state.solo[i] || []), q.id])];
           if (prev < 2 && independent(i) === 2) {
             box.innerHTML = banner(
-              "Independent skill · " + topics[i][0],
-              'Two different problems, first try, without hints. <a href="#write">Explain a related idea in writing →</a>',
+              "Solved on your own · " + topics[i][0],
+              "You answered two different questions on your first try without hints.",
             );
             cue(2);
             return;
@@ -4184,8 +4168,8 @@
             "O",
             "H",
             [
-              [82, 161],
-              [278, 161],
+              [91, 168],
+              [269, 168],
             ],
           ],
           [
@@ -4544,7 +4528,7 @@
               ["Unknown", sign ? a : b],
             ]);
             step(
-              "Which line is shared by both references? Include nm.",
+              "Which wavelength appears in both references? Include nm.",
               x + " nm",
               "Compare the leftmost marks.",
               "A shared wavelength cannot distinguish these samples.",
@@ -4757,7 +4741,7 @@
             step(
               "What charge is left on " + x + "? Write the sign first.",
               "+" + n,
-              "Electrons are negative. Losing them leaves more protons.",
+              "Electrons are negative. Losing them leaves more protons than electrons.",
               "The nucleus stays unchanged. Losing " +
                 n +
                 " electrons leaves a +" +
@@ -4980,7 +4964,7 @@
         if (!s) {
           host.innerHTML =
             banner(
-              "Guided skill · " + topics[i][0],
+              "Finished · " + topics[i][0],
               "You finished all three steps. Now try two different questions without hints.",
             ) +
             '<div class="row"><a class="btn go" href="#p' +
@@ -5149,7 +5133,7 @@
             "<b>Correct.</b> " +
             s.s +
             '<p><button id="advance">' +
-            (k === 2 ? "See milestone →" : "Next step →") +
+            (k === 2 ? "Finish →" : "Next step →") +
             "</button></p>";
           $("#advance").onclick = () => guide(i, true);
           $("#advance").focus();
@@ -5610,8 +5594,8 @@
             solved[j] = true;
             if (solved.every(Boolean)) {
               $("#bonus").innerHTML = banner(
-                "Evidence check complete",
-                "A plateau changes the phase. Combustion changes the substances. Explain why both conserve mass.",
+                "Both correct",
+                "Melting changes the state. Burning forms new substances. Where do the atoms go in each case?",
               );
               cue(2);
             } else cue(1);
@@ -5682,42 +5666,6 @@
           if (ok) finish(1);
         };
       }
-      function vocabTrack(el, id) {
-        let strip = el.querySelector(".pairbar"),
-          areas = [...el.querySelectorAll("textarea")];
-        function update() {
-          let text = areas
-            .map((a) => a.value)
-            .join(" ")
-            .toLowerCase()
-            .replaceAll("’", "'");
-          strip.innerHTML = terms[id]
-            .split(", ")
-            .map((t) => {
-              let used = t
-                .toLowerCase()
-                .replaceAll("’", "'")
-                .split(" or ")
-                .some((word) =>
-                  new RegExp(
-                    "(^|[^a-z])" + word + "(?:s|es)?(?=$|[^a-z])",
-                  ).test(text),
-                );
-              return (
-                '<span class="' +
-                (used ? "used" : "") +
-                '">' +
-                (used ? "✓ " : "") +
-                t +
-                "</span>"
-              );
-            })
-            .join("");
-        }
-        areas.forEach((a) => a.addEventListener("input", update));
-        update();
-      }
-
       function nextMove() {
         let d = state.decks.focus,
           remaining = state.miss.length,
@@ -5764,7 +5712,7 @@
       function home() {
         const [dest, message, action, step] = nextMove();
         main.innerHTML = `<section class="hero start"><div><small>O’Farrell · Semester 1 · 2026</small><h1>Chemistry<br><em>final prep.</em></h1><p>${message}</p><a class="btn go" href="#${dest}">${action}</a></div>${art}</section>
- <ol class="trail" aria-label="Study order">${["Practice in fives", "Retry misses", "Practice final", "Write two"].map((x, i) => "<li " + (step === i ? 'aria-current="step"' : "") + "><span>" + (i + 1) + "</span>" + x + "</li>").join("")}</ol>`;
+ <ol class="trail" aria-label="Study order">${["Sets of five", "Retry questions", "Practice final", "Write on paper"].map((x, i) => "<li " + (step === i ? 'aria-current="step"' : "") + "><span>" + (i + 1) + "</span>" + x + "</li>").join("")}</ol>`;
       }
       function directory() {
         main.innerHTML = `<div class="row"><a href="#home">← Study plan</a><a href="#extra">Heating &amp; combustion</a></div><h1 id="skills">Choose a topic</h1>
@@ -5783,31 +5731,16 @@
           : "";
       function topic(i) {
         let [title, q, how, ex, ask, sample, r] = topics[i];
-        main.innerHTML = `<div class="work"><a href="#skills">← Topics</a> · <small>${units[unit(i)]} / page ${i + 1}</small><h1>${title}</h1><p>${q}</p><section class="stage" id="guide"></section><details><summary>Why it works · worked example</summary><p>${how}</p><div class="note">${ex}</div></details>${scaffold(i)}<details><summary>Explore freely · change the model</summary><div class="lab" style="--tone:${colors[unit(i)]}">${motion(i)}<div id="experiment"></div></div></details><h3>Explain it back</h3>${field("reason" + i, ask)}<div id="compare"></div>
-${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
+        main.innerHTML = `<div class="work"><a href="#skills">← Topics</a> · <small>${units[unit(i)]} / page ${i + 1}</small><h1>${title}</h1><p>${q}</p><section class="stage" id="guide"></section><details><summary>See a worked example</summary><p>${how}</p><div class="note">${ex}</div></details>${scaffold(i)}<details><summary>Try the model</summary><div class="lab" style="--tone:${colors[unit(i)]}">${motion(i)}<div id="experiment"></div></div></details><details><summary>Explain it on paper</summary><p>${ask}</p><details><summary>Compare your answer</summary><p>${sample}</p></details></details>${boardHTML}
 <details><summary>More help · watch or explore</summary>${i === 1 ? '<a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Mr. Ward · Semester 1 audio review</a><p>When you need to hear the lab vocabulary again, use Audio Review. It covers the whole semester.</p>' : ""}${[...new Set([...(i === 1 ? [] : [r]), ...([3, 4, 5].includes(i) ? [4] : i === 1 ? [] : i === 9 ? [10] : [])])].map((k) => '<p><a target="_blank" rel="noopener noreferrer" href="' + links[k] + '">' + help[k][0] + " ↗</a><br>" + help[k][1] + "</p>").join("")}</details>
 <div class="row"><a class="btn go" href="#p${i}">Practice →</a><a href="${i === 13 ? "#write" : "#t" + (i + 1)}">Next · ${topics[i + 1]?.[0] || "Writing"}</a></div></div>`;
         guide(i);
         wireCoach(i);
         model(i);
         board(i);
-        let input = $("[data-note]");
-        function compare() {
-          let el = $("#compare");
-          if (!input.value.trim())
-            el.innerHTML =
-              "<p>Write a sentence, then compare it with a sample answer.</p>";
-          else if (!el.querySelector("details"))
-            el.innerHTML =
-              "<details><summary>Compare with one explanation</summary><p>" +
-              sample +
-              "</p>Did you name the particles, describe a change and explain why? Revise your own words. No automatic writing score.</details>";
-        }
-        input.oninput = compare;
-        compare();
       }
       const boardHTML =
-        '<details id="pad"><summary>Whiteboard · sketch a model</summary><p>Use a finger, mouse or stylus. Keyboard users can describe the model below. Your board follows this topic.</p><canvas width="1080" height="560" aria-label="Drawing area"></canvas><div class="row"><button id="undo">Undo stroke</button><button id="clear">Clear board</button></div><div id="alt"></div></details>';
+        '<details id="pad"><summary>Whiteboard · sketch a model</summary><p>Draw here or use scratch paper. Each topic has its own board.</p><canvas width="1080" height="560" aria-label="Drawing area"></canvas><div class="row"><button id="undo">Undo stroke</button><button id="clear">Clear board</button></div></details>';
       function paint(c, strokes) {
         let ctx = c.getContext("2d");
         ctx.clearRect(0, 0, c.width, c.height);
@@ -5824,7 +5757,7 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
         let c = $("canvas"),
           strokes = (state.boards[i] ??= []),
           active = null;
-        $("#alt").innerHTML = field("model" + i, "Model description");
+
         paint(c, strokes);
         function point(e) {
           let r = c.getBoundingClientRect();
@@ -5912,6 +5845,8 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
           if (b === "+" || b === "-") b += "1";
           return b.replace(/^(\d)([+-])$/, "$2$1") === a;
         }
+        if (q.mode === "config" && /[⁰¹²³⁴⁵⁶⁷⁸⁹]{2}|[⁰¹²³⁴⁵⁶⁷⁸⁹][spdf]/.test(x))
+          return false;
         if (q.mode === "config")
           return (
             a.replaceAll(" ", "") ===
@@ -5922,7 +5857,11 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
         if (q.mode === "formula" || q.mode === "symbol") return a === b;
         return (
           a.toLowerCase().replace(/ \(/g, "(") ===
-          b.toLowerCase().replace(/ \(/g, "(")
+          b
+            .toLowerCase()
+            .replace(/ \(/g, "(")
+            .replace(/^aluminium /, "aluminum ")
+            .replace(/sulph/g, "sulf")
         );
       }
       const pool = (t) =>
@@ -6070,11 +6009,15 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
         let [name, start, example] = specificHelp(q);
         return [name, start + " " + example];
       }
-      for (let q of bank)
+      for (let q of bank) {
+        q.q = q.q
+          .replace("1 shared pair(s)", "1 shared pair")
+          .replace("shared pair(s)", "shared pairs");
         q.s = q.s
           .replace("1 lone pairs", "1 lone pair")
           .replace("1 electron(s)", "1 electron")
           .replace("electron(s)", "electrons");
+      }
       function notation(str) {
         return str.replace(
           /([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([₀-₉]+)([A-Z][a-z]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻])?/g,
@@ -6804,12 +6747,18 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
           );
         }
         if (id === 180)
-          return compare(
-            "Charge products at equal distance",
-            "Pair A",
-            "Pair B",
-            "1 × 2",
-            "2 × 3",
+          return fig(
+            "Four charge pairs at the same distance. Compare charge magnitudes.",
+            N(4, (j) => {
+              let x = 94 + 172 * (j % 2),
+                y = 36 + 75 * Math.floor(j / 2);
+              return (
+                P("M" + (x - 42) + " " + y + "h84") +
+                ball(x - 42, y, ["+1", "+2", "+2", "+2"][j], gold, 22) +
+                ball(x + 42, y, ["−1", "−1", "−2", "−3"][j], violet, 22)
+              );
+            }),
+            150,
           );
         if (id === 364 || skill === 2 || (id >= 149 && id <= 151)) {
           let close = id === 367,
@@ -6819,7 +6768,7 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
             "Compare two pairs of opposite charges. Schematic.",
             N(2, (k) => {
               let end = dist
-                  ? 86 + Number(nums[k]) * 0.63
+                  ? 70 + Number(nums[k]) * 0.62
                   : close && k === 0
                     ? 204
                     : 244,
@@ -6917,6 +6866,10 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
         ) {
           let tag = q.q.match(/(N₂|O₂|F₂|Cl₂)(?![A-Z])/);
           if (id === 287 || id === 343) tag = null;
+          if (id === 345 && solved)
+            return (
+              '<div class="drawing">' + lewisDiagram(3, 1, 1, "N") + "</div>"
+            );
           if (tag && solved) {
             let b = tag[1] === "N₂" ? 3 : tag[1] === "O₂" ? 2 : 1;
             return (
@@ -7050,7 +7003,26 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
             110,
           );
         }
-        if ([172, 173, 174, 175, 176, 178, 179, 348].includes(id))
+        if (id === 175)
+          return fig(
+            "Dissolved salt. Sodium and chloride ions move in water.",
+            R(9, 6, 342, 118, "#e3f3fc") +
+              N(4, (j) =>
+                ball(
+                  [56, 146, 217, 309][j],
+                  [40, 83, 39, 81][j],
+                  j % 2 ? "Cl⁻" : "Na⁺",
+                  j % 2 ? violet : gold,
+                  24,
+                ),
+              ) +
+              L(57, 100, "H₂O", 15) +
+              L(151, 34, "H₂O", 15) +
+              L(228, 103, "H₂O", 15) +
+              L(305, 32, "H₂O", 15),
+            132,
+          );
+        if ([172, 173, 174, 176, 178, 179, 348].includes(id))
           return (
             '<div class="drawing">' +
             lattice(
@@ -7089,6 +7061,22 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
               L(89, 106, "Group 18", 15) +
               L(271, 106, "Group 17", 15),
             120,
+          );
+        if ([146, 147, 148].includes(id) && !solved)
+          return fig(
+            "Compare the same nucleus before and after electron transfer",
+            L(180, 35, "Same proton count", 17) +
+              L(
+                180,
+                68,
+                id === 147
+                  ? "Lose two electrons"
+                  : id === 148
+                    ? "Gain one electron"
+                    : "Gain two electrons",
+                18,
+              ),
+            86,
           );
         if (id === 147 || id === 148 || id === 146) {
           let a = id === 147 ? "Mg" : id === 148 ? "Br" : "S",
@@ -7816,7 +7804,7 @@ ${["formula", "config", "charge"].includes(q.mode) ? '<div class="mathline"><spa
 <div class="tools"><details ${d.hint ? "open" : ""} id="hint"><summary>${d.second ? "See an example" : "I need a hint"}</summary>${d.second ? `<p><b>${how}</b></p><p>${example}</p>` : `<p>${q.h}</p><details class="coach"><summary>${how} · example</summary><p>${example}</p></details>`}</details>
 <button class="go" id="check">${d.second ? "Check again" : "Check answer"}</button></div></form>
 <div id="feedback" role="status" tabindex="-1"></div><div id="reward" aria-live="polite"></div><div id="actions" class="row"></div></section>
-<div class="sheet">${boardHTML}<details id="jot" ${state.notes["work" + id] ? "open" : ""}><summary>Notes for this question</summary>${field("work" + id, "How did you get your answer?")}</details></div><details class="settings"><summary>Round options</summary><button id="restart">Restart round</button></details></div>`;
+<div class="sheet">${boardHTML}</div></div>`;
         board(i);
         let form = $("form");
         form.oninput = (e) => {
@@ -7835,7 +7823,7 @@ ${["formula", "config", "charge"].includes(q.mode) ? '<div class="mathline"><spa
           exploreMiss(q, d);
           let el = $("#nudge");
           el.innerHTML =
-            '<div class="nextTry"><b>Take another look.</b> ' +
+            '<div class="nextTry"><b>Try again.</b> ' +
             promptAgain(q, d.first) +
             '<br><button class="soft" type="button" id="solution">Show solution</button></div>';
           $("#solution").onclick = () => {
@@ -7966,22 +7954,24 @@ ${["formula", "config", "charge"].includes(q.mode) ? '<div class="mathline"><spa
         if (d.done) reveal();
         else if (d.second) nudge();
         save();
-        $("#restart").onclick = () => {
-          if (
-            confirm(
-              "Start a fresh round? Earlier results and notes stay in My work.",
-            )
-          ) {
-            delete state.decks[k];
-            practice(k);
-            focusMain();
-          }
-        };
       }
-
+      const checks = [
+        "Read the bottom of the water meniscus at eye level with the graduated cylinder on a flat surface. Tare the empty container on a balance before adding salt.",
+        "An excited electron drops to a lower energy level and emits a photon. Its wavelength depends on the gap. Check other lines in the emission spectrum because both samples share 470 nm.",
+        "Magnesium has atomic number 12. A neutral atom has 12 electrons. Its mass number is 12 + 14 = 26. The periodic table usually shows an average weighted by isotope abundance.",
+        "Nitrogen fills 1s² 2s² 2p³. Put one electron in each 2p orbital with parallel spins. The highest occupied energy level is 2, so nitrogen is in period 2. Count 2 + 3 = 5 valence electrons.",
+        "Copper is a conducting metal. Germanium is a metalloid and a semiconductor. Sulfur is a nonmetal and conducts poorly under ordinary conditions.",
+        "Both have outer electrons in shell 3 with similar core shielding. Chlorine has more protons. By Coulomb’s law, the stronger attraction makes the first electron harder to remove from chlorine.",
+        "Each alkali metal loses one outer electron to form a 1+ cation. Rubidium has more shielding and a more distant outer electron. Its lower first ionization energy helps explain why it reacts more readily with water.",
+        "Ca is larger than Mg because it has another occupied shell. Across period 3, Cl has more protons than Mg and similar core shielding. The stronger pull makes Cl smaller.",
+        "Calcium is a group 2 metal. Its mobile electrons help it conduct electricity as a solid. Losing two valence electrons gives Ca²⁺.",
+        "Magnesium loses two electrons. Two fluorine atoms each gain one. Mg²⁺ and two F⁻ ions attract and their charges sum to zero. The formula is MgF₂, magnesium fluoride.",
+        "KCl has fixed ions in the solid. The atoms in N₂ share three electron pairs. Neither has mobile charge carriers under ordinary conditions. In solid aluminum, delocalized electrons carry current.",
+        "Cl–Cl shares equally because both atoms have the same electronegativity. In H–Cl, chlorine pulls the shared pair closer. Chlorine is δ− and hydrogen is δ+.",
+      ];
       function writing() {
         main.innerHTML =
-          '<div class="work"><small>Page 15 · Writing workshop</small><h1>Make the case.</h1><p>Choose two practice topics. These are new scenarios aligned to the 12 listed vocabulary sets. On the final, use <a href="https://sites.google.com/ofarrellschool.org/chemistry/home">Mr. Ward’s posted prompts</a>, write the numbers, use every required term and answer each part in complete sentences.</p><div id="plans"></div></div>';
+          '<div class="work"><small>Page 15 · Written responses</small><h1>Practice on paper</h1><p>Pick two different topics. Write complete sentences and use every term. These are practice examples. Follow Mr. Ward’s directions on the final.</p><div id="plans"></div></div>';
         for (let j = 0; j < 2; j++) {
           let el = document.createElement("section");
           el.className = "lab";
@@ -8008,18 +7998,13 @@ ${["formula", "config", "charge"].includes(q.mode) ? '<div class="mathline"><spa
               .join("") +
             "</select></label><p>" +
             prompts[id] +
-            "</p><b>Use these terms</b><div class=pairbar></div><small>Word matches only · check your meaning</small>" +
-            [
-              "Claim · Answer each part",
-              "Evidence · Include numbers, a model or observations",
-              "Reasoning · Why does your evidence support your claim?",
-            ]
-              .map((s, n) => field("draft" + id + "-" + n, s))
-              .join("") +
-            "<details><summary>Check your own work</summary><p>Underline each required term in your mind. Can you point to the evidence? Did you explain how the particles or forces produce the result? For comparisons, did you discuss both sides? No automatic grade.</p><p>" +
+            "</p><b>Use these terms</b><p>" +
+            terms[id] +
+            "</p><details><summary>Check your answer</summary><p>" +
+            checks[id] +
+            "</p><p>Underline each term on your paper. Did you use it to explain why?</p>" +
             topLink(writingTopics[id]) +
-            " · Review this concept</p></details>";
-          vocabTrack(el, id);
+            "</details>";
           el.querySelector("select").onchange = (e) => {
             let v = +e.target.value;
             if (v === (state.draft[1 - j] ?? 1 - j)) state.draft[1 - j] = id;
@@ -8246,7 +8231,7 @@ VSEPR|Electron regions spread apart, shaping the molecule.`
             : state.miss.length
               ? questionLink(bank[state.miss[0]])
               : topLink(next)) +
-          ' · <a href="#missed">Retry misses</a></p><div class="row"><button id="copy">Copy text</button><button id="paper">Print with sketches</button></div><p role="status" id="status"></p><pre class="panel">' +
+          ' · <a href="#missed">Retry questions</a></p><div class="row"><button id="copy">Copy text</button><button id="paper">Print with sketches</button></div><p role="status" id="status"></p><pre class="panel">' +
           esc(report()) +
           '</pre><p><button id="erase">Clear all Chemistry work</button></p></div>';
         $("#copy").onclick = async () => {
