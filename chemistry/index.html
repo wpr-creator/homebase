@@ -429,6 +429,329 @@
         line-height: 1.24;
         letter-spacing: -0.02em;
       }
+
+      :root {
+        --pine: #103d35;
+        --orchid: #644dac;
+      }
+      .unit {
+        padding: 22px 26px;
+        position: relative;
+        overflow: hidden;
+      }
+      .unithead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 4px;
+        min-height: 110px;
+      }
+      .unithead svg {
+        width: 32%;
+        max-width: 155px;
+        flex-shrink: 0;
+      }
+      .unithead h3 {
+        font-size: clamp(25px, 3vw, 34px);
+        margin: 0.25em 0;
+      }
+      .unit a span {
+        flex-shrink: 0;
+        max-width: 26%;
+        text-align: right;
+      }
+      .unit a:hover {
+        background: #ffffff66;
+      }
+      .work h1 {
+        font-size: clamp(34px, 5vw, 56px);
+        margin: 18px 0 8px;
+      }
+      .work input:not([type="radio"], [type="range"], [type="checkbox"]) {
+        width: min(100%, 330px);
+      }
+      header nav a {
+        font-size: 14px;
+        padding: 6px;
+      }
+      #sound {
+        padding: 5px 10px;
+        font-size: 13px;
+        border-radius: 20px;
+      }
+      .path {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        border-block: 1px solid #bccfc6;
+        margin: 22px 0;
+        padding: 18px 0;
+      }
+      .path strong {
+        font-size: 19px;
+      }
+      .path p {
+        margin: 3px 0;
+      }
+      .path .btn {
+        margin-left: auto;
+        white-space: nowrap;
+      }
+      .ring {
+        flex-shrink: 0;
+        width: 80px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: conic-gradient(#644dac var(--fill), #dedfea 0);
+      }
+      .ring b {
+        width: 66px;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        background: #faf9f3;
+        border-radius: 50%;
+        font: bold 17px monospace;
+      }
+      .stage {
+        background: var(--tone);
+        padding: clamp(14px, 3vw, 26px);
+        border-radius: 20px;
+        margin: 18px 0;
+      }
+      .stage h2 {
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.12;
+        margin: 8px 0;
+      }
+      .stage .rail {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .rail i {
+        height: 4px;
+        flex: 1;
+        background: #153e3626;
+        border-radius: 10px;
+      }
+      .rail i.on {
+        background: var(--ink);
+      }
+      .bench {
+        background: #fffdf8;
+        border: 1px solid #173f3528;
+        border-radius: 14px;
+        margin: 14px 0;
+        padding: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: center;
+      }
+      .bench > * {
+        min-width: 0;
+      }
+      .diagram {
+        background: radial-gradient(#c9d6d1 0.7px, transparent 0.9px) 0 0/14px
+          14px;
+        border-radius: 10px;
+        padding: 6px;
+        text-align: center;
+      }
+      .diagram svg,
+      .demo svg {
+        display: block;
+        width: 100%;
+        max-width: 430px;
+        margin: auto;
+      }
+      .bench p {
+        margin: 6px 0;
+      }
+      .bench label {
+        margin: 6px 0 12px;
+      }
+      .bench input,
+      .bench select {
+        display: block;
+        margin-top: 8px;
+        max-width: 100%;
+      }
+      .bench details,
+      .stage .good,
+      .stage .bad {
+        padding: 10px;
+        margin: 12px 0;
+        border-radius: 6px;
+      }
+      .bench details {
+        font-size: 15px;
+      }
+      .stage .bad {
+        background: #fff4e8;
+      }
+      .stage .good {
+        background: #f8fff0;
+      }
+      .mathTile {
+        font:
+          600 clamp(23px, 3vw, 30px) / 1.55 Georgia,
+          serif;
+        letter-spacing: 0.01em;
+      }
+      .arrange {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin: 12px 0;
+      }
+      .arrange button {
+        padding: 8px 12px;
+        font-size: 20px;
+        min-width: 46px;
+      }
+      .arrange button[aria-pressed="true"],
+      .arrange button.selected {
+        color: white;
+        background: #194e45;
+      }
+      .earn {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #153e36;
+        color: #fff;
+        padding: 18px;
+        border-radius: 15px;
+        margin: 14px 0;
+      }
+      .earn b {
+        font-size: 20px;
+        color: #e3ff9e;
+      }
+      .earn a {
+        color: white;
+      }
+      .earn svg {
+        flex-shrink: 0;
+        width: 56px;
+      }
+      .earn p {
+        margin: 3px 0;
+      }
+      .pairbar {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin: 8px 0;
+      }
+      .pairbar span {
+        background: white;
+        padding: 5px 10px;
+        border-radius: 7px;
+        border: 1px solid #697b77;
+        font-size: 14px;
+      }
+      .pairbar .used {
+        background: #d8f79f;
+        border-color: #476728;
+      }
+      .termsgrid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 4px;
+      }
+      .termsgrid button {
+        min-width: 0;
+        padding: 6px 0;
+        line-height: 1.2;
+        border-radius: 5px;
+      }
+      .termsgrid small {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0;
+      }
+      .termsgrid button[aria-pressed="true"] {
+        background: #153e36;
+        color: white;
+      }
+      .walk {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .walk li {
+        padding-bottom: 8px;
+      }
+      .path + .grid {
+        margin-top: 15px;
+      }
+      @media (max-width: 680px) {
+        .bench {
+          grid-template-columns: 1fr;
+          gap: 8px;
+          padding: 12px;
+        }
+        .diagram svg {
+          max-height: 186px;
+        }
+        .path {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .path > div:nth-child(2) {
+          flex: 1;
+          min-width: 165px;
+        }
+        .path .btn {
+          margin-left: 0;
+        }
+        .unit {
+          padding: 16px;
+        }
+        .unithead {
+          min-height: 88px;
+        }
+        .earn svg {
+          width: 36px;
+        }
+        .earn {
+          padding: 14px;
+          gap: 8px;
+        }
+        .stage .row a {
+          font-size: 15px;
+        }
+        .stage h2 {
+          font-size: 25px;
+        }
+        .unit a span {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .earn {
+          animation: lift 0.33s ease-out;
+        }
+        @keyframes lift {
+          from {
+            opacity: 0.4;
+            transform: translateY(6px);
+          }
+        }
+        .pulseDot {
+          animation: pulseDot 1.1s ease-in-out 2 alternate;
+        }
+        @keyframes pulseDot {
+          to {
+            transform: translateX(18px);
+          }
+        }
+      }
     </style>
   </head>
   <body>
@@ -439,6 +762,7 @@
         ><a href="#mix">Mixed review</a><a id="miss" href="#missed">Retry</a
         ><a href="#write">Writing</a><a href="#words">Glossary</a
         ><a href="#book">My work</a>
+        <button id="sound" type="button">Sound on</button>
       </nav>
     </header>
     <div id="warn" role="status"></div>
@@ -915,7 +1239,7 @@
           ["CO₃", 2, "carbonate"],
         ];
       const part = (a, n) =>
-        n === 1 ? a : (a.length > 2 ? "(" + a + ")" : a) + sub(n);
+        n === 1 ? a : (!/^[A-Z][a-z]?$/.test(a) ? "(" + a + ")" : a) + sub(n);
       const charge = (n, sign) => (n === 1 ? "" : sup(n)) + sign;
       const hazards = [
           "Flame",
@@ -1837,7 +2161,7 @@
         ],
         [
           8,
-          "A dissolved mixture produces a solid. What formed?",
+          "A solid forms in a solution",
           "Precipitate",
           "Look for a new solid.",
           "A solid from solution shows limited solubility under those conditions.",
@@ -2005,7 +2329,7 @@
               "(−" +
               q +
               ") = 0. " +
-              (b > 1 && y.length > 2
+              (b > 1 && !/^[A-Z][a-z]?$/.test(y)
                 ? "Enclose the repeated anion in parentheses."
                 : "Keep each ion intact.");
           add(
@@ -2238,11 +2562,11 @@
           "10 − 6 leaves four electrons. Divide by two for pairs, then put one pair on each N.",
         ],
       ];
-      function scaffold(i, open = false) {
-        let [name, start, example, question] = coaching[i];
+      function scaffold(i, open = false, source = coaching[i]) {
+        let [name, start, example, question] = source;
         return `<details class="coach" ${open ? "open" : ""}><summary>Start from scratch · ${name}</summary><ol><li>${start}</li><li>${example}</li></ol><label>Try one step · ${question}<input autocomplete="off" spellcheck="false"></label><button type="button">Check this step</button><div role="status"></div></details>`;
       }
-      function wireCoach(i) {
+      function wireCoach(i, source = coaching[i]) {
         let el = $(".coach"),
           input = el.querySelector("input"),
           btn = el.querySelector("button"),
@@ -2255,7 +2579,7 @@
           }
         };
         btn.onclick = () => {
-          let a = coaching[i][4].split("|"),
+          let a = source[4].split("|"),
             v = norm(input.value).replaceAll(" ", "");
           if (!v) {
             out.textContent = "Try an answer first.";
@@ -2274,7 +2598,7 @@
               : ++attempts < 2
                 ? "Try once more. "
                 : "Compare with " + a[0] + ". ") +
-            coaching[i][5] +
+            source[5] +
             (ok ? " Now try the practice problem without looking." : "");
         };
       }
@@ -2542,6 +2866,226 @@
         "Compare electronegativity.",
         "Fluorine draws the shared pair closer. F is δ− and H is δ+.",
       );
+      // Append only. Existing browser histories depend on stable question IDs.
+      [
+        [
+          0,
+          "A lab direction specifically allows checking an odor. Which method avoids putting your face above the sample?",
+          "Gently waft as directed",
+          [
+            "Take a deep breath over it",
+            "Move the opening under your nose",
+            "Lean in for a closer smell",
+          ],
+          "Keep your face away.",
+          "Only when the teacher directs it, gently fan a little vapor toward you from a distance. Never directly inhale over a chemical.",
+        ],
+        [
+          0,
+          "What should happen before handling a solution with an unfamiliar label?",
+          "Read the label and clarify hazards with the teacher",
+          [
+            "Use color to identify it",
+            "Infer safety from the container size",
+            "Check its odor first",
+          ],
+          "Appearance cannot identify a hazard.",
+          "Use the procedure, label and teacher guidance.",
+        ],
+        [
+          2,
+          "An element is in group 2 and period 3. Which tile matches?",
+          "Mg",
+          ["Na", "Ca", "Be"],
+          "Group is a column. Period is a row.",
+          "Mg is the second element in the third row. Ca and Be share the group but not the period.",
+        ],
+        [
+          2,
+          "What does the 4 in 4NH₃ count?",
+          "Four molecules",
+          [
+            "Four N atoms per molecule",
+            "Four H atoms per molecule",
+            "Four elements",
+          ],
+          "Look at its position.",
+          "A coefficient multiplies complete units. Four NH₃ molecules contain 4 N and 12 H atoms.",
+        ],
+        [
+          3,
+          "A neutral atom gains one proton in its nucleus. What must change?",
+          "Element identity",
+          ["Number of neutrons", "Number of electrons", "Electron spin"],
+          "Which count gives atomic number?",
+          "The number of protons defines the element. Changing electrons alone forms ions.",
+        ],
+        [
+          3,
+          "Which two nuclei are isotopes?",
+          "8 p and 8 n, 8 p and 10 n",
+          [
+            "8 p and 8 n, 10 p and 8 n",
+            "8 p and 8 n, 9 p and 7 n",
+            "8 p and 9 n, 9 p and 8 n",
+          ],
+          "Keep identity fixed and change the mass number.",
+          "Both have eight protons, but their neutron counts differ.",
+        ],
+        [
+          3,
+          "Two isotope masses are 35 and 37 amu. The average is 35.4 amu. What can you infer?",
+          "More atoms have mass 35 amu",
+          [
+            "More atoms have mass 37 amu",
+            "Both are equally common",
+            "Each atom weighs 35.4 amu",
+          ],
+          "Which mass is nearer to the mean?",
+          "The weighted mean is closer to the more abundant isotope. Equal amounts would give 36 amu.",
+        ],
+        [
+          4,
+          "An electron moves to a higher bound energy level. Why must the atom take in energy?",
+          "The electron moves against attraction to the nucleus",
+          [
+            "The electron gains a positive charge",
+            "The nucleus loses a proton",
+            "The electron moves to a lower potential energy",
+          ],
+          "Opposite charges attract.",
+          "Separating opposite charges increases electric potential energy. An upward jump absorbs energy.",
+        ],
+        [
+          4,
+          "Why might two elements produce different colors when excited?",
+          "Different gaps between energy levels",
+          [
+            "Different colors of their protons",
+            "Identical photon wavelengths",
+            "Identical arrangements of energy levels",
+          ],
+          "Compare the possible energy drops.",
+          "Different energy gaps release different photon energies and wavelengths.",
+        ],
+        [
+          5,
+          "What does the superscript in 3p⁵ tell you?",
+          "Five electrons occupy the sublevel",
+          ["Five occupied shells", "Five p orbitals", "Five electron pairs"],
+          "Separate the shell, letter and exponent.",
+          "The 3 is a level, p is the sublevel type, and 5 counts electrons.",
+        ],
+        [
+          6,
+          "Why does argon usually react less readily than chlorine?",
+          "Its outer level is filled",
+          [
+            "It has no electrons",
+            "It has fewer protons than chlorine",
+            "Its outer level contains one electron",
+          ],
+          "Compare the group 18 and 17 arrangements.",
+          "Argon has eight outer electrons. Chlorine has seven.",
+        ],
+        [
+          7,
+          "A neutral atom gains an electron. Why does its radius generally increase?",
+          "More electron repulsion at the same nuclear charge",
+          [
+            "The atom gains a proton",
+            "A shell is removed",
+            "The nucleus becomes more positive",
+          ],
+          "Which particle count changed?",
+          "The same protons now attract more electrons, and repulsion increases.",
+        ],
+        [
+          7,
+          "Compare a 1+ and 1− pair with a 2+ and 2− pair at equal distance. What changes?",
+          "The 2+ and 2− pair attracts more strongly",
+          [
+            "The 1+ and 1− pair attracts more strongly",
+            "Equal distance means identical strength",
+            "The 2+ and 2− pair repels",
+          ],
+          "Identify the signs, then compare charge magnitudes.",
+          "The signs are opposite in both. Larger magnitudes strengthen the attraction.",
+        ],
+        [
+          8,
+          "Which atom generally holds its first removable electron more tightly, Na or Cl?",
+          "Cl, due to greater effective nuclear charge",
+          [
+            "Na, because fewer protons pull harder",
+            "Na, because it has more occupied shells",
+            "Cl, because it has fewer occupied shells",
+          ],
+          "Both use the third level.",
+          "Across this period, the larger nuclear charge and similar core shielding increase the net pull.",
+        ],
+        [
+          9,
+          "Which pair most likely forms an ionic compound?",
+          "Ca and Cl",
+          ["N and O", "H and S", "Cl and Br"],
+          "Look for a metal and a nonmetal.",
+          "Calcium tends to lose electrons and chlorine tends to gain them. The resulting ions attract.",
+        ],
+        [
+          10,
+          "Compare NaCl and NaBr. With equal charges and a smaller chloride ion, which lattice likely has the stronger attractions?",
+          "NaCl because ion centers can be closer",
+          [
+            "NaBr because its ions are farther apart",
+            "Both because only charge matters",
+            "NaBr because bromide is 2−",
+          ],
+          "Distance matters when charges match.",
+          "A shorter separation strengthens attraction and generally favors a higher melting point.",
+        ],
+        [
+          11,
+          "Which formula shows the simplest ratio of Ca²⁺ to O²⁻?",
+          "CaO",
+          ["Ca₂O₂", "CaO₂", "Ca₂O"],
+          "Match charges, then reduce.",
+          "One of each balances. The 2s describe charge, not the number of ions.",
+        ],
+        [
+          12,
+          "Which set of bond pulls cancels by symmetry?",
+          "CH₄ treated with four equivalent weak bond pulls",
+          [
+            "H₂O with two bent bond pulls",
+            "NH₃ with one central lone pair",
+            "HCl with one bond pull",
+          ],
+          "Look for a symmetric shape.",
+          "In tetrahedral methane equivalent pulls cancel. A bent or pyramidal shape with the same outer atoms can have a net pull.",
+        ],
+        [
+          12,
+          "Which name fits one nitrogen and three fluorine atoms bonded together?",
+          "Nitrogen trifluoride",
+          [
+            "Mononitrogen fluoride",
+            "Nitrogen(III) fluoride",
+            "Trinitrogen fluoride",
+          ],
+          "Count each symbol separately.",
+          "Omit mono on the first element. The second has three atoms, so use tri and -ide.",
+        ],
+        [
+          13,
+          "A four-bond drawing of CH₄ uses how many electrons in the lines?",
+          "8",
+          ["2", "4", "16"],
+          "Each line stands for one shared pair.",
+          "Four shared pairs spend eight electrons. Hydrogen reaches a duet and carbon reaches an octet.",
+        ],
+      ].forEach((row) => choice(...row));
+
       function makeExam() {
         let items = [];
         for (let [t, count] of [
@@ -2657,6 +3201,7 @@
             if (!row.ok) state.miss.push(row.id);
           }
           d.finished = true;
+          cue(2);
           exam();
           focusMain();
         };
@@ -2711,16 +3256,1566 @@
           missed = state.miss.filter((id) => bank[id].t === i).length;
         return missed
           ? missed + " to retry"
-          : attempts.length
-            ? new Set(attempts.map((x) => x.id)).size + " tried"
-            : "→";
+          : independent(i) >= 2
+            ? "✓ Independent"
+            : earned(i)
+              ? "✓ Guided"
+              : attempts.length
+                ? new Set(attempts.map((x) => x.id)).size + " tried"
+                : "→";
       };
+      state.learn ??= {};
+      state.solo ??= {};
+      state.repaired ??= {};
+      state.muted ??= false;
+      const titles = [
+        "Read a hazard label",
+        "Measure a sample",
+        "Decode a formula",
+        "Find the weighted mass",
+        "Identify a spectrum",
+        "Fill the orbital boxes",
+        "Find a mystery element",
+        "Rank atomic sizes",
+        "Read the evidence",
+        "Transfer the electrons",
+        "Test a conductor",
+        "Build a neutral compound",
+        "Predict the net pull",
+        "Repair a Lewis drawing",
+      ];
+      let audioCtx;
+      function cue(kind) {
+        if (state.muted || !navigator.userActivation?.hasBeenActive) return;
+        try {
+          audioCtx ??= new AudioContext();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          let t = audioCtx.currentTime;
+          (kind === 2
+            ? [440, 554.37, 659.25, 880]
+            : kind === 1
+              ? [523.25, 659.25]
+              : [523.25]
+          ).forEach((hz, j) => {
+            let o = audioCtx.createOscillator(),
+              g = audioCtx.createGain(),
+              at = t + j * 0.095;
+            o.type = "sine";
+            o.frequency.value = hz;
+            g.gain.setValueAtTime(0.0001, at);
+            g.gain.exponentialRampToValueAtTime(0.055, at + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, at + 0.26);
+            o.connect(g).connect(audioCtx.destination);
+            o.start(at);
+            o.stop(at + 0.28);
+          });
+        } catch {}
+      }
+      function soundLabel() {
+        if (!$("#sound")) return;
+        $("#sound").textContent = state.muted ? "Sound off" : "Sound on";
+        $("#sound").setAttribute("aria-pressed", String(!state.muted));
+      }
+      function soundInit() {
+        soundLabel();
+        $("#sound").onclick = () => {
+          state.muted = !state.muted;
+          soundLabel();
+          save();
+          cue(0);
+        };
+      }
+      const lineArt = (d, c = "#153e36", w = 3, fill = "none") =>
+        `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${fill}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const disc = (x, y, r, c, stroke = "#153e36") =>
+        `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${stroke}" stroke-width="2"/>`;
+      const labelAt = (x, y, txt, size = 17, col = "#153e36") =>
+        `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="${col}" font-weight="600">${txt}</text>`;
+      const rectAt = (x, y, w, h, c, r = 6) =>
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="#153e36" stroke-width="2"/>`;
+      const repeat = (n, f) =>
+        Array.from({ length: n }, (_, j) => f(j)).join("");
+      function illustration(j) {
+        let frame =
+          disc(185, 104, 96, "#fffdf7", "#ffffff") +
+          lineArt("M37 55h30M52 40v30M280 163h34m-17-17v34") +
+          disc(315, 74, 7, "#ffb68d") +
+          disc(66, 148, 5, "#c4afff");
+        let paths = [
+          lineArt("M118 44h43v53l39 70H79l39-70Z", "#153e36", 5, "#fff") +
+            lineArt(
+              "M104 128q16-10 34 0t33 0l18 32H90Z",
+              "#153e36",
+              2,
+              "#ffb991",
+            ) +
+            rectAt(111, 35, 58, 11, "#d4f4b2") +
+            rectAt(215, 40, 39, 121, "white", 3) +
+            rectAt(221, 91, 27, 64, "#90dce6") +
+            repeat(6, (k) => lineArt("M215 " + (58 + k * 15) + "h14")) +
+            lineArt("M204 167h62", "#153e36", 6) +
+            disc(135, 104, 7, "#bcafff") +
+            disc(146, 78, 4, "#ffb991"),
+          repeat(
+            3,
+            (k) =>
+              `<ellipse cx="180" cy="104" rx="111" ry="39" fill="none" stroke="#153e36" stroke-width="4" transform="rotate(${k * 60} 180 104)"/>`,
+          ) +
+            disc(180, 104, 29, "#ffaf77") +
+            disc(291, 104, 11, "#bcb3ff") +
+            disc(124, 8 + 0, 8, "#cce885") +
+            disc(125, 199, 8, "#bcb3ff"),
+          ["Li", "Be", "Na", "Mg"]
+            .map((s, k) => {
+              let x = 95 + (k % 2) * 84,
+                y = 22 + Math.floor(k / 2) * 84;
+              return (
+                rectAt(
+                  x,
+                  y,
+                  77,
+                  77,
+                  ["#ffbd92", "white", "#c4b5ff", "#d9f09b"][k],
+                ) +
+                labelAt(x + 16, y + 19, [3, 4, 11, 12][k], 14) +
+                labelAt(x + 39, y + 55, s, 34)
+              );
+            })
+            .join(""),
+          lineArt("M86 146L180 81L274 146", "#153e36", 16) +
+            disc(86, 146, 31, "#c9bcff") +
+            disc(274, 146, 31, "#c9bcff") +
+            disc(180, 81, 46, "#ffbc98") +
+            labelAt(180, 92, "O", 32) +
+            labelAt(86, 155, "H", 26) +
+            labelAt(274, 155, "H", 26) +
+            labelAt(180, 26, "δ−", 20) +
+            labelAt(86, 104, "δ+", 18) +
+            labelAt(274, 104, "δ+", 18),
+        ];
+        return svg(
+          [
+            "Flask and graduated cylinder",
+            "Symbolic atom",
+            "Element tiles in groups one and two",
+            "Bent water molecule with partial charges",
+          ][j],
+          frame + paths[j],
+          213,
+        );
+      }
+      const medal = () =>
+        '<svg viewBox="0 0 80 90" aria-hidden="true">' +
+        lineArt("M21 47L13 85L39 72L63 85L55 47Z", "#cabaef", 2, "#cabaef") +
+        disc(38, 34, 31, "#dcf59b") +
+        lineArt("M22 35l11 11 21-25", "#153e36", 6) +
+        "</svg>";
+      function banner(title, body) {
+        return (
+          '<div class="earn">' +
+          medal() +
+          "<div><b>" +
+          title +
+          "</b><p>" +
+          body +
+          "</p></div></div>"
+        );
+      }
+      function earned(i) {
+        return state.learn[i]?.done;
+      }
+      function independent(i) {
+        return new Set(state.solo[i] || []).size;
+      }
+      function roadmap() {
+        let complete = topics.filter((_, i) => earned(i)).length,
+          count = topics.filter((_, i) => independent(i) >= 2).length;
+        let hardest = state.miss
+          .map((id) => bank[id]?.t)
+          .filter(Number.isInteger);
+        let next = hardest[0] ?? topics.findIndex((_, i) => !earned(i)),
+          destination = next < 0 ? "#exam" : "#t" + next;
+        let nextTitle = next < 0 ? "Rehearse the final" : titles[next];
+        return `<section class="path"><div class="ring" style="--fill:${(complete / 14) * 360}deg"><b>${complete}/14</b></div><div><strong>${complete ? "Your next step" : "One day to study?"}</strong><p>${hardest.length ? "Rebuild a missed skill, then retry it on paper." : "Try a model, solve a new problem on paper, then write two explanations."}</p><small>${complete} guided skills · ${count} independent skills</small></div><a class="btn go" href="${destination}">${nextTitle} →</a></section>
+ <details><summary>My milestones · what counts?</summary><p>Finish the steps in a model to earn a guided skill. Get two different practice problems right on the first try without opening help to earn an independent skill. These are practice milestones, not a predicted exam grade.</p>${units
+   .map((u, j) => {
+     let ts = topics.map((_, i) => i).filter((i) => unit(i) === j);
+     return (
+       '<div class="line">' +
+       u +
+       "<span>" +
+       ts.filter(earned).length +
+       "/" +
+       ts.length +
+       " guided · " +
+       ts.filter((i) => independent(i) >= 2).length +
+       "/" +
+       ts.length +
+       " independent</span></div>"
+     );
+   })
+   .join(
+     "",
+   )}<p>Problems corrected after a miss · ${Object.keys(state.repaired).length}</p><a href="#write">Practice the two written responses →</a></details>`;
+      }
+      function milestone(q, d, wasMissed) {
+        let i = q.t,
+          prev = independent(i),
+          box = $("#reward");
+        box.innerHTML = "";
+        if (!d.ok) return;
+        if (wasMissed) {
+          state.repaired[q.id] = true;
+          box.innerHTML = banner(
+            "Correction made",
+            "Cover the solution. Explain what you changed, then try a fresh problem.",
+          );
+          cue(1);
+          return;
+        }
+        if (
+          !d.attempted &&
+          !d.helpUsed &&
+          !d.hint &&
+          !$("#hint").open &&
+          !$(".coach").open
+        ) {
+          state.solo[i] = [...new Set([...(state.solo[i] || []), q.id])];
+          if (prev < 2 && independent(i) === 2) {
+            box.innerHTML = banner(
+              "Independent skill · " + topics[i][0],
+              'Two different problems, first try, without hints. <a href="#write">Explain a related idea in writing →</a>',
+            );
+            cue(2);
+            return;
+          }
+        }
+        cue(0);
+      }
+
+      function hazardSign(k) {
+        let shell = lineArt(
+          "M180 6L269 95L180 184L91 95Z",
+          "#cc302d",
+          7,
+          "white",
+        );
+        let flame = lineArt(
+          "M180 133C138 117 175 91 153 79Q178 82 174 50Q205 72 188 91Q206 87 206 77C227 119 200 133 180 133Z",
+          "#121512",
+          2,
+          "#121512",
+        );
+        return svg(
+          [
+            "Plain flame",
+            "Flame over a circle",
+            "Exclamation mark",
+            "Gas cylinder",
+          ][k],
+          shell +
+            [
+              flame,
+              '<g transform="translate(35 14) scale(.8)">' +
+                flame +
+                "</g>" +
+                disc(180, 134, 17, "white", "#111") +
+                lineArt("M146 152h68", "#111", 4),
+              lineArt("M172 49h16l-4 58h-8Z", "#111", 2, "#111") +
+                disc(180, 126, 7, "#111"),
+              '<g transform="rotate(-22 180 95)">' +
+                rectAt(143, 81, 78, 28, "#142120", 12) +
+                rectAt(132, 89, 14, 12, "#142120") +
+                "</g>",
+            ][k],
+          191,
+        );
+      }
+      function massStrip(n) {
+        return svg(
+          "Ten equal shares. " +
+            n +
+            " light atoms at 20 amu, " +
+            (10 - n) +
+            " heavy atoms at 22 amu.",
+          repeat(10, (j) => {
+            let x = 39 + 70 * (j % 5),
+              y = j < 5 ? 40 : 110;
+            return (
+              disc(x, y, j < n ? 23 : 29, j < n ? "#c7e8fa" : "#ffba8a") +
+              labelAt(x, y + 6, j < n ? 20 : 22)
+            );
+          }) + labelAt(180, 170, "One circle = 10% of the sample", 15),
+          189,
+        );
+      }
+      function pieces(n, g) {
+        return svg(
+          n + " groups of " + g,
+          repeat(n, (k) => {
+            let x = 181 + (k - (n - 1) / 2) * 115;
+            return (
+              rectAt(x - 54, 12, 108, 116, "#f4f0ff") +
+              labelAt(x, 42, g === 2 ? "Ca" : "Al", 22) +
+              repeat(
+                g,
+                (r) =>
+                  rectAt(x - 42, 50 + 24 * r, 84, 22, "#fff") +
+                  labelAt(x, 67 + 24 * r, g === 2 ? "OH" : "NO₃", 15),
+              )
+            );
+          }),
+          143,
+        );
+      }
+      function triple(first, mid, last) {
+        return svg(
+          "Compare periods and groups with the shown element tiles",
+          [
+            [first, 70, 15],
+            [mid, 70, 101],
+            [last, 210, 15],
+          ]
+            .map(
+              ([a, x, y]) =>
+                rectAt(x, y, 80, 76, "#d3eee2") +
+                labelAt(x + 40, y + 42, a, 27) +
+                labelAt(x + 40, y + 64, "Z = " + atoms.indexOf(a), 13),
+            )
+            .join("") +
+            lineArt("M160 54h40M110 92v7") +
+            labelAt(240, 115, "Same row →", 14) +
+            labelAt(240, 144, "Same group ↓", 14),
+          190,
+        );
+      }
+      function lattice(type) {
+        let metal = type === 2,
+          fluid = type === 1;
+        return svg(
+          [
+            "Ordered ionic solid",
+            "Mobile ions in molten salt",
+            "Metal cores surrounded by mobile electrons",
+          ][type],
+          repeat(12, (k) => {
+            let x = 58 + 81 * (k % 4) + (fluid ? Math.sin(k * 6.7) * 18 : 0),
+              y =
+                35 +
+                61 * Math.floor(k / 4) +
+                (fluid ? Math.cos(k * 4) * 10 : 0),
+              plus = metal || (k + Math.floor(k / 4)) % 2 === 0;
+            return (
+              '<g class="' +
+              (fluid ? "pulseDot" : "") +
+              '">' +
+              disc(x, y, 21, plus ? "#ffbc90" : "#c8bbff") +
+              labelAt(x, y + 7, plus ? "+" : "−", 21) +
+              "</g>"
+            );
+          }) +
+            (metal
+              ? repeat(
+                  12,
+                  (k) =>
+                    '<g class="pulseDot">' +
+                    disc(
+                      17 + 81 * (k % 4),
+                      55 + 61 * Math.floor(k / 4),
+                      9,
+                      "#dbf69d",
+                    ) +
+                    labelAt(
+                      17 + 81 * (k % 4),
+                      59 + 61 * Math.floor(k / 4),
+                      "−",
+                      13,
+                    ) +
+                    "</g>",
+                )
+              : ""),
+          198,
+        );
+      }
+      function molecule(kind) {
+        let [center, outer, pts] = [
+          [
+            "C",
+            "O",
+            [
+              [64, 99],
+              [296, 99],
+            ],
+          ],
+          [
+            "O",
+            "H",
+            [
+              [82, 161],
+              [278, 161],
+            ],
+          ],
+          [
+            "N",
+            "H",
+            [
+              [82, 138],
+              [182, 171],
+              [278, 138],
+            ],
+          ],
+          [
+            "C",
+            "H",
+            [
+              [180, 28],
+              [78, 129],
+              [277, 129],
+              [180, 171],
+            ],
+          ],
+        ][kind];
+        return svg(
+          [
+            "Linear carbon dioxide",
+            "Bent water",
+            "Pyramidal ammonia projected on paper",
+            "Tetrahedral methane projected on paper",
+          ][kind],
+          pts
+            .map(([x, y], k) => {
+              let p = lineArt(
+                "M180 99L" + x + " " + y,
+                "#153e36",
+                kind === 0 ? 12 : 4,
+              );
+              if (kind === 0)
+                p += lineArt("M180 99L" + x + " " + y, "#fffdf8", 5);
+              if (k === 1 && kind > 1)
+                p = lineArt(
+                  "M180 99L" + (x - 12) + " " + y + "h24Z",
+                  "#153e36",
+                  1,
+                  "#153e36",
+                );
+              if (k === 2 && kind > 1)
+                p = '<g stroke-dasharray="3 5">' + p + "</g>";
+              return (
+                p + disc(x, y, 20, "#c9bafa") + labelAt(x, y + 7, outer, 19)
+              );
+            })
+            .join("") +
+            disc(180, 99, 27, "#ffb589") +
+            labelAt(180, 106, center, 21) +
+            (kind === 1 || kind === 2
+              ? repeat(kind === 1 ? 2 : 1, (k) =>
+                  labelAt(180 + (kind === 1 ? k * 38 - 19 : 0), 66, "••", 19),
+                )
+              : "") +
+            (kind === 0 ? labelAt(180, 53, "←      →", 26) : ""),
+          202,
+        );
+      }
+      function lewisDiagram(b, l, r, tag = "N") {
+        let dots = (x, y, vertical = false) =>
+          disc(x - (vertical ? 0 : 5), y - (vertical ? 5 : 0), 2.6, "#153e36") +
+          disc(x + (vertical ? 0 : 5), y + (vertical ? 5 : 0), 2.6, "#153e36");
+        return svg(
+          tag +
+            " pair with " +
+            b +
+            " bond lines and " +
+            l +
+            " and " +
+            r +
+            " lone pairs",
+          repeat(b, (k) =>
+            lineArt(
+              "M135 " + (64 + (k - (b - 1) / 2) * 12) + "H225",
+              "#153e36",
+              4,
+            ),
+          ) +
+            [l, r]
+              .map((n, k) => {
+                let x = k ? 247 : 113;
+                return (
+                  labelAt(x, 76, tag, 34) +
+                  (n ? dots(x, 32) : "") +
+                  (n > 1 ? dots(x, 97) : "") +
+                  (n > 2 ? dots(x + (k ? 31 : -31), 64, true) : "")
+                );
+              })
+              .join(""),
+          128,
+        );
+      }
+      function miniTable() {
+        let list = [
+          "H",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "He",
+          "Li",
+          "Be",
+          "B",
+          "C",
+          "N",
+          "O",
+          "F",
+          "Ne",
+          "Na",
+          "Mg",
+          "Al",
+          "Si",
+          "P",
+          "S",
+          "Cl",
+          "Ar",
+          "K",
+          "Ca",
+          "Ga",
+          "Ge",
+          "As",
+          "Se",
+          "Br",
+          "Kr",
+        ];
+        return (
+          '<div class="termsgrid">' +
+          [1, 2, 13, 14, 15, 16, 17, 18]
+            .map((n) => "<small>" + n + "</small>")
+            .join("") +
+          list
+            .map((a, j) =>
+              a
+                ? '<button type="button" data-el="' +
+                  a +
+                  '" aria-label="' +
+                  a +
+                  ", group " +
+                  [1, 2, 13, 14, 15, 16, 17, 18][j % 8] +
+                  ", period " +
+                  (1 + Math.floor(j / 8)) +
+                  '"><small>' +
+                  (j > 25 ? j + 5 : atoms.indexOf(a)) +
+                  "</small>" +
+                  a +
+                  "</button>"
+                : "<span></span>",
+            )
+            .join("") +
+          "</div><small>Periods 1–4 · groups 3–12 omitted</small>"
+        );
+      }
+      function orbitControls() {
+        return (
+          '<div class="mathTile">2p</div><div class="arrange">' +
+          repeat(
+            3,
+            (k) =>
+              '<button type="button" data-orb="' +
+              k +
+              '" aria-label="Orbital ' +
+              (k + 1) +
+              ', empty">–</button>',
+          ) +
+          "</div><p>Tap a box to cycle through empty, ↑, ↑↓ and ↑↑.</p>"
+        );
+      }
+      function labTasks(i, v) {
+        let light = [7, 3, 8, 6][v % 4],
+          heavy = 10 - light,
+          z = [8, 7, 9, 6][v % 4],
+          p = z - 4,
+          sign = v % 2,
+          count = v % 2 ? 3 : 2;
+        let tasks = [],
+          pic = "",
+          name = titles[i];
+        const step = (q, a, h, s, opts = null, fig = "") =>
+          tasks.push({ q, a: String(a), h, s, opts, fig });
+        switch (i) {
+          case 0: {
+            let a = sign ? 0 : 1;
+            pic = hazardSign(a);
+            step(
+              "What warning does this symbol give?",
+              a ? "Oxidizer" : "Flammable",
+              "Look under the flame. Is there a circle?",
+              "The circle means an oxidizer can intensify a fire. A plain flame can warn that a substance catches fire.",
+              ["Flammable", "Oxidizer", "Corrosive", "Gas under pressure"],
+            );
+            step(
+              "Which warning fits this second symbol?",
+              a ? "Irritant or harmful exposure" : "Gas under pressure",
+              "Look for a punctuation mark or the outline of a tank.",
+              "Read the label for the specific precautions before using anything.",
+              [
+                "Corrosive",
+                "Gas under pressure",
+                "Irritant or harmful exposure",
+                "Severe acute toxicity",
+              ],
+              hazardSign(a ? 2 : 3),
+            );
+            step(
+              "A classmate spills a labeled liquid. What do you do first?",
+              "Stop, warn others and tell the teacher",
+              "Who can direct a safe cleanup?",
+              "Keep clear and follow your teacher’s directions. Do not guess how to clean it up.",
+              [
+                "Finish the measurement",
+                "Stop, warn others and tell the teacher",
+                "Wipe it up yourself",
+              ],
+            );
+            break;
+          }
+          case 1: {
+            let n = 13.5 + (v % 6);
+            pic = cylinder(n);
+            step(
+              "How many mL does one small interval represent? Type a number.",
+              1,
+              "Count gaps from 10 to 15.",
+              "Five mL divided by five gaps gives 1 mL per interval.",
+            );
+            step(
+              "Read the bottom of the water curve at eye level. Include mL.",
+              n + " mL",
+              "Halfway between two marks adds 0.5 mL.",
+              "The low point sits halfway past " +
+                Math.floor(n) +
+                ". Record the tenths place.",
+            );
+            let gross = (6.7 + (v % 4)).toFixed(1);
+            step(
+              "Subtract the empty boat. Give just the powder mass in g.",
+              (gross - 2.3).toFixed(1) + " g",
+              "The balance includes the container.",
+              "Tare the empty boat first next time so the balance displays just the sample.",
+              null,
+              svg(
+                "Empty boat 2.3 g, filled boat " + gross + " g",
+                repeat(2, (j) => {
+                  let x = 16 + j * 177;
+                  return (
+                    rectAt(x, 71, 150, 62, "#d0e7df") +
+                    rectAt(x + 22, 89, 106, 29, "white") +
+                    labelAt(x + 75, 110, (j ? gross : "2.3") + " g") +
+                    (j
+                      ? lineArt(
+                          "M213 55Q269 0 322 55Z",
+                          "#153e36",
+                          2,
+                          "#ffb98f",
+                        )
+                      : "") +
+                    lineArt(
+                      "M" + (x + 11) + " 48l18 23h91l18-23Z",
+                      "#153e36",
+                      3,
+                      "#e5ddff",
+                    )
+                  );
+                }),
+                151,
+              ),
+            );
+            break;
+          }
+          case 2: {
+            let g = sign ? 3 : 2,
+              n = 2 + (Math.floor(v / 2) % 2);
+            pic =
+              '<div class="mathTile">' +
+              n +
+              (sign ? "Al(NO₃)₃" : "Ca(OH)₂") +
+              "</div>" +
+              pieces(n, g);
+            step(
+              "How many O atoms are in just one parenthesized group?",
+              sign ? 3 : 1,
+              "Ignore both numbers outside the parentheses.",
+              "A missing subscript means one. A subscript only counts the symbol it follows.",
+            );
+            step(
+              "How many O atoms are in one formula unit?",
+              sign ? 9 : 2,
+              "Multiply by the number just after the closing parenthesis.",
+              g + " groups × " + (sign ? 3 : 1) + " O per group.",
+            );
+            step(
+              "Now count oxygen atoms in the full sample.",
+              n * (sign ? 9 : 2),
+              "The large coefficient multiplies the whole unit.",
+              n + " units × " + (sign ? 9 : 2) + " O per unit.",
+            );
+            break;
+          }
+          case 3:
+            pic = massStrip(light);
+            step(
+              "What fraction of atoms weigh 20 amu? Use a decimal.",
+              light / 10,
+              "Count the smaller blue circles. Divide by 10.",
+              light + " out of 10 means " + light * 10 + "%.",
+            );
+            step(
+              "Multiply 20 by that fraction. Give this contribution in amu.",
+              light * 2 + " amu",
+              "Use mass × fraction. Keep the unit.",
+              light / 10 + " × 20 amu accounts for the lighter atoms.",
+            );
+            step(
+              "Add the other contribution. Give the weighted average in amu.",
+              ((20 * light + 22 * heavy) / 10).toFixed(1) + " amu",
+              "Multiply 22 by " + heavy / 10 + " before adding.",
+              "20 × " +
+                light / 10 +
+                " + 22 × " +
+                heavy / 10 +
+                ". The result is nearer the more common mass.",
+            );
+            break;
+          case 4: {
+            let x = 420 + (v % 6) * 5,
+              a = [x, 510, 630],
+              b = [x, 560, 680];
+            pic = lines([
+              ["Reference A", a],
+              ["Reference B", b],
+              ["Unknown", sign ? a : b],
+            ]);
+            step(
+              "Which line is shared by both references? Include nm.",
+              x + " nm",
+              "Compare the leftmost marks.",
+              "A shared wavelength cannot distinguish these samples.",
+            );
+            step(
+              "Which reference matches both remaining lines?",
+              sign ? "A" : "B",
+              "Match both the middle and last marks.",
+              sign ? "510 and 630 nm match A." : "560 and 680 nm match B.",
+              ["A", "B"],
+            );
+            step(
+              "Which photon carries the most energy? Include nm.",
+              x + " nm",
+              "A larger drop makes a shorter wave.",
+              "The shortest wavelength corresponds to the greatest photon energy.",
+            );
+            break;
+          }
+          case 5:
+            pic =
+              '<div class="mathTile">' +
+              atoms[z] +
+              " · " +
+              z +
+              " e⁻</div>" +
+              svg(
+                "Two electrons in 1s, two in 2s, then three empty 2p boxes",
+                repeat(
+                  5,
+                  (k) =>
+                    rectAt(
+                      10 + k * 70,
+                      45,
+                      60,
+                      58,
+                      k < 2 ? "#d8f394" : "#fff",
+                    ) +
+                    labelAt(40 + k * 70, 30, ["1s", "2s", "2p", "", ""][k]) +
+                    labelAt(40 + k * 70, 82, k < 2 ? "↑↓" : "?", 23),
+                ),
+                115,
+              );
+            step(
+              "After 1s² and 2s², how many electrons go into 2p?",
+              p,
+              "Subtract four from the neutral atom’s electron count.",
+              z + " − 4 = " + p + ".",
+            );
+            step(
+              "Arrange " + p + " electrons in the three 2p orbitals.",
+              p,
+              "Put one in each available box before pairing.",
+              "Electrons in a pair have opposite spins. Each orbital takes at most two.",
+              "orb",
+              orbitControls(),
+            );
+            step(
+              "How many valence electrons are in the entire second level?",
+              p + 2,
+              "Add the 2s and 2p electrons.",
+              "2s² 2p" + sup(p) + " has " + (2 + p) + " outer electrons.",
+            );
+            break;
+          case 6: {
+            let a = [
+              ["Br", 17, 4, "Halogen"],
+              ["Mg", 2, 3, "Alkaline earth metal"],
+              ["K", 1, 4, "Alkali metal"],
+              ["Ne", 18, 2, "Noble gas"],
+            ][v % 4];
+            pic = miniTable();
+            step(
+              "Find period " + a[2] + ", group " + a[1] + ". Select its tile.",
+              a[0],
+              "Count rows from hydrogen, then follow the group number.",
+              a[0] + " is in row " + a[2] + ", column " + a[1] + ".",
+              "tile",
+            );
+            step(
+              "How many valence electrons does " + a[0] + " have?",
+              a[1] > 10 ? a[1] - 10 : a[1],
+              "For groups 13–18 use the ones digit except for helium.",
+              "The outer count explains similar reactivity within the family.",
+            );
+            step(
+              "Which family does " + a[0] + " belong to?",
+              a[3],
+              "Groups 1, 2, 17 and 18 have special names.",
+              "Members of a family share a valence pattern.",
+              ["Noble gas", "Alkali metal", "Alkaline earth metal", "Halogen"],
+            );
+            break;
+          }
+          case 7: {
+            let [a, b, c] = [
+              ["Na", "K", "S"],
+              ["Be", "Mg", "O"],
+              ["Li", "Na", "F"],
+              ["Mg", "Ca", "Cl"],
+            ][v % 4];
+            pic = triple(a, b, c);
+            step(
+              "Which is larger down the group?",
+              b,
+              "Follow the column. Which has an extra shell?",
+              b + " has an additional energy level and more shielding.",
+              [a, b],
+            );
+            step(
+              "Which is smaller across the row?",
+              c,
+              "Which nucleus has more protons pulling on the same main level?",
+              c + " has greater effective nuclear charge.",
+              [a, c],
+            );
+            step(
+              "Write the order from largest to smallest. Use > between symbols.",
+              b + " > " + a + " > " + c,
+              "Put the larger of the column pair first.",
+              "Compare shell count first, then nuclear pull within a row.",
+            );
+            break;
+          }
+          case 8: {
+            let [x, y, a, b] = sign
+              ? ["Na", "K", 496, 419]
+              : ["Mg", "Al", 738, 578];
+            pic = svg(
+              "First ionization energy in kJ/mol. " +
+                x +
+                " " +
+                a +
+                ", " +
+                y +
+                " " +
+                b,
+              labelAt(180, 23, "First ionization energy · kJ/mol", 16) +
+                [a, b]
+                  .map(
+                    (n, k) =>
+                      labelAt(31, 67 + k * 52, k ? y : x) +
+                      rectAt(
+                        60,
+                        43 + k * 52,
+                        n * 0.31,
+                        34,
+                        k ? "#ffbf9c" : "#c9b7ff",
+                      ) +
+                      labelAt(321, 66 + k * 52, n),
+                  )
+                  .join(""),
+              145,
+            );
+            step(
+              "Which loses an electron more easily?",
+              y,
+              "Find the smaller energy cost.",
+              "Lower ionization energy means less energy is needed to remove an electron.",
+              [x, y],
+            );
+            step(
+              "What is the difference? Include kJ/mol.",
+              a - b + " kJ/mol",
+              "Subtract the shorter bar from the longer one.",
+              a +
+                " − " +
+                b +
+                " = " +
+                (a - b) +
+                " kJ/mol. " +
+                (sign
+                  ? "K has an extra occupied shell."
+                  : "Al loses a 3p electron more easily than Mg loses a 3s electron. Data beat general trends."),
+            );
+            step(
+              "Now two atoms share electrons. Which term compares their pull?",
+              "Electronegativity",
+              "This time there is a bond.",
+              "Electron affinity is about gaining an electron. Ionization energy is about removal.",
+              ["Ionization energy", "Electron affinity", "Electronegativity"],
+            );
+            break;
+          }
+          case 9: {
+            let n = sign ? 3 : 2,
+              x = sign ? "Al" : "Mg";
+            pic = svg(
+              "Neutral " +
+                x +
+                " with " +
+                n +
+                " outer electrons and " +
+                n +
+                " fluorines with seven each",
+              dots(x, n, 180, 51) +
+                repeat(n, (k) =>
+                  dots("F", 7, 180 + (k - (n - 1) / 2) * 115, 150),
+                ),
+              198,
+            );
+            step(
+              "How many electrons can " +
+                x +
+                " donate to fill these fluorine shells?",
+              n,
+              "Each F is one short of an octet.",
+              "Transfer one electron to each fluorine.",
+            );
+            step(
+              "What charge is left on " + x + "? Write the sign first.",
+              "+" + n,
+              "Electrons are negative. Losing them leaves more protons.",
+              "The nucleus stays unchanged. Losing " +
+                n +
+                " electrons leaves a +" +
+                n +
+                " charge.",
+            );
+            step(
+              "Type the neutral formula. Use ordinary digits.",
+              x + "F" + n,
+              "Each fluoride has charge −1.",
+              "One metal ion balances " + n + " fluoride ions.",
+              null,
+              svg(
+                "Metal cation and fluoride ions with completed octets",
+                labelAt(180, 34, "[" + x + "]" + sup(n) + "⁺", 23) +
+                  repeat(n, (k) => {
+                    let xx = 180 + (k - (n - 1) / 2) * 113;
+                    return (
+                      dots("F", 8, xx, 101) +
+                      labelAt(xx - 37, 112, "[", 36) +
+                      labelAt(xx + 37, 112, "]", 36) +
+                      labelAt(xx + 44, 69, "−")
+                    );
+                  }),
+                150,
+              ),
+            );
+            break;
+          }
+          case 10:
+            for (let j of [0, 1, 2])
+              step(
+                "What can move through " +
+                  ["solid salt", "molten salt", "solid copper"][j] +
+                  " to carry current?",
+                ["Neither", "Ions", "Electrons"][j],
+                "Having charge is not enough. It must travel.",
+                [
+                  "The ions vibrate around fixed positions.",
+                  "Melting lets charged ions travel.",
+                  "Positive cores stay in place while delocalized electrons move.",
+                ][j],
+                ["Ions", "Electrons", "Neither"],
+                lattice(j),
+              );
+            break;
+          case 11: {
+            let [x, p, y, n] = [
+              ["Al", 3, "SO₄", 2],
+              ["Ca", 2, "PO₄", 3],
+              ["Ca", 2, "OH", 1],
+              ["NH₄", 1, "CO₃", 2],
+            ][v % 4];
+            let display = (u, w) =>
+              svg(
+                "Charge groups for " + x + " and " + y,
+                [
+                  [x, p, u],
+                  [y, n, w],
+                ]
+                  .map(([symbol, val, num], r) =>
+                    repeat(num, (k) => {
+                      let X = 180 + (k - (num - 1) / 2) * 112;
+                      return (
+                        rectAt(
+                          X - 50,
+                          10 + r * 78,
+                          100,
+                          65,
+                          r ? "#e2dcff" : "#ffdab8",
+                        ) +
+                        labelAt(X, 36 + r * 78, symbol, 20) +
+                        labelAt(X, 63 + r * 78, (r ? "−" : "+").repeat(val), 21)
+                      );
+                    }),
+                  )
+                  .join(""),
+                164,
+              );
+            pic = display(1, 1);
+            step(
+              "How many " +
+                x +
+                " ions are needed in the smallest balanced group?",
+              n,
+              "Match the first shared multiple of " + p + " and " + n + ".",
+              n + " positive ions give +" + p * n + ".",
+            );
+            step(
+              "How many " + y + " ions cancel that charge?",
+              p,
+              "Divide " + p * n + " by " + n + ".",
+              p + " negative ions give −" + p * n + ".",
+              null,
+              display(n, 1),
+            );
+            step(
+              "Write the formula. Keep repeated groups together.",
+              norm(part(x, n) + part(y, p)),
+              "Use parentheses for more than one copy of a polyatomic ion.",
+              "Check the total. " +
+                n +
+                " × (+" +
+                p +
+                ") + " +
+                p +
+                " × (−" +
+                n +
+                ") = 0.",
+              null,
+              display(n, p),
+            );
+            break;
+          }
+          case 12: {
+            let k = v % 4;
+            let a = ["CO₂", "H₂O", "NH₃", "CH₄"][k];
+            pic = molecule(k) + "<b>" + a + "</b>";
+            step(
+              "Count electron regions at the central atom.",
+              k === 0 ? 2 : 4,
+              "One bond, even a double, is one region. Add lone pairs.",
+              [
+                "Two double bonds give two regions.",
+                "Two O–H bonds and two lone pairs make four.",
+                "Three bonds and one lone pair make four.",
+                "Four bonds make four.",
+              ][k],
+            );
+            step(
+              "Name the shape of the atoms.",
+              ["Linear", "Bent", "Trigonal pyramidal", "Tetrahedral"][k],
+              "Count only atom positions when naming the shape.",
+              "Lone pairs affect shape but are not atoms. Solid and dashed wedges show depth.",
+              ["Bent", "Linear", "Tetrahedral", "Trigonal pyramidal"],
+            );
+            step(
+              "Does the molecule have a net dipole?",
+              k === 0 || k === 3 ? "No" : "Yes",
+              "Do the bond pulls cancel in this shape?",
+              k === 0 || k === 3
+                ? "The equal pulls balance by symmetry."
+                : "The bond pulls do not cancel in this shape.",
+              ["Yes", "No"],
+            );
+            break;
+          }
+          case 13: {
+            let x = sign ? "O" : "N",
+              t = sign ? 12 : 10,
+              b = sign ? 2 : 3;
+            pic = lewisDiagram(b - 1, 5 - b, 5 - b, x);
+            step(
+              "Count the electrons actually drawn, including the mistake.",
+              t + 2,
+              "Two per line and two per pair of dots.",
+              (b - 1) * 2 +
+                " bonding electrons plus " +
+                (5 - b) * 4 +
+                " nonbonding electrons.",
+            );
+            step(
+              "How many electrons should " + x + "₂ have?",
+              t,
+              "Use the valence count of each neutral atom.",
+              t / 2 +
+                " + " +
+                t / 2 +
+                " = " +
+                t +
+                ". The original sketch spends two too many.",
+            );
+            step(
+              "Repair the drawing. Change bonds and lone pairs until the budget and both octets work.",
+              b,
+              "Trade one lone pair from each atom for one new shared pair.",
+              "The bond now has " +
+                b +
+                " shared pairs. Both atoms see eight electrons.",
+              "repair",
+              '<div id="repairArt"></div><label>Bond lines<input type="range" min="1" max="3" value="' +
+                (b - 1) +
+                '"></label><label>Lone pairs on each atom<input type="range" min="0" max="3" value="' +
+                (5 - b) +
+                '"></label>',
+            );
+            break;
+          }
+        }
+        return { tasks, pic, name };
+      }
+
+      function stepMatch(x, a, i) {
+        let v = norm(x).replaceAll(" ", ""),
+          expected = norm(a).replaceAll(" ", "");
+        let m = expected.match(/^([0-9.]+)(mL|amu|nm|g|kJ\/mol)?$/);
+        if (m) {
+          let r = v.match(/^(\d*\.?\d+)(mL|amu|nm|g|kJ\/mol)?$/);
+          return !!r && +r[1] === +m[1] && m[2] === r[2];
+        }
+        if ([6, 7, 9, 11].includes(i)) return v === expected;
+        return v.toLowerCase() === expected.toLowerCase();
+      }
+      function guide(i, focus = false) {
+        let data = (state.learn[i] ??= { v: 0, pos: 0 }),
+          v = data.v,
+          { name, pic, tasks } = labTasks(i, v),
+          k = data.pos,
+          s = tasks[k],
+          host = $("#guide");
+        host.style.setProperty("--tone", colors[unit(i)]);
+        if (!s) {
+          host.innerHTML =
+            banner(
+              "Guided skill · " + topics[i][0],
+              "You finished all three steps. Now try two different questions without hints.",
+            ) +
+            '<div class="row"><a class="btn go" href="#p' +
+            i +
+            '">Practice on paper →</a><button id="once">Repeat the model</button></div>';
+          $("#once").onclick = () => {
+            data.pos = 0;
+            data.v++;
+            save();
+            guide(i, true);
+          };
+          if (focus) $("#once").focus();
+          return;
+        }
+        let orbital = [0, 0, 0],
+          tile = "",
+          attempt = 0;
+        let answerField = Array.isArray(s.opts)
+          ? '<select id="miniAnswer" required><option value="">Choose…</option>' +
+            shuffle(s.opts)
+              .map((x) => "<option>" + x + "</option>")
+              .join("") +
+            "</select>"
+          : s.opts
+            ? ""
+            : '<input id="miniAnswer" autocomplete="off" spellcheck="false" required>';
+        host.innerHTML = `<div class="rail" aria-hidden="true">${repeat(3, (j) => '<i class="' + (j <= k ? "on" : "") + '"></i>')}</div><small>Guided practice · ${k + 1} of 3</small><h2 tabindex="-1" id="taskName">${name}</h2><div class="bench"><div class="diagram">${s.fig || pic}</div><div><form id="mini"><label>${s.q}${answerField}</label><button class="go">Check this step</button></form><details><summary>Show me how to start</summary>${s.h}</details><div role="status" id="stepResult"></div></div></div><div class="row"><a href="#p${i}">Try exam questions →</a><a href="#sketch" id="drawNow">Sketch it</a></div>`;
+        if (focus) $("#taskName").focus();
+        $("#drawNow").onclick = (e) => {
+          e.preventDefault();
+          $("#jump").click();
+        };
+        let out = $("#stepResult"),
+          done = false;
+        host.querySelectorAll("[data-el]").forEach(
+          (el) =>
+            (el.onclick = () => {
+              if (done) return;
+              tile = el.dataset.el;
+              host
+                .querySelectorAll("[data-el]")
+                .forEach((b) =>
+                  b.setAttribute("aria-pressed", String(b === el)),
+                );
+            }),
+        );
+        host.querySelectorAll("[data-orb]").forEach(
+          (el) =>
+            (el.onclick = () => {
+              if (done) return;
+              let j = +el.dataset.orb;
+              orbital[j] = (orbital[j] + 1) % 4;
+              el.textContent = ["–", "↑", "↑↓", "↑↑"][orbital[j]];
+              el.setAttribute(
+                "aria-label",
+                "Orbital " +
+                  (j + 1) +
+                  ", " +
+                  ["empty", "one up", "paired", "two up"][orbital[j]],
+              );
+            }),
+        );
+        let sliders = host.querySelectorAll("input[type=range]");
+        if (s.opts === "repair") {
+          let redraw = () => {
+            let [b, l] = Array.from(sliders, (x) => +x.value);
+            $("#repairArt").innerHTML =
+              lewisDiagram(b, l, l, v % 2 ? "O" : "N") +
+              "<p>" +
+              b +
+              " bond lines · " +
+              l +
+              " lone pairs per atom</p>";
+          };
+          sliders.forEach((x) => (x.oninput = redraw));
+          redraw();
+        }
+        $("#mini").onsubmit = (e) => {
+          e.preventDefault();
+          if (done) return;
+          let response = $("#miniAnswer")?.value || tile,
+            ok = stepMatch(response, s.a, i),
+            advice = s.h;
+          if (s.opts === "orb") {
+            let n = orbital.reduce((t, x) => t + Math.min(x, 2), 0);
+            ok = false;
+            if (orbital.includes(3))
+              advice =
+                "Pauli check · Two arrows in the same orbital must point in opposite directions.";
+            else if (n !== +s.a)
+              advice =
+                "You placed " + n + " electrons. The target is " + s.a + ".";
+            else if (orbital.includes(0) && orbital.includes(2))
+              advice =
+                "Hund check · Give each box one arrow before making pairs.";
+            else ok = true;
+          }
+          if (s.opts === "repair") {
+            let [b, l] = Array.from(sliders, (x) => +x.value);
+            ok = b === +s.a && b + l === 4;
+            advice =
+              "Your drawing spends " +
+              (2 * b + 4 * l) +
+              " electrons. Each atom sees " +
+              (2 * b + 2 * l) +
+              " of 8. " +
+              s.h;
+          }
+          if (!ok) {
+            attempt++;
+            out.className = "bad";
+            out.innerHTML =
+              "<b>Recheck this step.</b> " +
+              advice +
+              (attempt > 1
+                ? "<p>Compare with " +
+                  (s.opts === "orb"
+                    ? repeat(3, (j) =>
+                        j < +s.a - 3 ? "[↑↓] " : j < +s.a ? "[↑] " : "[ ] ",
+                      )
+                    : s.opts === "repair"
+                      ? s.a + " lines and " + (4 - s.a) + " lone pairs per atom"
+                      : esc(s.a)) +
+                  ". " +
+                  s.s +
+                  "</p>"
+                : "");
+            return;
+          }
+          done = true;
+          host
+            .querySelectorAll("input,select,button")
+            .forEach((el) => (el.disabled = true));
+          data.pos++;
+          if (data.pos === 3) data.done = true;
+          save();
+          cue(data.pos === 3 ? 2 : 1);
+          out.className = "good";
+          out.innerHTML =
+            "<b>Correct.</b> " +
+            s.s +
+            '<p><button id="advance">' +
+            (k === 2 ? "See milestone →" : "Next step →") +
+            "</button></p>";
+          $("#advance").onclick = () => guide(i, true);
+          $("#advance").focus();
+        };
+      }
+      function specificHelp(q) {
+        let t = q.t,
+          stem = q.q;
+        if (t === 3 && /amu|weighted/.test(stem))
+          return [
+            "Weight the masses",
+            "Turn each percent into a decimal. Multiply each mass by its own decimal, then add.",
+            "If 80% weigh 10 amu and 20% weigh 11 amu, use 0.80 × 10 + 0.20 × 11 = 10.2 amu. Check which mass is closer.",
+            "What decimal represents 35%?",
+            "0.35|.35",
+            "Divide the percent by 100.",
+          ];
+        if (t === 1 && /boat|mass|balance|powder/i.test(stem))
+          return [
+            "Remove the container",
+            "A balance reads everything resting on it. Tare the empty container to set the display to zero.",
+            "If a boat plus powder reads 7.5 g and the boat alone reads 2.0 g, subtract 2.0 g for 5.5 g.",
+            "Empty boat 1.0 g. Full boat 4.5 g. Give the sample mass with units.",
+            "3.5 g",
+            "Full minus empty leaves just the sample.",
+          ];
+        if (t === 6 && /group|period|atomic number/i.test(stem))
+          return coaching[6];
+        if (t === 7 && /pm|distance|charges/i.test(stem))
+          return [
+            "Compare electric forces",
+            "Hold one variable still. More charge makes a stronger force. Moving farther apart weakens it.",
+            "Two opposite charges at 150 pm attract more strongly than the same pair at 250 pm.",
+            "Equal charges at 100 pm and 200 pm. Which distance gives stronger attraction?",
+            "100 pm|100",
+            "Closer charges interact more strongly.",
+          ];
+        if (t === 2 && /tile|proton|atomic number/i.test(stem))
+          return [
+            "Read an element tile",
+            "The whole atomic number counts protons. The decimal mass is an average over isotopes.",
+            "Carbon has atomic number 6. Every carbon atom has 6 protons even when its mass changes.",
+            "An atom has 9 protons. What is its atomic number?",
+            "9",
+            "The proton count determines atomic number.",
+          ];
+        if (t === 10 && /distance|lattice|attract/i.test(stem))
+          return [
+            "Compare lattices",
+            "Compare charge magnitudes first if distance is fixed. At equal charges, compare ion sizes.",
+            "Smaller ions bring centers closer. That usually means stronger attraction and a higher melting point.",
+            "At equal distance, which attracts more strongly, +1 with −1 (A) or +2 with −2 (B)?",
+            "B",
+            "The second pair has larger charge magnitudes.",
+          ];
+        if (t === 11 && /Name |name for|name of/i.test(stem))
+          return [
+            "Read the ion names",
+            "Name the cation first. A single-atom anion ends in -ide. Keep polyatomic ion names.",
+            "For CuCl₂, two chloride ions total −2. Copper must have charge +2, so use copper(II) chloride.",
+            "In FeO, oxide is 2−. Which Roman numeral follows iron?",
+            "II|(II)",
+            "One iron balances one 2− ion.",
+          ];
+        if (t === 12 && /name|formula|oxide|trichloride/i.test(stem))
+          return [
+            "Translate molecular prefixes",
+            "Count atoms using mono, di, tri, tetra, penta, hexa, hepta, octa, nona, deca for 1–10.",
+            "SO₂ has one sulfur and two oxygen atoms. Omit mono on the first, giving sulfur dioxide.",
+            "How many atoms does hexa mean?",
+            "6|six",
+            "Hexa is the sixth prefix.",
+          ];
+        if (t === 8 && /precipitate|dissolved|sulfate/i.test(stem))
+          return [
+            "Read the evidence",
+            "A precipitate is a solid that forms from a solution. Compare clear samples with cloudy or solid-containing ones.",
+            "Two solids in five samples supports a claim about those five tests. It does not establish a rule for every salt.",
+            "How many of those five did not form solids?",
+            "3|three",
+            "Subtract the two solids from the five tests.",
+          ];
+        return coaching[t];
+      }
+      function heatingPlot(step) {
+        let points = [
+          [46, 154],
+          [104, 108],
+          [171, 108],
+          [231, 48],
+          [300, 48],
+          [337, 17],
+        ];
+        return svg(
+          "Heating curve. " +
+            [
+              "Warming solid",
+              "Melting plateau",
+              "Warming liquid",
+              "Boiling plateau",
+              "Warming gas",
+            ][step],
+          lineArt("M34 12V170H350") +
+            labelAt(65, 18, "Temp.", 13) +
+            labelAt(261, 191, "Energy added →", 14) +
+            repeat(
+              5,
+              (j) =>
+                lineArt(
+                  "M" + points[j].join(" ") + "L" + points[j + 1].join(" "),
+                  j === step ? "#b33454" : "#56756c",
+                  j === step ? 8 : 3,
+                ) +
+                labelAt(
+                  (points[j][0] + points[j + 1][0]) / 2,
+                  (points[j][1] + points[j + 1][1]) / 2 - 13,
+                  "ABCDE"[j],
+                  14,
+                ),
+            ) +
+            disc(points[step][0], points[step][1], 5, "#ffe081"),
+          204,
+        );
+      }
+      function extra() {
+        main.innerHTML = `<div class="work"><a href="#home">← Topics</a><h1>Beyond the packet</h1><p>These ideas appear on Mr. Ward’s student practice form. They are extra review, not a prediction of individual final questions.</p>
+ <section class="stage" style="--tone:#d5efe7"><small>01 / Physical changes</small><h2>Where does the energy go?</h2><div class="bench"><div class="diagram" id="plot"></div><div><label>Move along the curve<input id="heat" type="range" min="0" max="4" value="1"></label><div id="phase" aria-live="polite"></div></div></div>
+ <p>For a pure substance at constant pressure, which two segments show a phase change?</p><div class="arrange" id="segments">${"ABCDE"
+   .split("")
+   .map((s) => '<button aria-pressed="false">' + s + "</button>")
+   .join("")}</div><div id="heatResult" role="status"></div></section>
+ <section class="stage" style="--tone:#ffe2cf"><small>02 / Chemical changes</small><h2>Where did the wax go?</h2><div class="bench"><div class="diagram" id="candle"></div><div><p>Try removing one requirement in this model.</p>${["Fuel · wax vapor", "Oxygen", "Enough heat"].map((x) => '<label><input type="checkbox" checked> ' + x + "</label>").join("")}<p id="burn" aria-live="polite"></p></div></div>
+ <p>Complete combustion turns wax vapor and oxygen into carbon dioxide and water vapor. Atoms move into the air. Melting alone leaves the wax chemically unchanged.</p>
+ <label>A closed model starts with 2 g wax vapor and 7 g oxygen. What is the total mass afterward, including any leftovers?<input id="grams" placeholder="Include g"></label><button id="massCheck">Check mass</button><div id="massResult" role="status"></div></section>
+ <div id="bonus"></div><a href="#mix" class="btn go">Try mixed practice →</a> <a href="#t0">Safety review</a></div>`;
+        let solved = [false, false],
+          finish = (j) => {
+            if (solved[j]) return;
+            solved[j] = true;
+            if (solved.every(Boolean)) {
+              $("#bonus").innerHTML = banner(
+                "Evidence check complete",
+                "A plateau changes the phase. Combustion changes the substances. Explain why both conserve mass.",
+              );
+              cue(2);
+            } else cue(1);
+          };
+        let heat = $("#heat");
+        heat.oninput = () => {
+          let n = +heat.value;
+          $("#plot").innerHTML = heatingPlot(n);
+          $("#phase").innerHTML =
+            "<b>" +
+            "ABCDE"[n] +
+            " · " +
+            ["Solid", "Solid + liquid", "Liquid", "Liquid + gas", "Gas"][n] +
+            "</b><p>" +
+            (n % 2
+              ? "Temperature holds steady. Added energy changes particle arrangement and separation."
+              : "Temperature rises as average kinetic energy increases.") +
+            "</p>";
+        };
+        heat.oninput();
+        let picks = new Set();
+        document.querySelectorAll("#segments button").forEach(
+          (el, j) =>
+            (el.onclick = () => {
+              if (picks.has(j)) picks.delete(j);
+              else picks.add(j);
+              el.setAttribute("aria-pressed", String(picks.has(j)));
+              let ok = picks.size === 2 && picks.has(1) && picks.has(3);
+              $("#heatResult").textContent = ok
+                ? "Correct. B is melting and D is boiling."
+                : picks.size < 2
+                  ? "Find both stretches with no temperature change."
+                  : "Keep only the horizontal stretches.";
+              if (ok) finish(0);
+            }),
+        );
+        let requirements = [...main.querySelectorAll("[type=checkbox]")];
+        function burn() {
+          let on = requirements.every((e) => e.checked);
+          $("#candle").innerHTML = svg(
+            "Candle " + (on ? "burning" : "out"),
+            rectAt(135, 101, 90, 86, "#d5c6fa") +
+              lineArt("M180 101V78") +
+              (on
+                ? lineArt(
+                    "M180 88Q141 81 180 14Q219 81 180 88Z",
+                    "#c05425",
+                    3,
+                    "#ffb550",
+                  ) +
+                  labelAt(83, 45, "CO₂ ↑") +
+                  labelAt(273, 45, "H₂O ↑") +
+                  labelAt(80, 106, "O₂ →")
+                : labelAt(180, 45, "No flame")),
+            205,
+          );
+          $("#burn").textContent = on
+            ? "All three conditions are present. Wax vapor reacts with oxygen."
+            : "The flame cannot keep burning without all three conditions.";
+        }
+        requirements.forEach((el) => (el.onchange = burn));
+        burn();
+        $("#massCheck").onclick = () => {
+          let ok = stepMatch($("#grams").value, "9 g", 1);
+          $("#massResult").textContent = ok
+            ? "Correct. Products and any leftovers still total 9 g."
+            : "Count both starting substances, including the gas. Use g.";
+          if (ok) finish(1);
+        };
+      }
+      function vocabTrack(el, id) {
+        let strip = el.querySelector(".pairbar"),
+          areas = [...el.querySelectorAll("textarea")];
+        function update() {
+          let text = areas
+            .map((a) => a.value)
+            .join(" ")
+            .toLowerCase()
+            .replaceAll("’", "'");
+          strip.innerHTML = terms[id]
+            .split(", ")
+            .map((t) => {
+              let used = t
+                .toLowerCase()
+                .replaceAll("’", "'")
+                .split(" or ")
+                .some((word) => text.includes(word));
+              return (
+                '<span class="' +
+                (used ? "used" : "") +
+                '">' +
+                (used ? "✓ " : "") +
+                t +
+                "</span>"
+              );
+            })
+            .join("");
+        }
+        areas.forEach((a) => a.addEventListener("input", update));
+        update();
+      }
+
       function home() {
-        main.innerHTML = `<section class="hero"><div><small>O’Farrell / 2029 · Semester 1</small><h1>Chemistry<br><em>final prep.</em></h1><p>Grab scratch paper. Try a short round with help, or rehearse all 40 questions and check your work at the end.</p><div class="row"><a class="btn go" href="#mix">12 with help →</a><a class="btn" href="#exam">${state.exam?.finished ? "Test results" : state.exam ? "Resume test" : "40-question final"}</a></div></div>${art}</section>
-<div class="row"><h2>One day to study?</h2></div><p>If you feel lost, choose a topic below and start with one guided step. If you know the basics, try 12 with help. Review your misses, then <a href="#write">draft two explanations</a>. Each unit is worth 10 questions. Give all four a turn.</p>
+        main.innerHTML = `<section class="hero"><div><small>O’Farrell / 2029 · Semester 1</small><h1>Chemistry<br><em>final prep.</em></h1><p>Start with a model. Try a problem on paper. Then take the 40-question practice final and see where to focus.</p><div class="row"><a class="btn go" href="#t0">Learn by doing →</a><a class="btn" href="#mix">12 with help</a><a class="btn" href="#exam">${state.exam?.finished ? "Test results" : state.exam ? "Resume test" : "40-question final"}</a></div></div>${art}</section>
+${roadmap()}<div class="row"><h2>Choose a skill</h2><a href="#extra">Heating curves &amp; combustion ↗</a></div>
 <p><b>${new Set(state.log.map((x) => bank[x.id].t)).size} of 14 topics tried</b> · <a href="#missed">${state.miss.length} to retry</a> · <a href="#book">Review my work</a></p>
-<div class="grid">${units.map((u, j) => `<section class="panel unit" style="--tone:${colors[j]}"><small>${u} · pp. ${["1–3", "4–6", "7–9", "10–14"][j]}</small><h3>${themes[j]}</h3>${topics.map((t, i) => (unit(i) === j ? `<a href="#t${i}"><b>${String(i + 1).padStart(2, "0")}</b>${t[0]}<span>${stat(i)}</span></a>` : "")).join("")}</section>`).join("")}</div>
-<details open><summary>What’s on the final?</summary><p>Mr. Ward’s review lists 40 multiple-choice questions in Google Forms, 10 per unit. Choose two written responses. His review and numbered list show 12 choices, although the writing sheet heading says 16. Follow the list provided on exam day. Check with him about calculators and reference sheets.</p><p>These are original study activities. For class materials, visit <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Mr. Ward’s Semester 1 page</a> for the study guide, audio review and official practice.</p></details>`;
+<div class="grid">${units.map((u, j) => `<section class="panel unit" style="--tone:${colors[j]}"><div class="unithead"><div><small>${u} · pp. ${["1–3", "4–6", "7–9", "10–14"][j]}</small><h3>${themes[j]}</h3></div>${illustration(j)}</div>${topics.map((t, i) => (unit(i) === j ? `<a href="#t${i}"><b>${String(i + 1).padStart(2, "0")}</b>${t[0]}<span>${stat(i)}</span></a>` : "")).join("")}</section>`).join("")}</div>
+<details open><summary>Where should I spend my time?</summary><p><b>Practice first</b> · The review, writing prompts and teacher practice overlap on lab decisions, particle counts, light, valence electrons, trends, electron transfer and polarity. Practice explaining why, using the particles or measurements as evidence.</p><p><b>Also on the practice form</b> · <a href="#extra">Read a heating curve and trace the mass of a burning candle.</a> These are study priorities. The exact exam items are unknown.</p><p><a href="#write">Draft two written responses</a> · <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Class practice and audio</a></p></details><details><summary>What’s on the final?</summary><p>Mr. Ward’s review lists 40 multiple-choice questions in Google Forms, 10 per unit. Choose two written responses. His review and numbered list show 12 choices, although the writing sheet heading says 16. Follow the list provided on exam day. Check with him about calculators and reference sheets.</p><p>These are original study activities. For class materials, visit <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Mr. Ward’s Semester 1 page</a> for the study guide, audio review and official practice.</p></details>`;
       }
       const motion = (i) =>
         i === 4
@@ -2731,13 +4826,11 @@
           : "";
       function topic(i) {
         let [title, q, how, ex, ask, sample, r] = topics[i];
-        main.innerHTML = `<div class="work"><a href="#home">← Topics</a> · <small>${units[unit(i)]} / page ${i + 1}</small><h1>${title}</h1><p><b>${q}</b></p><p>${how}</p><div class="row"><a href="#p${i}" class="btn go">Practice without notes →</a><a href="#sketch" id="jump">Open whiteboard</a></div>
-${scaffold(i, true)}<div class="lab" style="--tone:${colors[unit(i)]}">${motion(i)}<div id="experiment"></div></div>
-<details><summary>Walk through an example</summary><p>${ex}</p></details>
-<h3>Explain it back</h3>${field("reason" + i, ask)}<div id="compare"></div>
+        main.innerHTML = `<div class="work"><a href="#home">← Topics</a> · <small>${units[unit(i)]} / page ${i + 1}</small><h1>${title}</h1><p>${q}</p><section class="stage" id="guide"></section><div class="row"><a id="jump" href="#sketch">Open whiteboard</a> · <a href="#p${i}">Five practice questions →</a></div><details><summary>Why it works · worked example</summary><p>${how}</p><div class="note">${ex}</div></details>${scaffold(i)}<details><summary>Explore freely · change the model</summary><div class="lab" style="--tone:${colors[unit(i)]}">${motion(i)}<div id="experiment"></div></div></details><h3>Explain it back</h3>${field("reason" + i, ask)}<div id="compare"></div>
 ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
 <details><summary>More help · watch or explore</summary>${i === 1 ? '<a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Mr. Ward · Semester 1 audio review</a><p>When you need to hear the lab vocabulary again, use Audio Review. It covers the whole semester.</p>' : ""}${[...new Set([...(i === 1 ? [] : [r]), ...([3, 4, 5].includes(i) ? [4] : i === 1 ? [] : i === 9 ? [10] : [])])].map((k) => '<p><a target="_blank" rel="noopener noreferrer" href="' + links[k] + '">' + help[k][0] + " ↗</a><br>" + help[k][1] + "</p>").join("")}</details>
 <div class="row"><a class="btn go" href="#p${i}">Practice →</a><a href="${i === 13 ? "#write" : "#t" + (i + 1)}">Next · ${topics[i + 1]?.[0] || "Writing"}</a></div></div>`;
+        guide(i);
         wireCoach(i);
         model(i);
         board(i);
@@ -2918,13 +5011,19 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
           i = q.t;
         d.opts ??= q.options ? shuffle(q.options) : null;
         main.innerHTML = `<div class="work"><small>${mix ? "Mixed review" : retry ? "Retry" : "Practice"} · ${d.pos + 1} / ${d.ids.length}</small><p>${topLink(i)} · ${units[unit(i)]}</p><section class="panel"><h2 id="question">${q.q}</h2><div class="figure">${q.fig}</div>
-<p>Work on paper first. If you get stuck, practice a smaller step below.</p>${scaffold(i)}<form><div role="group" aria-labelledby="question">${d.opts ? d.opts.map((o) => '<label class="choice"><input type="radio" name="answer" value="' + esc(o) + '" ' + (o === d.value ? "checked" : "") + " required>" + o + "</label>").join("") : '<label>Your answer <input name="answer" autocomplete="off" spellcheck="false" required value="' + esc(d.value) + '"></label>'}</div>
+<p>Work on paper first. If you get stuck, practice a smaller step below.</p>${scaffold(i, false, specificHelp(q))}<form><div role="group" aria-labelledby="question">${d.opts ? d.opts.map((o) => '<label class="choice"><input type="radio" name="answer" value="' + esc(o) + '" ' + (o === d.value ? "checked" : "") + " required>" + o + "</label>").join("") : '<label>Your answer <input name="answer" autocomplete="off" spellcheck="false" required value="' + esc(d.value) + '"></label>'}</div>
 ${q.mode === "formula" || q.mode === "config" ? "<p>Regular digits work. Capitals matter.</p>" : ""}
 <details ${d.hint ? "open" : ""} id="hint"><summary>Hint</summary>${q.h}</details>
-<button class="go">Check answer</button></form><div id="feedback" role="status"></div><div id="actions" class="row"></div></section>
+<button class="go">Check answer</button></form><div id="reward" aria-live="polite"></div><div id="feedback" role="status"></div><div id="actions" class="row"></div></section>
 ${boardHTML}${field("work" + id, "Show your thinking · " + q.q)}<button id="restart">Restart round</button></div>`;
         board(i);
-        wireCoach(i);
+        wireCoach(i, specificHelp(q));
+        $(".coach").ontoggle = (e) => {
+          if (e.target.open) {
+            d.helpUsed = true;
+            save();
+          }
+        };
         let form = $("form");
         form.oninput = (e) => {
           d.value = e.target.value;
@@ -2932,6 +5031,7 @@ ${boardHTML}${field("work" + id, "Show your thinking · " + q.q)}<button id="res
         };
         $("#hint").ontoggle = (e) => {
           d.hint = e.target.open;
+          if (d.hint) d.helpUsed = true;
           save();
         };
         function reveal() {
@@ -2967,6 +5067,7 @@ ${boardHTML}${field("work" + id, "Show your thinking · " + q.q)}<button id="res
               "hint",
               "opts",
               "attempted",
+              "helpUsed",
             ])
               delete d[key];
             if (retry)
@@ -2991,6 +5092,7 @@ ${boardHTML}${field("work" + id, "Show your thinking · " + q.q)}<button id="res
           if (!x?.trim()) return;
           d.value = x;
           d.ok = correct(q, x);
+          milestone(q, d, state.miss.includes(id));
           d.done = true;
           if (d.ok && !d.attempted) d.score++;
           d.attempted = true;
@@ -3045,9 +5147,7 @@ ${boardHTML}${field("work" + id, "Show your thinking · " + q.q)}<button id="res
               .join("") +
             "</select></label><p>" +
             prompts[id] +
-            "</p><b>Use these terms</b><p>" +
-            terms[id] +
-            "</p>" +
+            "</p><b>Use these terms</b><div class=pairbar></div><small>Word matches only · check your meaning</small>" +
             [
               "Claim · Answer each part",
               "Evidence · Include numbers, a model or observations",
@@ -3058,6 +5158,7 @@ ${boardHTML}${field("work" + id, "Show your thinking · " + q.q)}<button id="res
             "<details><summary>Check your own work</summary><p>Underline each required term in your mind. Can you point to the evidence? Did you explain how the particles or forces produce the result? For comparisons, did you discuss both sides? No automatic grade.</p><p>" +
             topLink(writingTopics[id]) +
             " · Review this concept</p></details>";
+          vocabTrack(el, id);
           el.querySelector("select").onchange = (e) => {
             let v = +e.target.value;
             if (v === (state.draft[1 - j] ?? 1 - j)) state.draft[1 - j] = id;
@@ -3183,6 +5284,10 @@ VSEPR|Electron regions spread apart, shaping the molecule.`
       function report() {
         let lines = [
           "Chemistry Studio · Semester 1",
+          topics.filter((_, i) => earned(i)).length +
+            " guided skills · " +
+            topics.filter((_, i) => independent(i) >= 2).length +
+            " independent skills",
           state.exam?.finished
             ? "Latest practice final · " +
               state.exam.items.filter((v) => v.ok).length +
@@ -3307,6 +5412,7 @@ VSEPR|Electron regions spread apart, shaping the molecule.`
         let k = location.hash.slice(1);
         if (/^t([0-9]|1[0-3])$/.test(k)) topic(+k.slice(1));
         else if (/^(p([0-9]|1[0-3])|mix|missed)$/.test(k)) practice(k);
+        else if (k === "extra") extra();
         else if (k === "exam") exam();
         else if (k === "write") writing();
         else if (k === "book") book();
@@ -3315,6 +5421,7 @@ VSEPR|Electron regions spread apart, shaping the molecule.`
         focusMain();
         save();
       }
+      soundInit();
       window.onhashchange = route;
       route();
     </script>
