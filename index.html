@@ -434,6 +434,31 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 #free-tardy-names .tardy-detail{font-size:13px;margin:0 0 5px}
 @media(max-width:900px){.hb-site .detention-notice{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}.hb-site .detention-notice .detention-heading{margin:0}.hb-site .detention-notice .detention-type:nth-of-type(3){border-left:0;padding-left:0}}
 @media(max-width:520px){.hb-site .detention-notice{grid-template-columns:1fr;gap:16px}.hb-site .detention-notice .detention-type{padding:0;border-left:0}}
+/* A tighter homepage rhythm keeps the daily links close to the welcome. */
+.home-opening{padding-top:28px;padding-bottom:28px;gap:6%;align-items:center}
+.hero p{margin-bottom:18px}
+.hero h1{font-size:clamp(60px,6.3vw,88px)}
+.portal-link{min-height:210px;padding:22px 26px;gap:14px}
+.portal-title{font-size:clamp(30px,3vw,40px)}
+.portal-action{padding-top:12px}
+#home.section{padding-bottom:28px}
+.home-content{padding-top:20px;gap:24px}
+.home-section-heading{font-size:30px;margin-bottom:18px}
+.activity-row,.activity-row:hover{min-height:150px;gap:10px;padding-bottom:28px}
+.activity-row h3{font-size:28px;margin-bottom:8px}
+.activity-row p{font-size:16px;line-height:1.45}
+.hb-site .detention-notice{padding-top:16px}
+@media(max-width:700px){
+  .home-opening{padding:24px 5%;gap:22px}
+  .hero h1{font-size:clamp(54px,12vw,76px)}
+  .portal-link{min-height:0;padding:18px 20px;gap:12px}
+  .portal-title{font-size:32px}
+  .portal-action{margin-top:4px}
+  .home-content{padding-top:18px;gap:22px}
+  .activity-list li,.activity-list li:first-child{padding:16px 0}
+  .activity-list li:first-child{padding-top:0}
+  .activity-row,.activity-row:hover{min-height:0;gap:8px;padding-bottom:20px}
+}
 </style>
 </head>
 <body class="hb-site" data-hb-page="home">
