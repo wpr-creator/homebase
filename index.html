@@ -403,7 +403,8 @@ body{background:var(--paper);font-size:18px}
 .home-content{border-top:1px solid var(--navy-dark);grid-template-columns:minmax(0,1fr) 260px;gap:40px;padding-top:26px}
 .home-section-heading,.detention-heading{font:500 35px/1.05 'Newsreader',Georgia,serif;letter-spacing:-.035em;text-transform:none}
 .home-section-heading{margin:0 0 22px}
-.activity-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:0}
+.activity-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:0}
+@media(min-width:701px) and (max-width:1050px){.home-main .activity-list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.home-main .activity-list li:nth-child(3){padding-left:0}.home-main .activity-list li:nth-child(2){border-right:0}}
 .activity-list li{border:0;border-right:1px solid var(--line);padding:0 22px}.activity-list li:first-child{padding-left:0}.activity-list li:last-child{border-right:0}
 .activity-row{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:15px;padding:0 0 36px;min-height:210px}
 .activity-row:hover{padding:0 0 36px;background:transparent}
@@ -465,6 +466,13 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
           <a class="activity-row" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbyTlmf-qRkpWc_uRXry2GgxvPpMSDtVQNLqRIA299nyR0rSpZlJZ5dp6X6DLPGvi-kExQ/exec?mode=grades">
             <span class="activity-index" aria-hidden="true">03</span>
             <span><h3>Grade Check</h3><p>Enter your current grades and see your progress in each class</p></span>
+            <span class="activity-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="activity-row" href="./chemistry/">
+            <span class="activity-index" aria-hidden="true">04</span>
+            <span><h3>Chemistry Studio</h3><p>Practice for the Semester 1 final with interactive models and mixed review</p></span>
             <span class="activity-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -1001,5 +1009,6 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 
 </body>
 </html>
+
 
 
