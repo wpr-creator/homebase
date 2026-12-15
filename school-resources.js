@@ -1,9 +1,42 @@
-/* Display the school date locally; official resources open at top level so
-   Google authentication is never embedded in a third-party frame. */
-(() => {
-  const updateDate = () => {
-    document.getElementById('school-today').textContent = new Intl.DateTimeFormat('en-US', {timeZone:'America/Los_Angeles',weekday:'short',month:'short',day:'numeric'}).format(new Date());
-  };
-  updateDate();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateDate(); });
-})();
+import {schoolClock,scheduleFor,minutes,clockLabel,dateLabel} from './bell-schedule.mjs';
+const picker=document.getElementById('schedule-date');
+const tbody=document.getElementById('schedule-rows');
+let followToday=true;
+let signature='';
+function render() {
+  const now=schoolClock();
+  if(followToday) picker.value=now.date;
+  const selected=picker.value;
+  if(!selected) return;
+  const schedule=scheduleFor(selected);
+  const live=selected===now.date;
+  const active=live?schedule.rows.findIndex(([,start,end])=>now.minute>=minutes(start)&&now.minute<minutes(end)):-1;
+  const key=JSON.stringify([schedule,active,live]);
+  if(key===signature) return;
+  signature=key;
+  document.getElementById('schedule-date-label').textContent=(live?'':'Viewing · ')+dateLabel(selected);
+  document.getElementById('schedule-title').textContent=schedule.title;
+  const status=document.getElementById('schedule-now');
+  status.textContent=active>=0?`Now: ${schedule.rows[active][0]} · Ends ${clockLabel(schedule.rows[active][2])}`:'';
+  status.hidden=active<0;
+  document.getElementById('schedule-table').hidden=!schedule.rows.length;
+  tbody.replaceChildren();
+  schedule.rows.forEach(([label,start,end],index)=>{
+    const row=document.createElement('tr');
+    const heading=document.createElement('th');heading.scope='row';heading.textContent=label;
+    const time=document.createElement('td');time.textContent=`${clockLabel(start)} – ${clockLabel(end)}`;
+    if(index===active){
+      row.classList.add('is-current');row.setAttribute('aria-current','time');
+      const badge=document.createElement('span');badge.className='schedule-now-tag';badge.textContent='Now';heading.append(badge);
+    }
+    row.append(heading,time);tbody.append(row);
+  });
+  const note=document.getElementById('schedule-note');
+  note.textContent=schedule.note;note.hidden=!schedule.note;
+  note.classList.toggle('needs-confirmation',schedule.status==='pending');
+}
+picker.addEventListener('change',()=>{if(!picker.value||!picker.validity.valid)return;followToday=false;render();});
+document.getElementById('schedule-today').addEventListener('click',()=>{followToday=true;render();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
+setInterval(render,30000);
+render();

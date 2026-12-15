@@ -1,20 +1,40 @@
-/* Homebase's three type roles, fine rules, and restrained school accents. */
-.week-panel{min-width:0;border-top:4px solid var(--gold);padding:18px 22px 12px;background:var(--canvas)}
-.week-eyebrow,.week-label{font:500 11px/1.4 var(--font-label);letter-spacing:.045em;text-transform:uppercase}
-.hb-site[data-hb-page='home'] .week-eyebrow{font-family:var(--font-label);color:var(--muted);margin-bottom:7px}
+/* Native school schedule: Newsreader headings, Public Sans body, Plex labels. */
+.homepage-layout{max-width:1440px;margin:auto;padding:28px 4.5%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:'welcome school' 'desk school' 'reminders reminders';grid-template-rows:220px auto auto;gap:24px 5%;align-items:start}
+.homepage-layout .home-opening,.homepage-layout #home.section,.homepage-layout .home-content{display:contents}
+.homepage-layout .hero{grid-area:welcome;padding-top:12px}
+.homepage-layout .home-main{grid-area:desk;border-top:1px solid var(--navy-dark);padding-top:20px}
+.homepage-layout .detention-notice{grid-area:reminders}
+.homepage-layout .activity-list li{padding-left:16px;padding-right:16px}
+.homepage-layout .activity-list li:first-child{padding-left:0}.homepage-layout .activity-list li:last-child{padding-right:0}
+.homepage-layout .activity-row{min-height:172px}.homepage-layout .activity-row h3{font-size:26px}.homepage-layout .activity-row p{font-size:15px}
+.week-panel{grid-area:school;min-width:0;border-top:4px solid var(--gold);padding:18px 22px 14px;background:var(--canvas)}
+.hb-site[data-hb-page='home'] .week-eyebrow,.week-label{font:500 11px/1.4 var(--font-label);letter-spacing:.045em;text-transform:uppercase}
+.hb-site[data-hb-page='home'] .week-eyebrow{color:var(--muted);margin-bottom:6px}
 .week-panel h2{font:500 32px/1.05 var(--font-heading);margin-bottom:16px;letter-spacing:-.035em}
-.week-panel a{color:var(--navy-dark);text-decoration:none}
-.week-schedule{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 0 14px;border-bottom:1px solid var(--line)!important}
-.week-schedule .week-label{display:block;color:var(--red);margin-bottom:3px}
-.week-schedule strong{font:500 24px/1.1 var(--font-heading)}
-.week-schedule>span:last-child{font-size:25px}
-.week-slides{display:grid;grid-template-columns:1fr 1fr;margin-top:13px}
-.week-slides a{padding:0 12px 0 0;min-height:48px}
-.week-slides a+button{border-left:1px solid var(--line);padding:0 0 0 16px}
-.week-slides .week-label{display:block;color:var(--red);margin-bottom:4px}
-.week-slides a>span:last-child{font:400 14px/1.4 var(--font-body)}
-.week-panel a:hover strong,.week-panel a:hover>span:last-child{text-decoration:underline;text-underline-offset:4px}
-.week-portal{display:block;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font:400 12px/1.4 var(--font-body);text-decoration:none}
-.week-portal span{float:right}.week-portal:hover{text-decoration:underline}
-.hb-site[data-hb-page='home'] .week-note{margin-top:10px;font:400 11px/1.4 var(--font-body);color:var(--muted)}
-@media(max-width:700px){.week-panel{padding:16px 18px 12px}.week-panel h2{font-size:30px}}
+.week-panel a{color:var(--navy-dark);text-decoration:none}.week-panel a:hover{text-decoration:underline;text-underline-offset:3px}
+.schedule-tools{display:flex;align-items:flex-end;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.schedule-tools label{display:block;font:400 11px/1.4 var(--font-body);color:var(--muted);flex:1}
+.schedule-tools input{display:block;margin-top:4px;width:100%;min-width:0;height:36px;border:1px solid var(--line);background:white;color:var(--ink);padding:5px 10px;font:400 14px/1.4 var(--font-body)}
+.schedule-tools button{height:36px;padding:6px 12px;border:1px solid var(--navy);background:var(--navy-dark);color:white;cursor:pointer;font:500 13px/1.4 var(--font-body)}
+.native-schedule{padding-top:14px}
+.hb-site[data-hb-page='home'] .schedule-date-label{font:400 12px/1.5 var(--font-body);color:var(--muted);margin-bottom:4px}
+.native-schedule h3{font:500 25px/1.15 var(--font-heading);letter-spacing:-.025em;margin-bottom:12px}
+.hb-site[data-hb-page='home'] .schedule-now{font:500 12px/1.4 var(--font-body);color:var(--navy);margin-bottom:10px}
+.schedule-table{border-collapse:collapse;width:100%;font:400 13px/1.5 var(--font-body);font-variant-numeric:tabular-nums}
+.schedule-table thead{font:500 10px/1.4 var(--font-label);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.schedule-table th,.schedule-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.schedule-table th:first-child{padding-left:0}.schedule-table th{font-weight:500}.schedule-table td,.schedule-table thead th:last-child{text-align:right;white-space:nowrap}
+.schedule-table tr.is-current{background:var(--gold-soft)}.schedule-table tr.is-current th{border-left:3px solid var(--gold);padding-left:7px}
+.schedule-now-tag{display:inline-block;margin-left:5px;font:500 9px/1.4 var(--font-label);text-transform:uppercase;color:var(--navy-dark)}
+.hb-site[data-hb-page='home'] .schedule-note{font:400 12px/1.5 var(--font-body);color:var(--muted);margin-top:10px}
+.schedule-note.needs-confirmation{border-left:3px solid var(--gold);padding-left:10px}
+.schedule-sources{margin-top:12px;color:var(--muted);font:400 11px/1.5 var(--font-body)}
+.schedule-sources summary{cursor:pointer}.schedule-sources p{margin:8px 0}.schedule-sources a{display:inline-block;margin-right:12px;text-decoration:underline}
+.week-slides{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.week-slides a{padding:0 12px 0 0;min-height:44px}.week-slides a+a{border-left:1px solid var(--line);padding:0 0 0 16px}
+.week-slides .week-label{display:block;color:var(--red);margin-bottom:4px}.week-slides a>span:last-child{font:400 13px/1.4 var(--font-body)}
+.week-portal{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:400 12px/1.4 var(--font-body)}.week-portal span{float:right}
+.hb-site[data-hb-page='home'] .week-note{margin-top:8px;font:400 10px/1.4 var(--font-body);color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.homepage-layout{grid-template-columns:1fr;grid-template-areas:'welcome' 'desk' 'school' 'reminders';grid-template-rows:auto;padding:24px 5%}.homepage-layout .hero{padding-top:0}.homepage-layout .activity-row{min-height:150px}}
+@media(max-width:700px){.week-panel{padding:16px 18px 12px}.week-panel h2{font-size:30px}.homepage-layout .activity-row{min-height:0}.homepage-layout .activity-list li,.homepage-layout .activity-list li:first-child,.homepage-layout .activity-list li:last-child{padding-left:0;padding-right:0}.schedule-table{font-size:12px}}
