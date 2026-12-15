@@ -1292,65 +1292,84 @@
           font-size: 14px;
         }
       }
-      .classReview .links {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .classReview .links a {
+      .classReview { margin: 0 0 22px; }
+      .classReview h2 {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        background: #faf9f3;
-        color: var(--ink);
-        padding: 14px 16px;
-        border-radius: 12px;
-        font-size: 16px;
-        line-height: 1.3;
+        gap: 14px;
+        margin: 0 0 11px 2px;
+        font: 700 12px/1.4 system-ui, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+      }
+      .classReview h2::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: var(--line);
+      }
+      .resourceShelf {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fffefa;
+        box-shadow: 0 3px 0 #153e3609;
+        isolation: isolate;
+      }
+      .resourceShelf a {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: clamp(8px, 1vw, 14px);
+        padding: 16px clamp(12px, 1.4vw, 19px);
+        font-size: clamp(16px, 1.58vw, 18px);
+        line-height: 1.18;
+        letter-spacing: -.025em;
         font-weight: 650;
         text-decoration: none;
+        border-radius: 16px;
       }
-      .classReview .links a::after {
-        content: "↗";
-        font-size: 20px;
+      .resourceShelf a + a::before {
+        content: "";
+        position: absolute;
+        inset: 20% auto 20% 0;
+        border-left: 1px solid var(--line);
       }
-      .classReview .links a:first-child {
-        background: var(--lime);
-      }
-      .classReview .links a:hover {
-        background: var(--mint);
+      .resourceShelf a:is(:hover,:focus-visible) {
+        background: var(--wash);
+        z-index: 1;
         text-decoration: underline;
       }
-      .classReview .links a:focus-visible {
-        outline: 3px solid white;
-        outline-offset: 3px;
+      .resourceShelf svg {
+        width: clamp(40px, 4.4vw, 54px);
+        flex: none;
+        color: var(--ink);
       }
-      .homePractice {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 12px 24px;
-        padding: 14px 2% 24px;
+      .resourceShelf svg:last-child {
+        width: 15px;
+        margin-left: auto;
+        opacity: .75;
       }
-      .homePractice div {
-        flex: 1 1 360px;
-      }
-      .homePractice h2 {
-        margin: 4px 0;
-        font-size: 30px;
-      }
-      .homePractice p {
-        margin: 0;
-        font-size: 16px;
-      }
-      @media (max-width: 680px) {
-        .classReview .links {
-          grid-template-columns: 1fr;
+      @media (max-width: 920px) {
+        .resourceShelf { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .resourceShelf a:nth-child(3)::before { display: none; }
+        .resourceShelf a:nth-child(-n+2)::after {
+          content: "";
+          position: absolute;
+          inset: auto 7% 0;
+          border-bottom: 1px solid var(--line);
         }
-        .hero.classReview svg {
-          display: none;
-        }
+      }
+      @media (max-width: 490px) {
+        .resourceShelf a { font-size: 15px; padding: 13px 9px; gap: 7px; }
+        .resourceShelf svg { width: 35px; }
+        .resourceShelf svg:last-child { width: 12px; }
+        .classReview { margin-bottom: 16px; }
+      }
+      @media (max-width: 359px) {
+        .resourceShelf a { flex-direction: column; text-align: center; }
+        .resourceShelf svg:last-child { display: none; }
       }
       .testRoute {
         display: flex;
@@ -1434,16 +1453,7 @@
       .expert:hover {
         background: #214d41;
       }
-      .classReview { margin-bottom: 20px; }
-      .classReview h2 { font-size: 25px; margin: 0 0 12px; }
-      .classReview .links { grid-template-columns: 1fr 1.55fr 1fr 1fr; }
-      .classReview .links a { border: 1px solid var(--line); padding: 9px 12px; }
-      .classReview .links a:focus-visible { outline-color: var(--ink); }
       .studyTopics h2 { font-size: clamp(36px,5vw,56px); }
-      @media (max-width: 900px) {
-        .classReview .links { grid-template-columns: repeat(2,minmax(0,1fr)); }
-        .classReview .links a { font-size: 15px; }
-      }
     </style>
   </head>
   <body>
@@ -5909,12 +5919,12 @@
             ? "Resume the full practice test"
             : "Try the full practice test";
         main.innerHTML = `<section class="classReview" aria-labelledby="wardHeading">
- <h2 id="wardHeading">Mr. Ward’s final review materials</h2>
- <div class="links">
- <a href="https://drive.google.com/file/d/1RpiCH8PiDwKbOwUR4PhOL_Ip00YOxkJH/view">Study guide</a>
- <a href="https://drive.google.com/file/d/199VVxeIkAUr5JHv8BPBvNLcVb73gjq0r/view">Possible short-answer questions</a>
- <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Semester 1 site</a>
- <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDry6Db-8s6Couj3OUHJlGo700vlZXo9jd5g6bWxC8jVz4-g/viewform">Practice exam</a>
+ <h2 id="wardHeading">Mr. Ward’s resources</h2>
+ <div class="resourceShelf">
+ <a href="https://drive.google.com/file/d/1RpiCH8PiDwKbOwUR4PhOL_Ip00YOxkJH/view" aria-label="Study guide, PDF" style="--wash:#edf8d3"><svg aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-9 30 30)"><rect x="10" y="8" width="38" height="46" rx="4" fill="#153e36"/><rect x="10" y="5" width="38" height="45" rx="4" fill="#dcf59b"/><path d="M17 6v43M23 13h19v10H23z" fill="#fffefa"/><path d="M27 18h11M29 29v5l-5 8h15l-5-8v-5M27 29h9M27 38h9"/><path d="M40 50v7l-3-2-3 2v-7" fill="#ffad83"/></g></svg><span>Study guide</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+ <a href="https://drive.google.com/file/d/199VVxeIkAUr5JHv8BPBvNLcVb73gjq0r/view" aria-label="Writing prompts, possible short-answer questions, PDF" style="--wash:#fff0e5"><svg aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(6 30 30)"><rect x="9" y="10" width="36" height="43" rx="3" fill="#ffbd92"/><rect x="12" y="6" width="36" height="43" rx="3" fill="#fffefa"/><path d="M19 15h21M19 21h18M19 27h13M19 33h7M19 41h5"/></g><path d="M28 45l2-10L48 10q2-3 5-1l3 2q2 2 0 5L38 41z" fill="#ffbd92"/><path d="M30 35l8 6-10 4z" fill="#fffefa"/><path d="M46 13l8 6M34 38l16-22"/></svg><span>Writing prompts</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+ <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDry6Db-8s6Couj3OUHJlGo700vlZXo9jd5g6bWxC8jVz4-g/viewform" aria-label="Practice exam, Google Forms" style="--wash:#f1ecff"><svg aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-5 30 30)"><rect x="10" y="9" width="40" height="46" rx="5" fill="#c6b8ff"/><rect x="15" y="14" width="30" height="36" rx="2" fill="#fffefa"/><path d="M21 15V9h5a4 4 0 0 1 8 0h5v6z" fill="#e1dcff"/><path d="M20 23l2 2 4-5M20 33l2 2 4-5M31 23h9M31 33h9M31 43h9"/><circle cx="23" cy="43" r="2.6" fill="#dcf59b"/></g></svg><span>Practice exam</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+ <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1" aria-label="Class site, Semester 1" style="--wash:#def5ed"><svg aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="52" height="40" rx="5" fill="#bde9db"/><path d="M4 20h52M11 15h1M17 15h1M23 15h1"/><circle cx="28" cy="35" r="11" fill="#fffefa"/><ellipse cx="28" cy="35" rx="5" ry="11"/><path d="M17 35h22"/><path d="M40 34l17 9-8 2-3 9z" fill="#fcdb7c"/></svg><span>Class site</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
  </div>
 </section>
  <section class="hero start"><div><small>Extra practice · Semester 1</small><h1>Chemistry<br><em>final prep</em></h1><p>Grab scratch paper and try five questions. Use a hint if you get stuck, then check the worked example.</p><p>${message}</p><a class="btn go" href="#${dest}">${action}</a></div>${art}</section>
