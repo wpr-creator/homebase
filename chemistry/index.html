@@ -4201,10 +4201,10 @@
             "C",
             "H",
             [
-              [180, 28],
-              [78, 129],
-              [277, 129],
-              [180, 171],
+              [180, 23],
+              [151, 178],
+              [247, 164],
+              [74, 133],
             ],
           ],
         ][kind];
@@ -4226,13 +4226,31 @@
                 p += lineArt("M180 99L" + x + " " + y, "#fffdf8", 5);
               if (k === 1 && kind > 1)
                 p = lineArt(
-                  "M180 99L" + (x - 12) + " " + y + "h24Z",
+                  "M180 99L" + (x - 14) + " " + (y - 4) + "l28 8Z",
                   "#153e36",
                   1,
                   "#153e36",
                 );
               if (k === 2 && kind > 1)
-                p = '<g stroke-dasharray="3 5">' + p + "</g>";
+                p = repeat(7, (j) => {
+                  let dx = x - 180,
+                    dy = y - 99,
+                    len = Math.hypot(dx, dy),
+                    t = 0.32 + j * 0.08,
+                    r = 2 + j * 1.35;
+                  return lineArt(
+                    "M" +
+                      (180 + dx * t - (dy * r) / len) +
+                      " " +
+                      (99 + dy * t + (dx * r) / len) +
+                      "l" +
+                      (2 * dy * r) / len +
+                      " " +
+                      (-2 * dx * r) / len,
+                    "#153e36",
+                    2.4,
+                  );
+                });
               return (
                 p + disc(x, y, 20, "#c9bafa") + labelAt(x, y + 7, outer, 19)
               );
@@ -6085,7 +6103,7 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
           mint = "#bde9db";
         const fig = (alt, art, h = 112) =>
           '<div class="drawing">' + svg(alt, art, h) + "</div>";
-        const frame = (alt, content, h = 112) => fig(alt, content, h);
+
         const ball = (x, y, a, c = violet, r = 20) =>
           D(x, y, r, c) + L(x, y + 6, a, 17);
         const compare = (title, a, b, v, w) =>
@@ -7567,6 +7585,43 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
           ]);
           return;
         }
+        if (id === 387) {
+          sliders(["Jump"], [3], [1], (v) => {
+            let [a, b] = [
+                [3, 0],
+                [5, 3],
+                [5, 0],
+              ][v - 1],
+              h = 132 - 21 * a,
+              l = 132 - 21 * b;
+            return [
+              svg(
+                "Energy difference from " + a + " to " + b,
+                [0, 3, 5]
+                  .map(
+                    (k) =>
+                      lineArt("M70 " + (132 - 21 * k) + "H190") +
+                      labelAt(43, 137 - 21 * k, k),
+                  )
+                  .join("") +
+                  lineArt(
+                    "M130 " +
+                      (h + 3) +
+                      "V" +
+                      (l - 4) +
+                      "l-5 -6M130 " +
+                      (l - 4) +
+                      "l5 -6",
+                    "#6042aa",
+                  ) +
+                  labelAt(275, 83, a + " − " + b + " = " + (a - b), 20),
+                150,
+              ),
+              "Compare all three gaps",
+            ];
+          });
+          return;
+        }
         if (id === 391 || id === 392) {
           sliders(["Curve section"], [5], [1], (n) => [
             heatingPlot(n - 1),
@@ -7576,15 +7631,22 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
           ]);
           return;
         }
-        if (
-          [359, 372, 360, 385, 386, 387, 133, 121, 124, 127, 130].includes(id)
-        ) {
+        if ([359, 372, 360, 385, 386, 133, 121, 124, 127, 130].includes(id)) {
+          let up = id === 359 || id === 372;
           sliders(["Energy gap"], [5], [2], (n) => [
             svg(
-              "Larger energy gap gives shorter wavelength",
+              up
+                ? "Absorption raises the electron to a higher level"
+                : "Emission lowers the electron to a lower level",
               lineArt("M12 130H126M12 " + (130 - 21 * n) + "H126") +
                 lineArt(
-                  "M70 " + (135 - 21 * n) + "V123l-5 -7M70 123l5 -7",
+                  up
+                    ? "M70 124V" +
+                        (136 - 21 * n) +
+                        "l-5 7M70 " +
+                        (136 - 21 * n) +
+                        "l5 7"
+                    : "M70 " + (135 - 21 * n) + "V123l-5 -7M70 123l5 -7",
                   "#7653b2",
                   3,
                 ) +
@@ -7602,10 +7664,12 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
                   "#7458b3",
                   3,
                 ) +
-                labelAt(247, 128, "Emitted light", 15),
+                labelAt(247, 128, up ? "Absorbed light" : "Emitted light", 15),
               145,
             ),
-            "Bigger gap → shorter wavelength",
+            up
+              ? "Higher jump → more energy absorbed"
+              : "Bigger drop → shorter wavelength",
           ]);
           return;
         }
