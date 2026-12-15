@@ -752,6 +752,10 @@
           }
         }
       }
+      main:focus,
+      #taskName:focus {
+        outline: none;
+      }
     </style>
   </head>
   <body>
@@ -1278,7 +1282,7 @@
       ];
       const tasks = [
         "Measure a solid’s mass",
-        "Read water volume on a narrow marked scale",
+        "Measure water volume in a tall, narrow graduated vessel with a flat base",
         "Transfer powder",
         "Transfer drops",
         "Swirl liquid in a narrow-neck container",
@@ -1765,7 +1769,7 @@
       for (let incident of [
         "A bottle tips and liquid reaches the floor",
         "A test tube breaks",
-        "A lab partner reports a splash injury",
+        "A lab partner spots a crack in a glass flask during use",
       ])
         choice(
           0,
@@ -2030,7 +2034,7 @@
       }
       choice(
         4,
-        "An electron drops to a lower energy level. What leaves the atom?",
+        "An excited atom emits light as an electron drops to a lower energy level. What carries this energy away?",
         "A photon",
         ["A proton", "A neutron", "An orbital"],
         "The energy difference travels as light.",
@@ -2209,15 +2213,15 @@
         );
       choice(
         8,
-        "Two of four tested sulfates form a solid. All four nitrates stay clear. What follows?",
-        "More tested nitrates stayed dissolved",
+        "Two of four sulfate samples dissolve completely. All four nitrate samples dissolve completely. What follows?",
+        "More nitrate samples dissolved completely",
         [
           "Every sulfate is insoluble",
-          "Nitrates formed more solids",
+          "Fewer nitrate samples dissolved completely",
           "Both sets behaved alike",
         ],
         "Limit the claim to the data.",
-        "Compare four clear nitrate samples to two clear sulfate samples. Do not generalize beyond the tests.",
+        "Compare four fully dissolved nitrate samples with two fully dissolved sulfate samples. Do not generalize beyond the tests.",
       );
       choice(
         8,
@@ -2382,7 +2386,7 @@
         );
         add(
           12,
-          "Give the binary molecular name for " + f + ".",
+          "Use binary molecular prefixes to name " + f + ".",
           n,
           "Count atoms. Use -ide on the second element.",
           "Use mono, di, tri, tetra or penta for 1–5. Drop the final vowel in monoxide or pentoxide.",
@@ -2580,14 +2584,21 @@
         };
         btn.onclick = () => {
           let a = source[4].split("|"),
-            v = norm(input.value).replaceAll(" ", "");
+            v = norm(input.value);
           if (!v) {
             out.textContent = "Try an answer first.";
             return;
           }
           let ok = a.some((s) => {
-            let z = s.replaceAll(" ", "");
-            return [1, 7, 11].includes(i)
+            if (/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(input.value)) return false;
+            if (/[₀-₉]/.test(input.value) && s !== "O2") return false;
+            if (/^[.0-9]+ ?(mL|g|nm|amu|pm)$/.test(s))
+              return (
+                v.replace(" ", "") === s.replace(" ", "") && !/\d \d/.test(v)
+              );
+            let z = norm(s);
+            return z === "O2" ||
+              (!source[0].startsWith("Read the axes") && [1, 7, 11].includes(i))
               ? z === v
               : z.toLowerCase() === v.toLowerCase();
           });
@@ -2804,7 +2815,7 @@
       );
       mc(
         5,
-        "Which statement fits 3p⁴?",
+        "Which statement fits a ground-state 3p⁴ arrangement?",
         "Two unpaired electrons",
         [
           "Four unpaired electrons",
@@ -2840,9 +2851,9 @@
       );
       mc(
         11,
-        "What is the correct name for FeBr₃?",
+        "Which Stock name gives the correct Roman numeral for FeBr₃?",
         "Iron(III) bromide",
-        ["Iron(I) bromide", "Iron tribromide", "Iron(II) bromide"],
+        ["Iron(I) bromide", "Iron(IV) bromide", "Iron(II) bromide"],
         "Each bromide carries −1.",
         "Three bromides total −3. One iron must carry +3, written (III).",
       );
@@ -2902,7 +2913,7 @@
         ],
         [
           2,
-          "What does the 4 in 4NH₃ count?",
+          "What does the coefficient 4 in a particle diagram labeled 4NH₃ count?",
           "Four molecules",
           [
             "Four N atoms per molecule",
@@ -3066,11 +3077,11 @@
         ],
         [
           12,
-          "Which name fits one nitrogen and three fluorine atoms bonded together?",
+          "Which molecular prefix name fits one nitrogen and three fluorine atoms bonded together?",
           "Nitrogen trifluoride",
           [
             "Mononitrogen fluoride",
-            "Nitrogen(III) fluoride",
+            "Nitrogen difluoride",
             "Trinitrogen fluoride",
           ],
           "Count each symbol separately.",
@@ -3091,10 +3102,15 @@
         for (let [t, count] of [
           3, 4, 3, 4, 3, 3, 3, 3, 4, 2, 2, 2, 2, 2,
         ].entries()) {
-          let list = shuffle(bank.filter((q) => q.t === t && q.options)),
+          let list = shuffle(
+              bank.filter((q) => q.t === t && q.options && !q.extra),
+            ),
             groups = new Map();
           for (let q of list) {
             let signature = q.q.replace(/[\d⁰¹²³⁴⁵⁶⁷⁸⁹₀-₉]+/g, "#");
+            if (q.id >= 329 && q.id <= 344)
+              signature = "family" + Math.floor((q.id - 329) / 4);
+            if (q.id >= 9 && q.id <= 11) signature = "incident";
             if (!groups.has(signature)) groups.set(signature, q);
           }
           let unique = [...groups.values()],
@@ -3252,8 +3268,12 @@
       });
       const topLink = (i) => '<a href="#t' + i + '">' + topics[i][0] + "</a>";
       const stat = (i) => {
-        let attempts = state.log.filter((x) => bank[x.id].t === i),
-          missed = state.miss.filter((id) => bank[id].t === i).length;
+        let attempts = state.log.filter(
+            (x) => !bank[x.id].extra && bank[x.id].t === i,
+          ),
+          missed = state.miss.filter(
+            (id) => !bank[id].extra && bank[id].t === i,
+          ).length;
         return missed
           ? missed + " to retry"
           : independent(i) >= 2
@@ -3436,6 +3456,10 @@
         let next = hardest[0] ?? topics.findIndex((_, i) => !earned(i)),
           destination = next < 0 ? "#exam" : "#t" + next;
         let nextTitle = next < 0 ? "Rehearse the final" : titles[next];
+        if (bank[state.miss[0]]?.extra) {
+          destination = "#extra";
+          nextTitle = "Heating & combustion";
+        }
         return `<section class="path"><div class="ring" style="--fill:${(complete / 14) * 360}deg"><b>${complete}/14</b></div><div><strong>${complete ? "Your next step" : "One day to study?"}</strong><p>${hardest.length ? "Rebuild a missed skill, then retry it on paper." : "Try a model, solve a new problem on paper, then write two explanations."}</p><small>${complete} guided skills · ${count} independent skills</small></div><a class="btn go" href="${destination}">${nextTitle} →</a></section>
  <details><summary>My milestones · what counts?</summary><p>Finish the steps in a model to earn a guided skill. Get two different practice problems right on the first try without opening help to earn an independent skill. These are practice milestones, not a predicted exam grade.</p>${units
    .map((u, j) => {
@@ -3474,6 +3498,7 @@
           return;
         }
         if (
+          !q.extra &&
           !d.attempted &&
           !d.helpUsed &&
           !d.hint &&
@@ -4400,8 +4425,16 @@
       }
 
       function stepMatch(x, a, i) {
-        let v = norm(x).replaceAll(" ", ""),
-          expected = norm(a).replaceAll(" ", "");
+        if (/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(x) || (/[₀-₉]/.test(x) && !/[A-Z].*\d/.test(a)))
+          return false;
+        let v = norm(x)
+            .replace(/ (mL|amu|nm|g|kJ\/mol)$/, "$1")
+            .replace(/ *> */g, ">"),
+          expected = norm(a)
+            .replace(/ (mL|amu|nm|g|kJ\/mol)$/, "$1")
+            .replace(/ *> */g, ">");
+        if (/^\+\d$/.test(expected))
+          return correct({ mode: "charge", a: expected }, x);
         let m = expected.match(/^([0-9.]+)(mL|amu|nm|g|kJ\/mol)?$/);
         if (m) {
           let r = v.match(/^(\d*\.?\d+)(mL|amu|nm|g|kJ\/mol)?$/);
@@ -4573,6 +4606,51 @@
       function specificHelp(q) {
         let t = q.t,
           stem = q.q;
+        if (t === 6 && /silicon|metalloid/i.test(stem))
+          return [
+            "Find the staircase",
+            "Look for the zigzag boundary between metals and nonmetals. Several elements along it have mixed properties.",
+            "Boron is a metalloid. Its conductivity differs from a typical metal’s.",
+            "Which class includes boron?",
+            "metalloid|metalloids",
+            "Look near the staircase.",
+          ];
+        if (q.extra)
+          return t === 1
+            ? [
+                "Read the axes",
+                "Track energy from left to right. Only a change in height shows a temperature change.",
+                "Ice and liquid water can coexist at 0 °C at normal pressure while the ice melts.",
+                "When temperature stays the same, is the line flat or rising?",
+                "flat|horizontal",
+                "Follow the height, not the length of the segment.",
+              ]
+            : [
+                "Trace the fuel",
+                "A flame needs hot fuel vapor and oxygen. Melting changes the state of wax. Burning changes its identity.",
+                "When a hydrocarbon burns completely it forms carbon dioxide and water.",
+                "Which gas in air reacts with the fuel?",
+                "oxygen|O2|O₂",
+                "Oxygen is a reactant.",
+              ];
+        if (t === 0 && /glass|breaks|tips|smell|odor|crack|fog/i.test(stem))
+          return [
+            "Spot the risk",
+            "Start by protecting people. Stop unsafe work and get the teacher’s help.",
+            "Never test an odor without permission. Stay clear of spills and shards.",
+            "Who directs the response to a lab accident?",
+            "teacher|the teacher|instructor",
+            "Report hazards to the teacher immediately.",
+          ];
+        if (t === 3 && /charge|gains/i.test(stem))
+          return [
+            "Count the signs",
+            "Each proton counts +1 and each electron counts −1. Neutrons add zero.",
+            "A particle with five protons and six electrons has charge 5 − 6 = −1.",
+            "What signed charge comes from 7 protons and 9 electrons?",
+            "-2|2-|2⁻",
+            "Subtract electrons from protons.",
+          ];
         if (t === 3 && /amu|weighted/.test(stem))
           return [
             "Weight the masses",
@@ -4648,6 +4726,280 @@
             "Subtract the two solids from the five tests.",
           ];
         return coaching[t];
+      }
+      const pairs = [];
+      function twin(id, t, q, a, wrong, h, s, extra = false, fig = "") {
+        mc(t, q, a, wrong.split("|"), h, s, fig);
+        let item = bank.at(-1);
+        item.extra = extra;
+        if (id !== null) pairs.push([id, item.id]);
+        return item.id;
+      }
+      twin(
+        359,
+        4,
+        "A hydrogen atom absorbs just enough energy to move its electron from level 1 to level 3. Why is energy needed?",
+        "The higher level is less tightly bound to the positive nucleus",
+        "The proton changes into a neutron|The electron gains electric charge|The atom emits a photon on the way up",
+        "Think of moving opposite charges farther apart.",
+        "The electron and nucleus attract. Raising the electron to a less tightly bound state requires energy. The reverse jump releases a photon.",
+      );
+      twin(
+        362,
+        6,
+        "Neon ends in 2s² 2p⁶. What makes ordinary bonding unlikely?",
+        "The outer shell already has eight electrons",
+        "Neon lacks a nucleus|The outer shell has only two electrons|Neon has no valence electrons",
+        "Add the superscripts for the highest shell only.",
+        "2 + 6 gives a full second shell. Neon has little tendency to gain or lose electrons.",
+      );
+      twin(
+        367,
+        10,
+        "Two ionic solids have similar structures and ion spacing. X contains 2+ and 2− ions, Y contains 1+ and 1− ions. Which is predicted to melt at a higher temperature?",
+        "X, because the larger charges give stronger attractions",
+        "Y, because smaller charges attract more|X, because its ions repel all their neighbors|They must melt together because both are neutral",
+        "Compare the products of the charge magnitudes.",
+        "At the same distance, 2 × 2 beats 1 × 1. Stronger attraction usually means more heating is needed to disrupt the lattice.",
+      );
+      twin(
+        366,
+        9,
+        "Which pair should form a lattice of positive and negative ions in a typical binary compound?",
+        "Magnesium and fluorine",
+        "Nitrogen and oxygen|Sulfur and chlorine|Carbon and hydrogen",
+        "Find a metal that readily loses electrons and a nonmetal that gains them.",
+        "Mg loses two electrons. Two F atoms each gain one, producing Mg²⁺ and two F⁻ in MgF₂.",
+      );
+      twin(
+        352,
+        0,
+        "The written procedure says nothing about odor. A partner wants to identify a liquid by smell. What should you do?",
+        "Leave it alone and ask the teacher",
+        "Waft it without asking|Sniff directly from the container|Guess from the color and keep working",
+        "What permission is missing?",
+        "Never smell a chemical on your own. Only use the teacher’s approved wafting procedure when explicitly directed.",
+      );
+      twin(
+        285,
+        12,
+        "CCl₄ has four identical polar bonds arranged tetrahedrally. What is the net result?",
+        "Nonpolar molecule because the pulls balance",
+        "Polar because every polar bond makes a polar molecule|Ionic because chlorine is present|Polar because all four pulls point in one direction",
+        "Picture four equal pulls toward the corners of a regular tetrahedron.",
+        "The four C–Cl bond dipoles cancel in three dimensions. A single polar bond does not decide the polarity of the whole molecule.",
+      );
+      twin(
+        356,
+        3,
+        "A particle contains 11 protons, 12 neutrons and 10 electrons. Which number identifies its element?",
+        "11",
+        "12|10|23",
+        "Look up an element by its atomic number.",
+        "The 11 protons identify sodium. The mass number is 23 and the charge is 1+.",
+      );
+      twin(
+        twin(
+          null,
+          0,
+          "A candle has plenty of wax but its flame goes out inside a sealed jar. Which change best explains this?",
+          "Too little oxygen remains to sustain the flame",
+          "The wax lost all its mass|The wick became an element|Combustion used up the nitrogen",
+          "What does the fuel react with?",
+          "Burning consumes oxygen. The flame goes out when the oxygen supply is too low, even with fuel left.",
+          true,
+        ),
+        0,
+        "A candle still has air and fuel, but its wick cools below the temperature needed for ignition. Which condition is missing?",
+        "Enough heat",
+        "An extra supply of nitrogen|A metal catalyst|Liquid water",
+        "Think about what allows the reaction to continue.",
+        "Fuel, oxygen and enough heat sustain ordinary candle combustion. A continuous external spark is unnecessary.",
+        true,
+      );
+      twin(
+        10,
+        0,
+        "You notice sharp glass on the floor beside a lab station. What is the safest response?",
+        "Keep classmates away and tell the teacher immediately",
+        "Pick it up with a paper towel|Push it under the bench|Drop it into an ordinary trash can",
+        "Prevent another person from stepping on it.",
+        "Do not handle shards. Warn others and let the teacher direct cleanup and disposal.",
+      );
+      twin(
+        twin(
+          null,
+          3,
+          "A neutral atom gains three electrons. What is the ion’s charge?",
+          "3−",
+          "3+|0|1−",
+          "Each extra electron adds one negative charge.",
+          "The proton count stays fixed. Three extra negative charges give 3−.",
+        ),
+        3,
+        "A neutral oxygen atom has eight protons. After gaining two electrons, which description fits?",
+        "10 electrons and a 2− charge",
+        "6 electrons and a 2+ charge|10 electrons and a 2+ charge|8 electrons and a 2− charge",
+        "Start with equal proton and electron counts.",
+        "Eight plus two gives ten electrons. Charge is 8 − 10 = −2.",
+      );
+      twin(
+        365,
+        8,
+        "Which gaseous atom requires the most energy to remove its first electron?",
+        "Li",
+        "Na|K|Rb",
+        "These elements belong to one group. Compare occupied shells.",
+        "Li has the fewest occupied shells. Its outer electron experiences less shielding and is harder to remove than the outer electron of Na, K or Rb.",
+      );
+      twin(
+        360,
+        4,
+        "A flame test gives one strong violet line for one sample and a yellow line for another. How do the emitting transitions compare?",
+        "The violet line corresponds to a larger energy drop",
+        "The yellow line has the shorter wavelength|The two drops must be equal|Violet light has no energy",
+        "Shorter wavelengths carry more energy per photon.",
+        "Violet has a shorter wavelength than yellow. Each violet photon carries more energy, so the emitting particle lost more energy in that transition.",
+      );
+      twin(
+        twin(
+          null,
+          4,
+          "An excited gas emits bright lines separated by dark gaps. What does this suggest?",
+          "Only certain differences between energy levels are possible",
+          "Electrons can have every energy|Every atom emits all wavelengths equally|The atom has no electrons",
+          "Each line represents a photon energy.",
+          "Allowed energy levels are discrete. A drop between two levels produces a photon with the energy difference.",
+        ),
+        4,
+        "An atom has allowed energies of 0, 3 and 5 units only. Which photon energy is impossible in a single downward jump?",
+        "4 units",
+        "2 units|3 units|5 units",
+        "Subtract every lower value from a higher one.",
+        "The gaps are 5 − 3 = 2, 3 − 0 = 3 and 5 − 0 = 5. No pair differs by 4.",
+      );
+      twin(
+        twin(
+          null,
+          12,
+          "Using molecular prefixes, how do you name NO?",
+          "Nitrogen monoxide",
+          "Nitrogen dioxide|Mononitrogen oxide|Nitrogen monooxide",
+          "Skip mono on the first element only.",
+          "One N needs no prefix. One O becomes monoxide, with one o dropped.",
+        ),
+        12,
+        "Which formula matches dichlorine monoxide?",
+        "Cl₂O",
+        "ClO₂|Cl₂O₂|Co",
+        "Read prefixes in order and preserve the lowercase l in Cl.",
+        "Di means two chlorine atoms. Monoxide means one oxygen atom. Write Cl₂O.",
+      );
+      twin(
+        357,
+        3,
+        "What changes between neutral chlorine-35 and neutral chlorine-37?",
+        "The heavier atom has two extra neutrons",
+        "The heavier atom has two extra protons|The heavier atom has two fewer electrons|Their atomic numbers differ by two",
+        "The element name stays the same.",
+        "Both atoms have 17 protons. Subtract 17 from each mass number to get 18 and 20 neutrons.",
+      );
+      twin(
+        twin(
+          null,
+          1,
+          "A pure solid is heated at constant pressure. What happens along the first flat segment?",
+          "Solid melts while temperature holds steady",
+          "Particles stop moving|Temperature rises fastest|The gas condenses",
+          "Look for the first horizontal stretch after the solid warms.",
+          "Energy goes into melting. Both solid and liquid are present during the plateau.",
+          true,
+          heatingPlot(1),
+        ),
+        1,
+        "A pure liquid boils at constant pressure. Why does the second plateau stay level while energy enters?",
+        "Energy separates particles into the gas phase",
+        "The heater transfers no energy|Average kinetic energy keeps increasing rapidly|The liquid is freezing",
+        "Temperature tracks average kinetic energy in this model.",
+        "At the boiling point, added energy goes into vaporizing the liquid. Temperature rises again once all of it is gas.",
+        true,
+        heatingPlot(3),
+      );
+      twin(
+        twin(
+          null,
+          0,
+          "Which change around a burning candle forms new substances?",
+          "Wax vapor reacts with oxygen",
+          "Solid wax melts|Liquid wax moves up the wick|Liquid wax vaporizes",
+          "Which process changes chemical identity?",
+          "Melting and vaporizing leave the wax molecules intact. The vapor reacts with oxygen to form new molecules.",
+          true,
+        ),
+        0,
+        "A hydrocarbon wax burns completely in plenty of oxygen. Where do its carbon and hydrogen atoms end up?",
+        "In carbon dioxide and water vapor",
+        "In oxygen and nitrogen|Only in melted wax|They disappear as light",
+        "Track both elements into the products.",
+        "Carbon ends up in CO₂ and hydrogen in H₂O. Oxygen atoms come from O₂. Energy is released and the atoms are conserved.",
+        true,
+      );
+      twin(
+        twin(
+          null,
+          6,
+          "A neutral main-group atom ends in 3s² 3p³. Which group fits?",
+          "15",
+          "3|5|13",
+          "Count all electrons in the third shell here.",
+          "Two plus three gives five valence electrons. For this p-block atom, add ten to get group 15.",
+        ),
+        6,
+        "Which outer configuration matches a period 2 atom in group 15?",
+        "2s² 2p³",
+        "2s² 2p⁵|2s² 2p¹|3s² 3p³",
+        "Use the period for the shell and the group for the outer count.",
+        "Group 15 means five valence electrons. In shell 2, two occupy 2s and three occupy 2p.",
+      );
+      twin(
+        136,
+        6,
+        "Which element is a metalloid near the stair-step boundary?",
+        "Germanium",
+        "Sodium|Bromine|Calcium",
+        "Look near silicon in group 14.",
+        "Germanium lies just below silicon and is a semiconductor. Sodium and calcium are metals. Bromine is a nonmetal.",
+      );
+      twin(
+        twin(
+          null,
+          7,
+          "Why is a neutral K atom larger than a neutral Na atom?",
+          "Its outer electron occupies a higher shell",
+          "It has fewer protons|Its outer electron is in the same shell as sodium’s|It has no core electrons",
+          "Compare periods in the same group.",
+          "K uses shell 4 and Na uses shell 3. Added distance and shielding outweigh the increase in proton count.",
+        ),
+        7,
+        "Which order goes from smallest to largest neutral atomic radius within group 17?",
+        "F, Cl, Br",
+        "Br, Cl, F|Cl, F, Br|F, Br, Cl",
+        "Move down one family on the periodic table.",
+        "F, Cl and Br have outer electrons in shells 2, 3 and 4. The radius generally grows down the family.",
+      );
+      function focusedRound() {
+        state.roundFlip =
+          state.roundFlip === undefined
+            ? Math.floor(Math.random() * 2)
+            : 1 - state.roundFlip;
+        return shuffle(
+          pairs.map(([x, y], j) => [x, y][(j + state.roundFlip) % 2]),
+        );
+      }
+      function questionLink(q) {
+        return q.extra
+          ? '<a href="#extra">Heating &amp; combustion</a>'
+          : topLink(q.t);
       }
       function heatingPlot(step) {
         let points = [
@@ -4794,7 +5146,11 @@
                 .toLowerCase()
                 .replaceAll("’", "'")
                 .split(" or ")
-                .some((word) => text.includes(word));
+                .some((word) =>
+                  new RegExp(
+                    "(^|[^a-z])" + word + "(?:s|es)?(?=$|[^a-z])",
+                  ).test(text),
+                );
               return (
                 '<span class="' +
                 (used ? "used" : "") +
@@ -4811,9 +5167,9 @@
       }
 
       function home() {
-        main.innerHTML = `<section class="hero"><div><small>O’Farrell / 2029 · Semester 1</small><h1>Chemistry<br><em>final prep.</em></h1><p>Start with a model. Try a problem on paper. Then take the 40-question practice final and see where to focus.</p><div class="row"><a class="btn go" href="#t0">Learn by doing →</a><a class="btn" href="#mix">12 with help</a><a class="btn" href="#exam">${state.exam?.finished ? "Test results" : state.exam ? "Resume test" : "40-question final"}</a></div></div>${art}</section>
+        main.innerHTML = `<section class="hero"><div><small>O’Farrell / 2029 · Semester 1</small><h1>Chemistry<br><em>final prep.</em></h1><p>Short on time? Try one new question for each skill on Mr. Ward’s practice form. The next round changes the examples. These are original practice questions. The actual final may differ.</p><div class="row"><a class="btn go" href="#focus">${state.decks.focus ? "Resume variations" : "20 practice variations"} →</a><a class="btn" href="#t0">Learn by doing</a><a class="btn" href="#mix">12 with help</a><a class="btn" href="#exam">${state.exam?.finished ? "Test results" : state.exam ? "Resume test" : "40-question final"}</a></div></div>${art}</section>
 ${roadmap()}<div class="row"><h2>Choose a skill</h2><a href="#extra">Heating curves &amp; combustion ↗</a></div>
-<p><b>${new Set(state.log.map((x) => bank[x.id].t)).size} of 14 topics tried</b> · <a href="#missed">${state.miss.length} to retry</a> · <a href="#book">Review my work</a></p>
+<p><b>${new Set(state.log.filter((x) => !bank[x.id].extra).map((x) => bank[x.id].t)).size} of 14 topics tried</b> · <a href="#missed">${state.miss.length} to retry</a> · <a href="#book">Review my work</a></p>
 <div class="grid">${units.map((u, j) => `<section class="panel unit" style="--tone:${colors[j]}"><div class="unithead"><div><small>${u} · pp. ${["1–3", "4–6", "7–9", "10–14"][j]}</small><h3>${themes[j]}</h3></div>${illustration(j)}</div>${topics.map((t, i) => (unit(i) === j ? `<a href="#t${i}"><b>${String(i + 1).padStart(2, "0")}</b>${t[0]}<span>${stat(i)}</span></a>` : "")).join("")}</section>`).join("")}</div>
 <details open><summary>Where should I spend my time?</summary><p><b>Practice first</b> · The review, writing prompts and teacher practice overlap on lab decisions, particle counts, light, valence electrons, trends, electron transfer and polarity. Practice explaining why, using the particles or measurements as evidence.</p><p><b>Also on the practice form</b> · <a href="#extra">Read a heating curve and trace the mass of a burning candle.</a> These are study priorities. The exact exam items are unknown.</p><p><a href="#write">Draft two written responses</a> · <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Class practice and audio</a></p></details><details><summary>What’s on the final?</summary><p>Mr. Ward’s review lists 40 multiple-choice questions in Google Forms, 10 per unit. Choose two written responses. His review and numbered list show 12 choices, although the writing sheet heading says 16. Follow the list provided on exam day. Check with him about calculators and reference sheets.</p><p>These are original study activities. For class materials, visit <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Mr. Ward’s Semester 1 page</a> for the study guide, audio review and official practice.</p></details>`;
       }
@@ -4921,6 +5277,12 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
           }
         };
       }
+      for (let q of bank.slice(181, 265)) {
+        if (!q.mode) q.q += " Use a Roman numeral for Fe or Cu.";
+        if ([225, 226, 227, 228, 249, 250].includes(q.id))
+          q.q +=
+            " Treat this as a formal ion ratio only. It need not be a stable solid.";
+      }
       function norm(x) {
         return x
           .trim()
@@ -4933,6 +5295,13 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
         if (q.options) return x === q.a;
         let a = norm(q.a),
           b = norm(x);
+        if (
+          q.mode !== "charge" &&
+          q.mode !== "config" &&
+          /[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(x)
+        )
+          return false;
+        if (q.mode !== "formula" && /[₀-₉]/.test(x)) return false;
         if (q.mode === "unit") {
           let [n, u] = a.split(" "),
             m = b.match(/^(\d+(?:\.\d+)?)\s*([A-Za-z]+)$/);
@@ -4943,16 +5312,26 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
             (!q.fig || m[1].split(".")[1]?.length === 1)
           );
         }
-        if (q.mode === "charge") return b.replace(/^(\d)([+-])$/, "$2$1") === a;
-        if (["config", "formula", "symbol"].includes(q.mode))
-          return a.replaceAll(" ", "") === b.replace(/[ ^]/g, "");
+        if (q.mode === "charge") {
+          b = b.replace(/⁺/g, "+").replace(/⁻/g, "-");
+          if (b === "+" || b === "-") b += "1";
+          return b.replace(/^(\d)([+-])$/, "$2$1") === a;
+        }
+        if (q.mode === "config")
+          return (
+            a.replaceAll(" ", "") ===
+            b
+              .replace(/([spdf])\^(?=\d)/g, "$1")
+              .replace(/ (?!$)(?=\d[spdf])/g, "")
+          );
+        if (q.mode === "formula" || q.mode === "symbol") return a === b;
         return (
           a.toLowerCase().replace(/ \(/g, "(") ===
           b.toLowerCase().replace(/ \(/g, "(")
         );
       }
       const pool = (t) =>
-        shuffle(bank.filter((q) => q.t === t).map((q) => q.id));
+        shuffle(bank.filter((q) => q.t === t && !q.extra).map((q) => q.id));
       function mixed() {
         let result = [];
         for (let j = 0; j < 4; j++) {
@@ -4964,7 +5343,8 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
         return shuffle(result);
       }
       function practice(k) {
-        let retry = k === "missed",
+        let focus = k === "focus",
+          retry = k === "missed",
           mix = k === "mix",
           d = state.decks[k];
         if (
@@ -4975,11 +5355,13 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
             !state.miss.includes(d.ids[d.pos]))
         )
           d = state.decks[k] = {
-            ids: retry
-              ? [...state.miss]
-              : mix
-                ? mixed()
-                : pool(+k.slice(1)).slice(0, 5),
+            ids: focus
+              ? focusedRound()
+              : retry
+                ? [...state.miss]
+                : mix
+                  ? mixed()
+                  : pool(+k.slice(1)).slice(0, 5),
             pos: 0,
             score: 0,
           };
@@ -5009,8 +5391,12 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
         let id = d.ids[d.pos],
           q = bank[id],
           i = q.t;
+        if (d.opts && q.options && d.opts.some((x) => !q.options.includes(x))) {
+          d.opts = null;
+          if (d.value && !q.options.includes(d.value)) d.value = "";
+        }
         d.opts ??= q.options ? shuffle(q.options) : null;
-        main.innerHTML = `<div class="work"><small>${mix ? "Mixed review" : retry ? "Retry" : "Practice"} · ${d.pos + 1} / ${d.ids.length}</small><p>${topLink(i)} · ${units[unit(i)]}</p><section class="panel"><h2 id="question">${q.q}</h2><div class="figure">${q.fig}</div>
+        main.innerHTML = `<div class="work"><small>${focus ? "Practice variations" : mix ? "Mixed review" : retry ? "Retry" : "Practice"} · ${d.pos + 1} / ${d.ids.length}</small><p>${questionLink(q)} · ${q.extra ? "Teacher practice" : units[unit(i)]}</p><section class="panel"><h2 id="question">${q.q}</h2><div class="figure">${q.fig}</div>
 <p>Work on paper first. If you get stuck, practice a smaller step below.</p>${scaffold(i, false, specificHelp(q))}<form><div role="group" aria-labelledby="question">${d.opts ? d.opts.map((o) => '<label class="choice"><input type="radio" name="answer" value="' + esc(o) + '" ' + (o === d.value ? "checked" : "") + " required>" + o + "</label>").join("") : '<label>Your answer <input name="answer" autocomplete="off" spellcheck="false" required value="' + esc(d.value) + '"></label>'}</div>
 ${q.mode === "formula" || q.mode === "config" ? "<p>Regular digits work. Capitals matter.</p>" : ""}
 <details ${d.hint ? "open" : ""} id="hint"><summary>Hint</summary>${q.h}</details>
@@ -5057,7 +5443,7 @@ ${boardHTML}${field("work" + id, "Show your thinking · " + q.q)}<button id="res
             (d.pos + 1 === d.ids.length ? "See results" : "Next question →") +
             "</button>" +
             (!ok ? '<button id="redo">Try again</button>' : "") +
-            topLink(i);
+            questionLink(q);
           $("#next").onclick = () => {
             d.pos++;
             for (let key of [
@@ -5170,7 +5556,14 @@ ${boardHTML}${field("work" + id, "Show your thinking · " + q.q)}<button id="res
         }
       }
       const glossary =
-        `PPE|Protective equipment such as goggles that shield your eyes.
+        `Combustion|Reaction with an oxidizer such as oxygen that releases energy.
+Phase change|Change of physical state without changing chemical identity.
+Plateau|Flat part of a heating curve where temperature stays constant as energy enters.
+Conservation of mass|Total mass stays constant in a closed system during a chemical reaction.
+Main-group elements|Elements in groups 1, 2 and 13–18.
+Net charge|Proton count minus electron count, in units of elementary charge.
+Nuclear charge|Positive charge of the nucleus due to protons.
+PPE|Personal protective equipment such as goggles that shield your eyes.
 Tare|Set a balance to zero with the empty container on it.
 Meniscus|The curve at a liquid surface. Read water at its lowest point.
 Mass|Amount of matter measured here in grams (g).
@@ -5181,7 +5574,8 @@ Coefficient|Multiplier in front of the entire formula.
 Subscript|Small lower number counting the preceding atom or group.
 Atomic number|Protons in one nucleus. This identifies the element.
 Mass number|Protons plus neutrons in one nucleus.
-Atomic mass|Average isotope mass weighted by abundance, in amu.
+Atomic mass|Mass of one atom, often measured in amu.
+Average atomic mass|Isotope masses weighted by their abundances. This is the average usually shown on a classroom periodic table.
 Abundance|Fraction of a sample belonging to one isotope.
 Isotope|One form of an element with a specific neutron count.
 Proton|Positive particle in the nucleus.
@@ -5214,11 +5608,11 @@ Alkali metal|Group 1 metal. Often forms a 1+ ion.
 Alkaline earth metal|Group 2 metal. Often forms a 2+ ion.
 Halogen|Group 17 element with seven valence electrons.
 Noble gas|Group 18 element with a filled outer shell.
-Transition metals|Metals in the central d block.
+Transition metals|Metals whose atoms or ions have a partly filled d sublevel. Look in the central d block.
 Atomic radius|Measure of atomic size.
 Coulomb’s law|Electric force grows with charge magnitudes and weakens with distance.
 Shielding|Inner electrons reduce the nuclear pull on outer electrons.
-Effective nuclear charge|Net positive pull experienced after shielding.
+Effective nuclear charge|Net positive charge an electron experiences after shielding by other electrons.
 First ionization energy|Energy needed to remove one electron from a neutral gaseous atom.
 Electron affinity|Energy change when a neutral gas atom gains an electron.
 Electronegativity|Ability to pull shared electrons toward an atom.
@@ -5237,7 +5631,7 @@ Ductility|Ability to be drawn into wire.
 Polyatomic ion|Bonded group carrying one overall charge.
 Formula unit|Smallest whole-number ion ratio in a compound.
 Roman numeral|Metal ion charge in a variable-charge metal name.
-Covalent bond|Pair of electrons shared by atoms.
+Covalent bond|One or more electron pairs shared between atoms.
 Molecule|Distinct group of covalently joined atoms.
 Polar covalent bond|Unequal sharing produces partial charges.
 Nonpolar covalent bond|Equal or nearly equal sharing of electrons.
@@ -5320,6 +5714,7 @@ VSEPR|Electron regions spread apart, shaping the molecule.`
                 (x) =>
                   (x.ok ? "Correct" : "Missed") +
                   " · " +
+                  (bank[x.id].extra ? "Extra review · " : "") +
                   bank[x.id].q +
                   " → " +
                   x.x +
@@ -5366,13 +5761,16 @@ VSEPR|Electron regions spread apart, shaping the molecule.`
         let next = state.miss.length
           ? bank[state.miss[0]].t
           : topics.findIndex(
-              (_, i) => !state.log.some((x) => bank[x.id].t === i),
+              (_, i) =>
+                !state.log.some((x) => !bank[x.id].extra && bank[x.id].t === i),
             );
         main.innerHTML =
           '<div class="work"><h1>My work</h1><p>Review next · ' +
           (next < 0
             ? '<a href="#write">Explain two topics</a>'
-            : topLink(next)) +
+            : state.miss.length
+              ? questionLink(bank[state.miss[0]])
+              : topLink(next)) +
           ' · <a href="#missed">Retry misses</a></p><div class="row"><button id="copy">Copy text</button><button id="paper">Print with sketches</button></div><p role="status" id="status"></p><pre class="panel">' +
           esc(report()) +
           '</pre><p><button id="erase">Clear all Chemistry work</button></p></div>';
@@ -5411,7 +5809,7 @@ VSEPR|Electron regions spread apart, shaping the molecule.`
       function route() {
         let k = location.hash.slice(1);
         if (/^t([0-9]|1[0-3])$/.test(k)) topic(+k.slice(1));
-        else if (/^(p([0-9]|1[0-3])|mix|missed)$/.test(k)) practice(k);
+        else if (/^(p([0-9]|1[0-3])|mix|missed|focus)$/.test(k)) practice(k);
         else if (k === "extra") extra();
         else if (k === "exam") exam();
         else if (k === "write") writing();
