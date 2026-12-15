@@ -1,0 +1,31 @@
+/* Homebase's three type roles, fine rules, and restrained school accents. */
+.week-panel{min-width:0;border-top:4px solid var(--gold);padding:18px 22px 12px;background:var(--canvas)}
+.week-eyebrow,.week-label{font:500 11px/1.4 var(--font-label);letter-spacing:.045em;text-transform:uppercase}
+.hb-site[data-hb-page='home'] .week-eyebrow{font-family:var(--font-label);color:var(--muted);margin-bottom:7px}
+.week-panel h2{font:500 32px/1.05 var(--font-heading);margin-bottom:16px;letter-spacing:-.035em}
+.week-panel button{color:var(--navy-dark);cursor:pointer;border:0;background:transparent;text-align:left}
+.week-schedule{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 0 14px;border-bottom:1px solid var(--line)!important}
+.week-schedule .week-label{display:block;color:var(--red);margin-bottom:3px}
+.week-schedule strong{font:500 24px/1.1 var(--font-heading)}
+.week-schedule>span:last-child{font-size:25px}
+.week-slides{display:grid;grid-template-columns:1fr 1fr;margin-top:13px}
+.week-slides button{padding:0 12px 0 0;min-height:48px}
+.week-slides button+button{border-left:1px solid var(--line);padding:0 0 0 16px}
+.week-slides .week-label{display:block;color:var(--red);margin-bottom:4px}
+.week-slides button>span:last-child{font:400 14px/1.4 var(--font-body)}
+.week-panel button:hover strong,.week-panel button:hover>span:last-child{text-decoration:underline;text-underline-offset:4px}
+.week-portal{display:block;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font:400 12px/1.4 var(--font-body);text-decoration:none}
+.week-portal span{float:right}.week-portal:hover{text-decoration:underline}
+.school-viewer{width:min(1100px,94vw);max-width:100%;height:min(800px,90dvh);max-height:94dvh;margin:auto;padding:0;border:1px solid var(--line);border-top:4px solid var(--gold);background:white;color:var(--ink);overflow:hidden}
+.school-viewer[open]{display:flex;flex-direction:column}
+.school-viewer::backdrop{background:rgba(16,41,70,.7)}
+.school-viewer.is-expanded{width:98vw;height:96dvh;max-height:96dvh}
+.school-viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.school-viewer-bar h2{font:500 28px/1.1 var(--font-heading);margin:0}
+.school-viewer-bar>div{display:flex;gap:8px}
+.school-viewer-bar button{border:1px solid var(--line);background:var(--canvas);color:var(--navy-dark);padding:9px 12px;cursor:pointer;font:500 13px/1.2 var(--font-body)}
+.school-viewer-help{padding:10px 20px;font:400 12px/1.5 var(--font-body);color:var(--muted)}
+.school-viewer-help a{color:var(--navy-dark);text-underline-offset:3px}
+.school-viewer iframe{display:block;width:100%;flex:1;min-height:0;border:0;background:var(--canvas)}
+body.school-viewer-open{overflow:hidden}
+@media(max-width:700px){.week-panel{padding:16px 18px 12px}.week-panel h2{font-size:30px}.school-viewer-bar{padding:12px;gap:8px}.school-viewer-bar h2{font-size:22px}.school-viewer-bar button{padding:9px}.school-viewer-help{padding:8px 12px}}

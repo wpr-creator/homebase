@@ -465,14 +465,30 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
   .activity-row,.activity-row:hover{min-height:0;gap:8px;padding-bottom:20px}
 }
 </style>
+<link rel="stylesheet" href="school-resources.css?v=1">
+<script src="school-resources.js?v=1" defer></script>
 </head>
 <body class="hb-site" data-hb-page="home">
 
 <a class="skip" href="#student-links">Skip to student links</a>
 <div class="home-opening">
 <section class="hero"><p>O’Farrell Charter School / Class of 2029</p><h1>Mr. Rogers’<span>Homebase.</span></h1></section>
-<a class="portal-link" href="https://sites.google.com/ofarrellschool.org/homebase/Sophomore"><span class="portal-meta">Sophomore / Homebase portal</span><span class="portal-title">Sophomore<br>Homebase Portal</span><span class="portal-action">Open portal <span aria-hidden="true">→</span></span></a>
+<section class="week-panel" aria-labelledby="week-panel-title">
+  <p class="week-eyebrow">Class of 2029 · Live from school</p>
+  <h2 id="week-panel-title">Today &amp; this week</h2>
+  <button class="week-schedule" data-school-resource="bell"><span><span class="week-label" id="school-today">Today</span><strong>Bell schedule</strong></span><span aria-hidden="true">↗</span></button>
+  <div class="week-slides">
+    <button data-school-resource="tuesday"><span class="week-label">Tuesday</span><span>This week’s slides <span aria-hidden="true">↗</span></span></button>
+    <button data-school-resource="thursday"><span class="week-label">Thursday</span><span>This week’s slides <span aria-hidden="true">↗</span></span></button>
+  </div>
+  <a class="week-portal" href="https://sites.google.com/ofarrellschool.org/homebase/Sophomore">Full Sophomore Portal <span aria-hidden="true">→</span></a>
+</section>
 </div>
+<dialog class="school-viewer" id="school-viewer" aria-labelledby="school-viewer-title">
+  <div class="school-viewer-bar"><h2 id="school-viewer-title">School resources</h2><div><button id="school-viewer-expand" aria-pressed="false">Expand</button><button id="school-viewer-close" aria-label="Close school resource">Close ×</button></div></div>
+  <p class="school-viewer-help">Live from the school portal. If Google asks you to sign in, <a id="school-viewer-direct" target="_blank" rel="noopener">open directly in a new tab ↗</a>.</p>
+  <iframe id="school-resource-frame" title="School resource" allow="fullscreen" allowfullscreen></iframe>
+</dialog>
 <section class="section" id="home" data-view="home">
 <div class="home-content">
 <main class="home-main" id="student-links"><h2 class="home-section-heading">Your student desk</h2>
