@@ -1266,6 +1266,114 @@
           animation: countIn 0.45s ease-out both;
         }
       }
+      .studyTopics {
+        border-top: 1px solid var(--line);
+        margin-top: 26px;
+        padding-top: 12px;
+      }
+      .studyTopics h2 {
+        margin: 16px 0 22px;
+      }
+      .studyTopics .unit span {
+        white-space: normal;
+        max-width: 34%;
+      }
+      .studyTopics .unit a {
+        gap: 9px;
+      }
+      @media (max-width: 680px) {
+        .studyTopics .unit a {
+          font-size: 15px;
+        }
+        .studyTopics .unit span {
+          font-size: 12px;
+        }
+        .studyTopics .unit b {
+          font-size: 14px;
+        }
+      }
+      .testRoute {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-radius: 22px;
+        padding: 22px 4%;
+        background: var(--lilac);
+        text-decoration: none;
+      }
+      .testRoute strong {
+        display: block;
+        font:
+          normal clamp(27px, 3.6vw, 40px) / 1.1 Georgia,
+          serif;
+        letter-spacing: -0.035em;
+        margin: 4px 0 8px;
+      }
+      .testRoute span {
+        font-size: 15px;
+      }
+      .testRoute svg {
+        width: clamp(46px, 7vw, 80px);
+        flex: none;
+      }
+      .testRoute:hover {
+        text-decoration: none;
+        background: #d4cdfc;
+      }
+      .testRoute:hover strong {
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 4px;
+      }
+      .followup {
+        font-weight: 600;
+        margin-top: 15px;
+      }
+      .start {
+        margin-bottom: 14px;
+        padding-block: 2.5%;
+      }
+      .start svg {
+        max-height: 325px;
+      }
+      .start h1 {
+        font-size: clamp(44px, 5vw, 67px);
+      }
+      @media (max-width: 680px) {
+        .start {
+          padding: 18px;
+        }
+        .start svg {
+          max-height: 125px;
+        }
+        .testRoute {
+          padding: 16px 18px;
+        }
+        .testRoute span {
+          display: block;
+          font-size: 14px;
+        }
+        .testRoute small {
+          font-size: 12px;
+        }
+        .studyTopics {
+          margin-top: 18px;
+          padding-top: 0;
+        }
+      }
+      .testRoute.expert {
+        background: var(--ink);
+        color: white;
+        margin-top: 24px;
+      }
+      .expert small,
+      .expert svg {
+        color: var(--lime);
+      }
+      .expert:hover {
+        background: #214d41;
+      }
     </style>
   </head>
   <body>
@@ -1280,7 +1388,8 @@
             ><a href="#info">Final &amp; milestones</a>
             <a href="#focus">20 practice questions</a
             ><a href="#mix">12 mixed questions</a
-            ><a href="#exam">Practice final</a><a href="#write">Writing</a
+            ><a href="#test">Practice test · 20</a
+            ><a href="#exam">Expert Test · 40</a><a href="#write">Writing</a
             ><a href="#words">Glossary</a
             ><button id="sound" type="button">Sound on</button>
           </div>
@@ -2304,9 +2413,9 @@
         "Your goggles fog while hot glassware is in use. What should you do?",
         "Pause with goggles on and alert the teacher",
         [
-          "Lift the goggles while pouring",
-          "Trade for ordinary glasses",
-          "Finish with eyes partly closed",
+          "Lift the goggles briefly to check the glass",
+          "Switch to regular glasses for this step",
+          "Keep working until the glassware cools",
         ],
         "The hazard has not ended.",
         "Goggles protect against splashes and fragments. Pause and ask for help.",
@@ -2560,7 +2669,11 @@
         4,
         "What is an orbital?",
         "A likely region for an electron",
-        ["A definite circular path", "A nuclear particle", "A bright line"],
+        [
+          "A fixed circular path of an electron",
+          "A layer of protons in the nucleus",
+          "A line in an emission spectrum",
+        ],
         "Think probability.",
         "The quantum model predicts where an electron is likely to be found.",
       );
@@ -3414,9 +3527,9 @@
           "What should happen before handling a solution with an unfamiliar label?",
           "Read the label and clarify hazards with the teacher",
           [
-            "Use color to identify it",
-            "Infer safety from the container size",
-            "Check its odor first",
+            "Identify the solution by its color and appearance",
+            "Decide how safe it is from the size of the bottle",
+            "Rely on what the previous group remembers using",
           ],
           "Appearance cannot identify a hazard.",
           "Use the procedure, label and teacher guidance.",
@@ -3501,7 +3614,11 @@
           5,
           "What does the superscript in 3p⁵ tell you?",
           "Five electrons occupy the sublevel",
-          ["Five occupied shells", "Five p orbitals", "Five electron pairs"],
+          [
+            "Five shells contain electrons",
+            "Five orbitals make up the sublevel",
+            "Five pairs of electrons occupy it",
+          ],
           "Separate the shell, letter and exponent.",
           "The 3 is a level, p is the sublevel type, and 5 counts electrons.",
         ],
@@ -3522,9 +3639,9 @@
           "A neutral atom gains an electron. Why does its radius generally increase?",
           "More electron repulsion at the same nuclear charge",
           [
-            "The atom gains a proton",
-            "A shell is removed",
-            "The nucleus becomes more positive",
+            "An extra proton increases the nuclear charge",
+            "The outer shell disappears as the electron enters",
+            "The nucleus loses a proton as the electron enters",
           ],
           "Which particle count changed?",
           "The same protons now attract more electrons, and repulsion increases.",
@@ -3586,9 +3703,9 @@
           "Which set of bond pulls cancels by symmetry?",
           "CH₄ treated with four equivalent weak bond pulls",
           [
-            "H₂O with two bent bond pulls",
-            "NH₃ with one central lone pair",
-            "HCl with one bond pull",
+            "H₂O with two equal pulls in a bent arrangement",
+            "NH₃ with three N–H pulls in a pyramidal shape",
+            "HCl with one bond pulling toward the chlorine atom",
           ],
           "Look for a symmetric shape.",
           "In tetrahedral methane equivalent pulls cancel. A bent or pyramidal shape with the same outer atoms can have a net pull.",
@@ -3615,6 +3732,25 @@
         ],
       ].forEach((row) => choice(...row));
 
+      for (let [i, wrong] of Object.entries({
+        9: [
+          "Finish the measurement before reporting it",
+          "Wait for the group to finish its work",
+          "Ask your partner to handle the spill",
+        ],
+        10: [
+          "Move the broken pieces with a paper towel",
+          "Continue working at the other bench",
+          "Tell the teacher after the lab ends",
+        ],
+        11: [
+          "Finish using the flask before reporting it",
+          "Ask another group to test the flask",
+          "Move the flask and continue the lab",
+        ],
+      })) {
+        bank[i].options = [bank[i].a, ...wrong];
+      }
       function makeExam() {
         let items = [];
         for (let [t, count] of [
@@ -3647,9 +3783,33 @@
         }
         return { items: shuffle(items), pos: 0 };
       }
-      function exam() {
-        let d = (state.exam ??= makeExam()),
-          items = d.items;
+      function shortExam() {
+        const previous = state.decks.focus?.ids || state.lastFocus || [];
+        const ids = pairs.map(([a, b]) => {
+          let prior = state.previousTest || previous;
+          return prior.includes(a)
+            ? b
+            : prior.includes(b)
+              ? a
+              : Math.random() < 0.5
+                ? a
+                : b;
+        });
+        state.previousTest = ids;
+        return {
+          pos: 0,
+          items: shuffle(ids).map((id) => ({
+            id,
+            opts: shuffle(bank[id].options),
+          })),
+        };
+      }
+      function exam(short = false) {
+        let key = short ? "test20" : "exam",
+          title = short ? "Practice test" : "Expert test";
+        let d = (state[key] ??= short ? shortExam() : makeExam()),
+          items = d.items,
+          total = items.length;
         save();
         if (d.finished) {
           let scores = units
@@ -3659,7 +3819,7 @@
               n: items.filter((x) => unit(bank[x.id].t) === j && x.ok).length,
             }))
             .sort((a, b) => a.n - b.n);
-          main.innerHTML = `<div class="work"><small>Practice results · multiple choice</small><h1>${items.filter((x) => x.ok).length} / 40</h1><p>Practice two written responses on paper after reviewing your answers.</p>${scores.map(({ u, j, n }) => '<div class="line"><b>' + u + "</b> " + themes[j] + "<span>" + n + "/10</span></div>").join("")}<p>${scores[0].n < 10 ? "Start with " + scores[0].u + ". Open a missed question, compare your setup, then retry on paper." : "Ready to explain your reasoning? Choose two written prompts."}</p><div class="row">${state.miss.length ? '<a class="btn go" href="#missed">Try again →</a>' : '<a class="btn go" href="#write">Write two responses →</a>'}<button id="fresh">New test</button></div><h2>Check your work</h2>${items
+          main.innerHTML = `<div class="work"><small>${title} results</small><h1>${items.filter((x) => x.ok).length} / ${total}</h1><p>Practice two written responses on paper after reviewing your answers.</p>${short ? "" : scores.map(({ u, j, n }) => '<div class="line"><b>' + u + "</b> " + themes[j] + "<span>" + n + "/10</span></div>").join("")}<p>${short ? (items.some((v) => !v.ok) ? "Check the questions you missed below." : "All 20 correct. Ready for the 40-question Expert Test?") : scores[0].n < 10 ? "Start with " + scores[0].u + ". Open a missed question, compare your setup, then retry on paper." : "Ready to explain your reasoning? Choose two written prompts."}</p><div class="row">${state.miss.length ? '<a class="btn go" href="#missed">Try again →</a>' : short ? '<a class="btn go" href="#exam">Expert Test · 40 questions →</a>' : '<a class="btn go" href="#write">Write two responses →</a>'}<button id="fresh">New test</button></div><h2>Check your work</h2>${items
             .map(({ id, x, ok }, j) => {
               let q = bank[id];
               return (
@@ -3668,7 +3828,7 @@
                 " · " +
                 (ok ? "Correct" : "Review") +
                 " · " +
-                topics[q.t][0] +
+                (q.extra ? "Heating & combustion" : topics[q.t][0]) +
                 "</summary><p>" +
                 q.q +
                 '</p><div class="figure">' +
@@ -3680,7 +3840,7 @@
                 "</b><p>" +
                 q.s +
                 "</p>" +
-                topLink(q.t) +
+                questionLink(q) +
                 "</details>"
               );
             })
@@ -3691,8 +3851,8 @@
                 "Replace this test with a fresh one? Attempts stay in My work.",
               )
             ) {
-              delete state.exam;
-              exam();
+              delete state[key];
+              exam(short);
               focusMain();
             }
           };
@@ -3701,7 +3861,7 @@
         let item = items[d.pos],
           q = bank[item.id],
           n = items.filter((v) => v.x).length;
-        main.innerHTML = `<div class="work"><small>Practice final · ${d.pos + 1} / 40 · ${units[unit(q.t)]}</small><p>${d.pos === 0 ? "Use paper if you like. Answers save as you go. Check your score after all 40." : ""}</p><progress max="40" value="${n}" aria-label="Answered"></progress> <span id="count">${n} answered</span><section class="panel"><h2 id="stem">${notation(q.q)}</h2><div class="figure">${q.fig}</div><div role="radiogroup" aria-labelledby="stem">${item.opts.map((o) => '<label class="choice"><input name="test" type="radio" value="' + esc(o) + '" ' + (item.x === o ? "checked" : "") + ">" + o + "</label>").join("")}</div><div class="row"><button id="back" ${d.pos ? "" : "hidden"}>Back</button><button id="forward" ${d.pos === 39 && n === 40 ? "hidden" : ""} class="go">${d.pos === 39 ? "Find unanswered" : "Next →"}</button><button id="finish" class="go" ${n === 40 ? "" : "hidden"}>Score all 40</button></div></section><p id="notice" role="status"></p><p><a href="#home">Pause and study</a> · Return to Practice final to resume.</p></div>`;
+        main.innerHTML = `<div class="work"><small>${title} · ${d.pos + 1} / ${total} · ${short ? "Multiple choice" : units[unit(q.t)]}</small><p>${d.pos === 0 ? "Use paper if you like. Answers save as you go. Check your score at the end." : ""}</p><progress max="${total}" value="${n}" aria-label="Answered"></progress> <span id="count">${n} answered</span><section class="panel"><h2 id="stem">${notation(q.q)}</h2><div class="figure">${q.fig}</div><div role="radiogroup" aria-labelledby="stem">${item.opts.map((o) => '<label class="choice"><input name="test" type="radio" value="' + esc(o) + '" ' + (item.x === o ? "checked" : "") + ">" + o + "</label>").join("")}</div><div class="row"><button id="back" ${d.pos ? "" : "hidden"}>Back</button><button id="forward" ${d.pos === total - 1 && n === total ? "hidden" : ""} class="go">${d.pos === total - 1 ? "Find unanswered" : "Next →"}</button><button id="finish" class="go" ${n === total ? "" : "hidden"}>Score all ${total}</button></div></section><p id="notice" role="status"></p><p><a href="#home">Pause and study</a> · Return to this test to resume.</p></div>`;
         main.querySelectorAll("input").forEach(
           (el) =>
             (el.onchange = () => {
@@ -3710,8 +3870,8 @@
               let n = items.filter((v) => v.x).length;
               $("#count").textContent = n + " answered";
               $("progress").value = n;
-              $("#finish").hidden = n !== 40;
-              $("#forward").hidden = d.pos === 39 && n === 40;
+              $("#finish").hidden = n !== total;
+              $("#forward").hidden = d.pos === total - 1 && n === total;
             }),
         );
         function go(pos) {
@@ -3721,11 +3881,11 @@
             return;
           }
           d.pos = pos;
-          exam();
+          exam(short);
           focusMain();
         }
         $("#forward").onclick = () =>
-          go(d.pos === 39 ? items.findIndex((v) => !v.x) : d.pos + 1);
+          go(d.pos === total - 1 ? items.findIndex((v) => !v.x) : d.pos + 1);
         $("#back").onclick = () => go(d.pos - 1);
         $("#finish").onclick = () => {
           if (items.some((v) => !v.x) || d.finished) return;
@@ -3737,7 +3897,7 @@
           }
           d.finished = true;
           cue(2);
-          exam();
+          exam(short);
           focusMain();
         };
       }
@@ -5276,7 +5436,7 @@
         4,
         "A hydrogen atom absorbs just enough energy to move its electron from level 1 to level 3. Why is energy needed?",
         "The higher level is less tightly bound to the positive nucleus",
-        "The proton changes into a neutron|The electron gains electric charge|The atom emits a photon on the way up",
+        "The electron must change its charge to reach a higher level|The nucleus pulls more strongly as the electron moves away|The electron loses energy by emitting light during the jump",
         "Think of moving opposite charges farther apart.",
         "The electron and nucleus attract. Raising the electron to a less tightly bound state requires energy. The reverse jump releases a photon.",
       );
@@ -5358,7 +5518,7 @@
         0,
         "You notice sharp glass on the floor beside a lab station. What is the safest response?",
         "Keep classmates away and tell the teacher immediately",
-        "Pick it up with a paper towel|Push it under the bench|Drop it into an ordinary trash can",
+        "Ask a classmate to move the glass with a paper towel|Push the pieces under the bench until class is over|Put the broken pieces directly into the regular trash",
         "Prevent another person from stepping on it.",
         "Do not handle shards. Warn others and let the teacher direct cleanup and disposal.",
       );
@@ -5393,7 +5553,7 @@
         4,
         "A flame test gives one strong violet line for one sample and a yellow line for another. How do the emitting transitions compare?",
         "The violet line corresponds to a larger energy drop",
-        "The yellow line has the shorter wavelength|The two drops must be equal|Violet light has no energy",
+        "The yellow line corresponds to a larger energy drop|The two lines correspond to equal energy drops|The color gives no information about the energy drop",
         "Shorter wavelengths carry more energy per photon.",
         "Violet has a shorter wavelength than yellow. Each violet photon carries more energy, so the emitting particle lost more energy in that transition.",
       );
@@ -5403,7 +5563,7 @@
           4,
           "An excited gas emits bright lines separated by dark gaps. What does this suggest?",
           "Only certain differences between energy levels are possible",
-          "Electrons can have every energy|Every atom emits all wavelengths equally|The atom has no electrons",
+          "Electrons can release any amount of energy in a single jump|Each excited atom emits all wavelengths in equal amounts|All emitted photons have exactly the same energy",
           "Each line represents a photon energy.",
           "Allowed energy levels are discrete. A drop between two levels produces a photon with the energy difference.",
         ),
@@ -5446,7 +5606,7 @@
           1,
           "A pure solid is heated at constant pressure. What happens along the first flat segment?",
           "Solid melts while temperature holds steady",
-          "Particles stop moving|Temperature rises fastest|The gas condenses",
+          "The solid warms while its mass decreases|The solid stays frozen as its particles stop|The liquid boils while temperature holds steady",
           "Look for the first horizontal stretch after the solid warms.",
           "Energy goes into melting. Both solid and liquid are present during the plateau.",
           true,
@@ -5666,57 +5826,37 @@
           if (ok) finish(1);
         };
       }
-      function nextMove() {
-        let d = state.decks.focus,
-          remaining = state.miss.length,
-          exam = state.exam;
-        if (d)
-          return [
-            "focus",
-            "Set " +
-              (1 + Math.floor(d.pos / 5)) +
-              " of 4 · Pick up where you left off.",
-            "Continue · " + (1 + (d.pos % 5)) + " of 5 →",
-            0,
-          ];
-        if (remaining)
-          return [
-            "missed",
-            remaining === 1
-              ? "One question to revisit."
-              : "Work through " + remaining + " questions again.",
-            "Try again →",
-            1,
-          ];
-        if (exam?.finished)
-          return [
-            "write",
-            "You’ve finished the practice final.",
-            "Practice two responses →",
-            3,
-          ];
-        if (state.focusFinished || exam)
-          return [
-            "exam",
-            "Try 40 questions without hints.",
-            exam ? "Resume the practice final →" : "Take the practice final →",
-            2,
-          ];
-        return [
-          "focus",
-          "Five questions to start. Use the pictures and try on paper.",
-          "Begin here →",
-          0,
-        ];
-      }
       function home() {
-        const [dest, message, action, step] = nextMove();
+        let d = state.decks.focus,
+          exam = state.test20,
+          dest = "focus";
+        let action = d
+          ? "Continue · " + ((d.pos % 5) + 1) + " of 5 →"
+          : state.focusFinished
+            ? "Practice again →"
+            : "Begin here →";
+        let message = d
+          ? "Set " +
+            (1 + Math.floor(d.pos / 5)) +
+            " of 4 · 20 questions in all."
+          : "20 questions in four sets of five, with hints and examples.";
+        let test = exam?.finished
+          ? "Review your practice test"
+          : exam
+            ? "Resume the full practice test"
+            : "Try the full practice test";
         main.innerHTML = `<section class="hero start"><div><small>O’Farrell · Semester 1 · 2026</small><h1>Chemistry<br><em>final prep.</em></h1><p>${message}</p><a class="btn go" href="#${dest}">${action}</a></div>${art}</section>
- <ol class="trail" aria-label="Study order">${["Sets of five", "Retry questions", "Practice final", "Write on paper"].map((x, i) => "<li " + (step === i ? 'aria-current="step"' : "") + "><span>" + (i + 1) + "</span>" + x + "</li>").join("")}</ol>`;
+ <a class="testRoute" href="#test"><div><small>${exam?.finished ? "Your results" : exam ? "Pick up where you left off" : "Feeling confident?"}</small><strong>${test}</strong><span>${exam?.finished ? exam.items.filter((x) => x.ok).length + " of 20 correct" : exam ? exam.items.filter((x) => x.x).length + " of 20 answered" : "20 multiple-choice questions · Score at the end"}</span></div><svg aria-hidden="true" viewBox="0 0 80 60"><path d="M6 30H72M47 5L72 30L47 55" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ ${state.miss.length || state.focusFinished || exam?.finished ? '<p class="followup">' + (state.miss.length ? '<a href="#missed">Retry missed questions (' + state.miss.length + ") →</a>" : '<a href="#write">Practice two written responses on paper →</a>') + "</p>" : ""}
+ <section class="studyTopics" aria-labelledby="studyHeading"><h2 id="studyHeading">Study by topic</h2>${topicList()}<p><a href="#extra">Heating curves and candle combustion →</a></p></section>
+ <a class="testRoute expert" href="#exam"><div><small>Advanced practice</small><strong>${state.exam?.finished ? "Review your Expert Test" : state.exam ? "Resume the Expert Test" : "Expert Test"}</strong><span>40 questions · 10 per unit · Full final format for multiple choice</span></div><svg aria-hidden="true" viewBox="0 0 80 60"><path d="M6 30H72M47 5L72 30L47 55" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
+      }
+      function topicList() {
+        return `<div class="grid">${units.map((u, j) => `<section class="panel unit" style="--tone:${colors[j]}"><div class="unithead"><div><small>${u} · pp. ${["1–3", "4–6", "7–9", "10–14"][j]}</small><h3>${themes[j]}</h3></div>${illustration(j)}</div>${topics.map((t, i) => (unit(i) === j ? `<a href="#t${i}"><b>${String(i + 1).padStart(2, "0")}</b>${t[0]}<span>${stat(i)}</span></a>` : "")).join("")}</section>`).join("")}</div>`;
       }
       function directory() {
         main.innerHTML = `<div class="row"><a href="#home">← Study plan</a><a href="#extra">Heating &amp; combustion</a></div><h1 id="skills">Choose a topic</h1>
-<div class="grid">${units.map((u, j) => `<section class="panel unit" style="--tone:${colors[j]}"><div class="unithead"><div><small>${u} · pp. ${["1–3", "4–6", "7–9", "10–14"][j]}</small><h3>${themes[j]}</h3></div>${illustration(j)}</div>${topics.map((t, i) => (unit(i) === j ? `<a href="#t${i}"><b>${String(i + 1).padStart(2, "0")}</b>${t[0]}<span>${stat(i)}</span></a>` : "")).join("")}</section>`).join("")}</div>
+${topicList()}
 <p><a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Mr. Ward’s class materials ↗</a></p>`;
       }
       function info() {
@@ -7741,16 +7881,21 @@
           };
         if (d.pos >= d.ids.length) {
           let n = state.miss.length;
-          if (focus) state.focusFinished = true;
+          if (focus) {
+            state.focusFinished = true;
+            state.lastFocus = [...d.ids];
+          }
           let dest = n
             ? "missed"
             : state.decks.focus && !focus
               ? "focus"
               : state.exam?.finished
                 ? "write"
-                : state.focusFinished
+                : state.test20?.finished
                   ? "exam"
-                  : "focus";
+                  : state.focusFinished
+                    ? "test"
+                    : "focus";
           let next =
             dest === "missed"
               ? "Retry " + n + " missed →"
@@ -7758,9 +7903,11 @@
                 ? state.decks.focus
                   ? "Continue practice →"
                   : "Begin the 20 questions →"
-                : dest === "exam"
-                  ? "Take the practice final →"
-                  : "Write two responses →";
+                : dest === "test"
+                  ? "Take the 20-question practice test →"
+                  : dest === "exam"
+                    ? "Expert Test · 40 questions →"
+                    : "Write two responses →";
           main.innerHTML =
             '<div class="work"><small>Up next</small><h1>' +
             (focus
@@ -8142,8 +8289,13 @@ VSEPR|Electron regions spread apart, shaping the molecule.`
             " guided skills · " +
             topics.filter((_, i) => independent(i) >= 2).length +
             " independent skills",
+          state.test20?.finished
+            ? "Practice test · " +
+              state.test20.items.filter((v) => v.ok).length +
+              "/20"
+            : "",
           state.exam?.finished
-            ? "Latest practice final · " +
+            ? "Expert Test · " +
               state.exam.items.filter((v) => v.ok).length +
               "/40"
             : "",
@@ -8286,6 +8438,7 @@ VSEPR|Electron regions spread apart, shaping the molecule.`
         else if (k === "skills") directory();
         else if (k === "info") info();
         else if (k === "extra") extra();
+        else if (k === "test") exam(true);
         else if (k === "exam") exam();
         else if (k === "write") writing();
         else if (k === "book") book();
