@@ -1,5 +1,5 @@
 /* Native school schedule: Newsreader headings, Public Sans body, Plex labels. */
-.homepage-layout{max-width:1440px;margin:auto;padding:28px 4.5%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:'welcome school' 'desk school' 'reminders reminders';grid-template-rows:220px auto auto;gap:24px 5%;align-items:start}
+.homepage-layout{max-width:1440px;margin:auto;padding:28px 4.5%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:'welcome school' 'desk school' 'reminders school';grid-template-rows:220px auto auto;gap:24px 5%;align-items:start}
 .homepage-layout .home-opening,.homepage-layout #home.section,.homepage-layout .home-content{display:contents}
 .homepage-layout .hero{grid-area:welcome;padding-top:12px}
 .homepage-layout .home-main{grid-area:desk;border-top:1px solid var(--navy-dark);padding-top:20px}
@@ -28,13 +28,23 @@
 .schedule-now-tag{display:inline-block;margin-left:5px;font:500 9px/1.4 var(--font-label);text-transform:uppercase;color:var(--navy-dark)}
 .hb-site[data-hb-page='home'] .schedule-note{font:400 12px/1.5 var(--font-body);color:var(--muted);margin-top:10px}
 .schedule-note.needs-confirmation{border-left:3px solid var(--gold);padding-left:10px}
-.schedule-sources{margin-top:12px;color:var(--muted);font:400 11px/1.5 var(--font-body)}
-.schedule-sources summary{cursor:pointer}.schedule-sources p{margin:8px 0}.schedule-sources a{display:inline-block;margin-right:12px;text-decoration:underline}
 .week-slides{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
 .week-slides a{padding:0 12px 0 0;min-height:44px}.week-slides a+a{border-left:1px solid var(--line);padding:0 0 0 16px}
 .week-slides .week-label{display:block;color:var(--red);margin-bottom:4px}.week-slides a>span:last-child{font:400 13px/1.4 var(--font-body)}
 .week-portal{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:400 12px/1.4 var(--font-body)}.week-portal span{float:right}
-.hb-site[data-hb-page='home'] .week-note{margin-top:8px;font:400 10px/1.4 var(--font-body);color:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:900px){.homepage-layout{grid-template-columns:1fr;grid-template-areas:'welcome' 'desk' 'school' 'reminders';grid-template-rows:auto;padding:24px 5%}.homepage-layout .hero{padding-top:0}.homepage-layout .activity-row{min-height:150px}}
 @media(max-width:700px){.week-panel{padding:16px 18px 12px}.week-panel h2{font-size:30px}.homepage-layout .activity-row{min-height:0}.homepage-layout .activity-list li,.homepage-layout .activity-list li:first-child,.homepage-layout .activity-list li:last-child{padding-left:0;padding-right:0}.schedule-table{font-size:12px}}
+
+/* Secondary reminders use the space directly beneath the student desk. */
+.hb-site .homepage-layout .detention-notice{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}
+.hb-site .homepage-layout .detention-notice .detention-heading{margin-bottom:0}
+.hb-site .homepage-layout .detention-notice .detention-type{padding-left:14px}
+.hb-site .homepage-layout .detention-notice .detention-type:first-of-type{padding-left:0}
+.hb-site .homepage-layout .detention-notice .detention-type h3{font-size:18px}
+.hb-site .homepage-layout .detention-notice .detention-type:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:12px 0 0}
+.hb-site .homepage-layout #free-tardy-names{display:flex;flex-wrap:wrap;gap:6px 20px}
+.hb-site .homepage-layout #free-tardy-names li{font-size:16px;min-width:94px}
+.hb-site .homepage-layout #free-tardy-names .tardy-detail{font-size:11px;margin-bottom:0}
+@media(max-width:900px){.hb-site .homepage-layout .detention-notice{grid-template-columns:repeat(3,minmax(0,1fr))}.hb-site .homepage-layout .detention-notice .detention-type:nth-of-type(3){border-left:1px solid var(--line);padding-left:14px}}
+@media(max-width:520px){.hb-site .homepage-layout .detention-notice{grid-template-columns:1fr;gap:16px}.hb-site .homepage-layout .detention-notice .detention-type,.hb-site .homepage-layout .detention-notice .detention-type:nth-of-type(3){border-left:0;padding-left:0}}
