@@ -465,32 +465,26 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
   .activity-row,.activity-row:hover{min-height:0;gap:8px;padding-bottom:20px}
 }
 </style>
-<link rel="stylesheet" href="school-resources.css?v=20261215-inline-2">
-<script src="school-resources.js?v=1" defer></script>
+<link rel="stylesheet" href="school-resources.css?v=20261215-direct">
+<script src="school-resources.js?v=20261215-direct" defer></script>
 </head>
 <body class="hb-site" data-hb-page="home">
 
 <a class="skip" href="#student-links">Skip to student links</a>
-<div class="homepage-grid">
 <div class="home-opening">
 <section class="hero"><p>O’Farrell Charter School / Class of 2029</p><h1>Mr. Rogers’<span>Homebase.</span></h1></section>
 <section class="week-panel" aria-labelledby="week-panel-title">
   <p class="week-eyebrow">Class of 2029 · Live from school</p>
   <h2 id="week-panel-title">Today &amp; this week</h2>
-  <div class="week-schedule"><span><span class="week-label" id="school-today">Today</span><strong>Bell schedule</strong></span><button data-school-resource="bell" aria-label="Expand today’s bell schedule">Expand ↗</button></div>
-  <iframe class="inline-bell" title="Today’s live bell schedule" src="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwrD0YC8PxGKESzysXN-bWcRtBLPbTclopBxR86ytWETwpiGOdqSvmv3wEcbI-sL4Zwcw/exec?page=bell"></iframe>
+  <a class="week-schedule" target="_blank" rel="noopener" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwrD0YC8PxGKESzysXN-bWcRtBLPbTclopBxR86ytWETwpiGOdqSvmv3wEcbI-sL4Zwcw/exec?page=bell"><span><span class="week-label" id="school-today">Today</span><strong>Bell schedule</strong></span><span aria-hidden="true">↗</span></a>
   <div class="week-slides">
-    <button data-school-resource="tuesday"><span class="week-label">Tuesday</span><span>This week’s slides <span aria-hidden="true">↗</span></span></button>
-    <button data-school-resource="thursday"><span class="week-label">Thursday</span><span>This week’s slides <span aria-hidden="true">↗</span></span></button>
+    <a target="_blank" rel="noopener" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwhg1P29K4xrwUvu7jn865F0V6jrGiGJu_sbNIXdyJEGV4ekasYqj5AlNXG8yoGZi6MCw/exec?day=tuesday&amp;grade=10&amp;view=display"><span class="week-label">Tuesday</span><span>This week’s slides ↗</span></a>
+    <a target="_blank" rel="noopener" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwhg1P29K4xrwUvu7jn865F0V6jrGiGJu_sbNIXdyJEGV4ekasYqj5AlNXG8yoGZi6MCw/exec?day=thursday&amp;grade=10&amp;view=display"><span class="week-label">Thursday</span><span>This week’s slides ↗</span></a>
   </div>
+  <p class="week-note">Opens in a new tab · School sign-in may be required.</p>
   <a class="week-portal" href="https://sites.google.com/ofarrellschool.org/homebase/Sophomore">Full Sophomore Portal <span aria-hidden="true">→</span></a>
 </section>
 </div>
-<dialog class="school-viewer" id="school-viewer" aria-labelledby="school-viewer-title">
-  <div class="school-viewer-bar"><h2 id="school-viewer-title">School resources</h2><div><button id="school-viewer-expand" aria-pressed="false">Expand</button><button id="school-viewer-close" aria-label="Close school resource">Close ×</button></div></div>
-  <p class="school-viewer-help">Live from the school portal. If Google asks you to sign in, <a id="school-viewer-direct" target="_blank" rel="noopener">open directly in a new tab ↗</a>.</p>
-  <iframe id="school-resource-frame" title="School resource" allow="fullscreen" allowfullscreen></iframe>
-</dialog>
 <section class="section" id="home" data-view="home">
 <div class="home-content">
 <main class="home-main" id="student-links"><h2 class="home-section-heading">Your student desk</h2>
@@ -545,7 +539,6 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
       </section>
     </aside>
 </div></section>
-</div>
 <section class="section hb-work-section" id="hb-work" data-view="hb-work" hidden>
   <div class="hb-work-hero">
     <p class="agenda-kicker">Homebase activities</p>
