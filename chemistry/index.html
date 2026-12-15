@@ -1292,6 +1292,25 @@
           font-size: 14px;
         }
       }
+      .classReview {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .classReview h2 {
+        font-size: clamp(23px, 3vw, 30px);
+        margin: 0;
+      }
+      .classReview .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 24px;
+        margin: 6px 0;
+        font-weight: 650;
+      }
+      .classReview p {
+        margin: 0;
+        font-size: 16px;
+      }
       .testRoute {
         display: flex;
         align-items: center;
@@ -5845,7 +5864,16 @@
           : exam
             ? "Resume the full practice test"
             : "Try the full practice test";
-        main.innerHTML = `<section class="hero start"><div><small>O’Farrell · Semester 1 · 2026</small><h1>Chemistry<br><em>final prep.</em></h1><p>${message}</p><a class="btn go" href="#${dest}">${action}</a></div>${art}</section>
+        main.innerHTML = `<section class="classReview" aria-labelledby="wardHeading">
+ <h2 id="wardHeading">Start with Mr. Ward’s materials</h2>
+ <div class="links">
+ <a href="https://drive.google.com/file/d/1RpiCH8PiDwKbOwUR4PhOL_Ip00YOxkJH/view">Study guide ↗</a>
+ <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Semester 1 site ↗</a>
+ <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDry6Db-8s6Couj3OUHJlGo700vlZXo9jd5g6bWxC8jVz4-g/viewform">Practice exam ↗</a>
+ </div>
+ <p>Follow Mr. Ward’s directions for the final. I made Chemistry Studio for our Homebase students who’d like a little extra practice. — Mr. Rogers</p>
+ </section>
+ <section class="hero start"><div><small>O’Farrell · Semester 1 · 2026</small><h1>Chemistry<br><em>final prep.</em></h1><p>${message}</p><a class="btn go" href="#${dest}">${action}</a></div>${art}</section>
  <a class="testRoute" href="#test"><div><small>${exam?.finished ? "Your results" : exam ? "Pick up where you left off" : "Feeling confident?"}</small><strong>${test}</strong><span>${exam?.finished ? exam.items.filter((x) => x.ok).length + " of 20 correct" : exam ? exam.items.filter((x) => x.x).length + " of 20 answered" : "20 multiple-choice questions · Score at the end"}</span></div><svg aria-hidden="true" viewBox="0 0 80 60"><path d="M6 30H72M47 5L72 30L47 55" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  ${state.miss.length || state.focusFinished || exam?.finished ? '<p class="followup">' + (state.miss.length ? '<a href="#missed">Retry missed questions (' + state.miss.length + ") →</a>" : '<a href="#write">Practice two written responses on paper →</a>') + "</p>" : ""}
  <section class="studyTopics" aria-labelledby="studyHeading"><h2 id="studyHeading">Study by topic</h2>${topicList()}<p><a href="#extra">Heating curves and candle combustion →</a></p></section>
