@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Chemistry Studio · Semester 1 | O’Farrell 2029</title>
+    <title>Chemistry Studio · Semester 1 · 2026 | O’Farrell</title>
     <style>
       * {
         box-sizing: border-box;
@@ -1291,7 +1291,7 @@
     <main tabindex="-1"></main>
     <footer>
       <a href="../">← Mr. Rogers’ Homebase</a> · O’Farrell Charter School ·
-      Class of 2029
+      December 2026
       <p>
         Progress, sketches and writing stay in this browser profile on this
         device. Nothing syncs or goes to a teacher. Anyone using this profile
@@ -5745,7 +5745,7 @@
       }
       function home() {
         const [dest, message, action, step] = nextMove();
-        main.innerHTML = `<section class="hero start"><div><small>O’Farrell / 2029 · Semester 1</small><h1>Chemistry<br><em>final prep.</em></h1><p>${message}</p><a class="btn go" href="#${dest}">${action}</a></div>${art}</section>
+        main.innerHTML = `<section class="hero start"><div><small>O’Farrell · Semester 1 · 2026</small><h1>Chemistry<br><em>final prep.</em></h1><p>${message}</p><a class="btn go" href="#${dest}">${action}</a></div>${art}</section>
  <ol class="trail" aria-label="Study order">${["Practice in fives", "Retry misses", "Practice final", "Write two"].map((x, i) => "<li " + (step === i ? 'aria-current="step"' : "") + "><span>" + (i + 1) + "</span>" + x + "</li>").join("")}</ol>`;
       }
       function directory() {
@@ -7746,7 +7746,7 @@ ${boardHTML}${field("notes" + i, "Study notes · What should I remember?")}
         }
         d.opts ??= q.options ? shuffle(q.options) : null;
         let [how, example] = helpFor(q);
-        main.innerHTML = `<div class="round"><div class="meta"><small>${focus ? "Set " + (1 + Math.floor(d.pos / 5)) + " of 4" : mix ? "Mixed review" : retry ? "Retry" : "Practice"} · ${focus ? 1 + (d.pos % 5) : d.pos + 1} of ${focus ? 5 : d.ids.length}</small>${questionLink(q)}</div><progress aria-label="Questions finished" value="${d.pos + (d.done ? 1 : 0)}" max="${d.ids.length}"></progress><section class="panel"><h2 id="question">${notation(q.q)}</h2><div id="scene" class="figure ${d.second ? "rethink" : ""}">${!d.second && !d.done && ([366, 375, 377, 333, 334, 335, 336, 350, 389, 265, 267, 269, 271, 273, 275, 277, 279].includes(id) || (id >= 13 && id <= 23)) ? "" : modelCard(q, false)}</div>
+        main.innerHTML = `<div class="round"><div class="meta"><small>${focus ? "Set " + (1 + Math.floor(d.pos / 5)) + " of 4" : mix ? "Mixed review" : retry ? "Retry" : "Practice"} · ${focus ? 1 + (d.pos % 5) : d.pos + 1} of ${focus ? 5 : d.ids.length}</small>${questionLink(q)}</div><progress aria-label="Questions finished" value="${d.pos + (d.done ? 1 : 0)}" max="${d.ids.length}"></progress><section class="panel"><h2 id="question">${notation(q.q)}</h2><div id="scene" class="figure ${d.second ? "rethink" : ""}">${!d.second && !d.done && ([366, 375, 333, 334, 335, 336, 350, 389, 265, 267, 269, 271, 273, 275, 277, 279].includes(id) || (id >= 13 && id <= 23)) ? "" : modelCard(q, false)}</div>
 <div id="explore"></div><div id="nudge" tabindex="-1" role="status"></div><form><div role="group" aria-labelledby="question">${d.opts ? d.opts.map((o) => '<label class="choice"><input type="radio" name="answer" value="' + esc(o) + '" ' + (o === d.value ? "checked" : "") + " required>" + o + "</label>").join("") : '<label>Your answer <input name="answer" autocomplete="off" spellcheck="false" required value="' + esc(d.value) + '"></label>'}</div>
 ${["formula", "config", "charge"].includes(q.mode) ? '<div class="mathline"><span>' + (q.mode === "charge" ? "Signed charge" : "Regular digits work. Capitals matter.") + '</span><output id="mathPreview">' + esc(preview(q, d.value || "")) + "</output></div>" : ""}
 <div class="tools"><details ${d.hint ? "open" : ""} id="hint"><summary>${d.second ? "See an example" : "I need a hint"}</summary>${d.second ? `<p><b>${how}</b></p><p>${example}</p>` : `<p>${q.h}</p><details class="coach"><summary>${how} · example</summary><p>${example}</p></details>`}</details>
