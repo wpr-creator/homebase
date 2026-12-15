@@ -1293,25 +1293,38 @@
         }
       }
       .classReview .links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .classReview .links a {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        gap: 12px 22px;
+        justify-content: space-between;
+        gap: 8px;
+        background: #faf9f3;
+        color: var(--ink);
+        padding: 14px 16px;
+        border-radius: 12px;
+        font-size: 16px;
+        line-height: 1.3;
         font-weight: 650;
+        text-decoration: none;
+      }
+      .classReview .links a::after {
+        content: "↗";
+        font-size: 20px;
       }
       .classReview .links a:first-child {
         background: var(--lime);
-        color: var(--ink);
-        padding: 11px 18px;
-        border-radius: 10px;
-        text-decoration: none;
       }
       .classReview .links a:hover {
+        background: var(--mint);
         text-decoration: underline;
       }
       .classReview .links a:focus-visible {
         outline: 3px solid white;
-        outline-offset: 4px;
+        outline-offset: 3px;
       }
       .homePractice {
         display: flex;
@@ -1333,8 +1346,7 @@
       }
       @media (max-width: 680px) {
         .classReview .links {
-          display: grid;
-          justify-items: start;
+          grid-template-columns: 1fr;
         }
         .hero.classReview svg {
           display: none;
@@ -5786,7 +5798,7 @@
         );
       }
       function extra() {
-        main.innerHTML = `<div class="work"><a href="#skills">← Topics</a><h1>Beyond the packet</h1><p>These ideas appear on Mr. Ward’s student practice form. They are extra review, not a prediction of individual final questions.</p>
+        main.innerHTML = `<div class="work"><a href="#skills">← Topics</a><h1>Heating curves &amp; candle combustion</h1><p>From Mr. Ward’s practice exam. Follow the graph to see when a substance changes state, then track where the wax goes as a candle burns.</p>
  <section class="stage" style="--tone:#d5efe7"><small>01 / Physical changes</small><h2>Where does the energy go?</h2><div class="bench"><div class="diagram" id="plot"></div><div><label>Move along the curve<input id="heat" type="range" min="0" max="4" value="1"></label><div id="phase" aria-live="polite"></div></div></div>
  <p>For a pure substance at constant pressure, which two segments show a phase change?</p><div class="arrange" id="segments">${"ABCDE"
    .split("")
@@ -5894,26 +5906,28 @@
             ? "Resume the full practice test"
             : "Try the full practice test";
         main.innerHTML = `<section class="hero start classReview" aria-labelledby="wardHeading"><div>
- <small>Start here · Chemistry · Fall 2026</small>
- <h1 id="wardHeading">Mr. Ward’s<br><em>final review</em></h1>
- <p>Start with Mr. Ward’s study guide and follow his directions for the final. Use his class site to review a topic, then try his practice exam.</p>
+ <small>Homebase · Semester 1 · 2026</small>
+ <h1 id="wardHeading">Chemistry<br><em>final prep</em></h1>
+ <p>This site is strictly an extra study tool for Mr. Rogers’ Homebase students.</p>
+ <p><strong>To prepare for your chemistry final, start with Mr. Ward’s materials.</strong></p>
  <div class="links">
- <a href="https://drive.google.com/file/d/1RpiCH8PiDwKbOwUR4PhOL_Ip00YOxkJH/view">Study guide ↗</a>
- <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Semester 1 site ↗</a>
- <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDry6Db-8s6Couj3OUHJlGo700vlZXo9jd5g6bWxC8jVz4-g/viewform">Practice exam ↗</a>
+ <a href="https://drive.google.com/file/d/1RpiCH8PiDwKbOwUR4PhOL_Ip00YOxkJH/view">Study guide</a>
+ <a href="https://drive.google.com/file/d/199VVxeIkAUr5JHv8BPBvNLcVb73gjq0r/view">Possible short-answer questions</a>
+ <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Semester 1 site</a>
+ <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDry6Db-8s6Couj3OUHJlGo700vlZXo9jd5g6bWxC8jVz4-g/viewform">Practice exam</a>
  </div>
 </div>${art}</section>
  <section class="homePractice"><div><small>Optional Homebase practice</small><h2>Chemistry Studio</h2><p>${message}</p></div><a class="btn go" href="#${dest}">${action === "Begin here →" ? "Try a set →" : action}</a></section>
  <a class="testRoute" href="#test"><div><small>${exam?.finished ? "Your results" : exam ? "Pick up where you left off" : "Feeling confident?"}</small><strong>${test}</strong><span>${exam?.finished ? exam.items.filter((x) => x.ok).length + " of 20 correct" : exam ? exam.items.filter((x) => x.x).length + " of 20 answered" : "20 multiple-choice questions · Score at the end"}</span></div><svg aria-hidden="true" viewBox="0 0 80 60"><path d="M6 30H72M47 5L72 30L47 55" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  ${state.miss.length || state.focusFinished || exam?.finished ? '<p class="followup">' + (state.miss.length ? '<a href="#missed">Retry missed questions (' + state.miss.length + ") →</a>" : '<a href="#write">Practice two written responses on paper →</a>') + "</p>" : ""}
- <section class="studyTopics" aria-labelledby="studyHeading"><h2 id="studyHeading">Study by topic</h2>${topicList()}<p><a href="#extra">Heating curves and candle combustion →</a></p></section>
+ <section class="studyTopics" aria-labelledby="studyHeading"><h2 id="studyHeading">Study by topic</h2>${topicList()}</section>
  <a class="testRoute expert" href="#exam"><div><small>Advanced practice</small><strong>${state.exam?.finished ? "Review your Expert Test" : state.exam ? "Resume the Expert Test" : "Expert Test"}</strong><span>40 questions · 10 per unit · Full final format for multiple choice</span></div><svg aria-hidden="true" viewBox="0 0 80 60"><path d="M6 30H72M47 5L72 30L47 55" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
       }
       function topicList() {
-        return `<div class="grid">${units.map((u, j) => `<section class="panel unit" style="--tone:${colors[j]}"><div class="unithead"><div><small>${u} · pp. ${["1–3", "4–6", "7–9", "10–14"][j]}</small><h3>${themes[j]}</h3></div>${illustration(j)}</div>${topics.map((t, i) => (unit(i) === j ? `<a href="#t${i}"><b>${String(i + 1).padStart(2, "0")}</b>${t[0]}<span>${stat(i)}</span></a>` : "")).join("")}</section>`).join("")}</div>`;
+        return `<div class="grid">${units.map((u, j) => `<section class="panel unit" style="--tone:${colors[j]}"><div class="unithead"><div><small>${u} · pp. ${["1–3", "4–6", "7–9", "10–14"][j]}</small><h3>${themes[j]}</h3></div>${illustration(j)}</div>${topics.map((t, i) => (unit(i) === j ? `<a href="#t${i}"><b>${String(i + 1).padStart(2, "0")}</b>${t[0]}<span>${stat(i)}</span></a>` : "")).join("")}${j === 0 ? '<a href="#extra"><b aria-hidden="true">↳</b>Heating curves &amp; candle combustion<span>Practice exam</span></a>' : ""}</section>`).join("")}</div>`;
       }
       function directory() {
-        main.innerHTML = `<div class="row"><a href="#home">← Study plan</a><a href="#extra">Heating &amp; combustion</a></div><h1 id="skills">Choose a topic</h1>
+        main.innerHTML = `<div class="row"><a href="#home">← Study plan</a></div><h1 id="skills">Choose a topic</h1>
 ${topicList()}
 <p><a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Mr. Ward’s class materials ↗</a></p>`;
       }
