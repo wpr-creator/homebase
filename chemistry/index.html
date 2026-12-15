@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Chemistry Studio · Semester 1 · 2026 | O’Farrell</title>
+    <title>Chemistry Studio</title>
     <style>
       * {
         box-sizing: border-box;
@@ -1458,14 +1458,7 @@
     </header>
     <div id="warn" role="status"></div>
     <main tabindex="-1"></main>
-    <footer>
-      <a href="../">← Mr. Rogers’ Homebase</a> · O’Farrell Charter School ·
-      December 2026
-      <p>
-        Progress and sketches stay in this browser. Nothing syncs or goes to
-        your teacher. On a shared device, clear your work under More → My work.
-      </p>
-    </footer>
+    <footer><a href="../">← Homebase</a></footer>
     <div id="print"></div>
     <script>
       "use strict";
@@ -5906,9 +5899,8 @@
             ? "Resume the full practice test"
             : "Try the full practice test";
         main.innerHTML = `<section class="hero start classReview" aria-labelledby="wardHeading"><div>
- <small>Homebase · Semester 1 · 2026</small>
  <h1 id="wardHeading">Chemistry<br><em>final prep</em></h1>
- <p>This site is strictly an extra study tool for Mr. Rogers’ Homebase students.</p>
+ <p>This site is for extra practice only.</p>
  <p><strong>To prepare for your chemistry final, start with Mr. Ward’s materials.</strong></p>
  <div class="links">
  <a href="https://drive.google.com/file/d/1RpiCH8PiDwKbOwUR4PhOL_Ip00YOxkJH/view">Study guide</a>
@@ -5917,7 +5909,7 @@
  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDry6Db-8s6Couj3OUHJlGo700vlZXo9jd5g6bWxC8jVz4-g/viewform">Practice exam</a>
  </div>
 </div>${art}</section>
- <section class="homePractice"><div><small>Optional Homebase practice</small><h2>Chemistry Studio</h2><p>${message}</p></div><a class="btn go" href="#${dest}">${action === "Begin here →" ? "Try a set →" : action}</a></section>
+ <section class="homePractice"><div><small>Optional practice</small><h2>Chemistry Studio</h2><p>${message}</p></div><a class="btn go" href="#${dest}">${action === "Begin here →" ? "Try a set →" : action}</a></section>
  <a class="testRoute" href="#test"><div><small>${exam?.finished ? "Your results" : exam ? "Pick up where you left off" : "Feeling confident?"}</small><strong>${test}</strong><span>${exam?.finished ? exam.items.filter((x) => x.ok).length + " of 20 correct" : exam ? exam.items.filter((x) => x.x).length + " of 20 answered" : "20 multiple-choice questions · Score at the end"}</span></div><svg aria-hidden="true" viewBox="0 0 80 60"><path d="M6 30H72M47 5L72 30L47 55" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  ${state.miss.length || state.focusFinished || exam?.finished ? '<p class="followup">' + (state.miss.length ? '<a href="#missed">Retry missed questions (' + state.miss.length + ") →</a>" : '<a href="#write">Practice two written responses on paper →</a>') + "</p>" : ""}
  <section class="studyTopics" aria-labelledby="studyHeading"><h2 id="studyHeading">Study by topic</h2>${topicList()}</section>
