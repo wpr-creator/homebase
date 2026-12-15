@@ -471,12 +471,14 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 <body class="hb-site" data-hb-page="home">
 
 <a class="skip" href="#student-links">Skip to student links</a>
+<div class="homepage-grid">
 <div class="home-opening">
 <section class="hero"><p>O’Farrell Charter School / Class of 2029</p><h1>Mr. Rogers’<span>Homebase.</span></h1></section>
 <section class="week-panel" aria-labelledby="week-panel-title">
   <p class="week-eyebrow">Class of 2029 · Live from school</p>
   <h2 id="week-panel-title">Today &amp; this week</h2>
-  <button class="week-schedule" data-school-resource="bell"><span><span class="week-label" id="school-today">Today</span><strong>Bell schedule</strong></span><span aria-hidden="true">↗</span></button>
+  <div class="week-schedule"><span><span class="week-label" id="school-today">Today</span><strong>Bell schedule</strong></span><button data-school-resource="bell" aria-label="Expand today’s bell schedule">Expand ↗</button></div>
+  <iframe class="inline-bell" title="Today’s live bell schedule" src="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwrD0YC8PxGKESzysXN-bWcRtBLPbTclopBxR86ytWETwpiGOdqSvmv3wEcbI-sL4Zwcw/exec?page=bell"></iframe>
   <div class="week-slides">
     <button data-school-resource="tuesday"><span class="week-label">Tuesday</span><span>This week’s slides <span aria-hidden="true">↗</span></span></button>
     <button data-school-resource="thursday"><span class="week-label">Thursday</span><span>This week’s slides <span aria-hidden="true">↗</span></span></button>
@@ -543,6 +545,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
       </section>
     </aside>
 </div></section>
+</div>
 <section class="section hb-work-section" id="hb-work" data-view="hb-work" hidden>
   <div class="hb-work-hero">
     <p class="agenda-kicker">Homebase activities</p>

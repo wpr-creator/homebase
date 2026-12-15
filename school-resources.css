@@ -1,4 +1,18 @@
 /* Homebase's three type roles, fine rules, and restrained school accents. */
+.homepage-grid{max-width:1440px;margin:auto;padding:28px 4.5%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:'welcome school' 'desk school' 'reminders reminders';grid-template-rows:min-content auto auto;gap:24px 5%;align-items:start}
+.homepage-grid .home-opening,.homepage-grid #home.section,.homepage-grid .home-content{display:contents}
+.homepage-grid .hero{grid-area:welcome;padding-top:12px}
+.homepage-grid .week-panel{grid-area:school}
+.homepage-grid .home-main{grid-area:desk;border-top:1px solid var(--navy-dark);padding-top:20px}
+.homepage-grid .detention-notice{grid-area:reminders}
+.homepage-grid .activity-list li{padding-left:16px;padding-right:16px}
+.homepage-grid .activity-list li:first-child{padding-left:0}
+.homepage-grid .activity-list li:last-child{padding-right:0}
+.homepage-grid .activity-row{min-height:180px}
+.homepage-grid .activity-row h3{font-size:26px}
+.homepage-grid .activity-row p{font-size:15px}
+.inline-bell{width:100%;height:640px;border:0;display:block;background:white;margin-top:12px}
+.week-schedule>button{font:400 12px/1.4 var(--font-body);padding:10px 0 10px 12px}
 .week-panel{min-width:0;border-top:4px solid var(--gold);padding:18px 22px 12px;background:var(--canvas)}
 .week-eyebrow,.week-label{font:500 11px/1.4 var(--font-label);letter-spacing:.045em;text-transform:uppercase}
 .hb-site[data-hb-page='home'] .week-eyebrow{font-family:var(--font-label);color:var(--muted);margin-bottom:7px}
@@ -29,3 +43,5 @@
 .school-viewer iframe{display:block;width:100%;flex:1;min-height:0;border:0;background:var(--canvas)}
 body.school-viewer-open{overflow:hidden}
 @media(max-width:700px){.week-panel{padding:16px 18px 12px}.week-panel h2{font-size:30px}.school-viewer-bar{padding:12px;gap:8px}.school-viewer-bar h2{font-size:22px}.school-viewer-bar button{padding:9px}.school-viewer-help{padding:8px 12px}}
+@media(max-width:900px){.homepage-grid{grid-template-columns:1fr;grid-template-areas:'welcome' 'school' 'desk' 'reminders';padding:24px 5%}.homepage-grid .hero{padding-top:0}.inline-bell{height:680px}.homepage-grid .activity-row{min-height:150px}}
+@media(max-width:700px){.homepage-grid .activity-row{min-height:0}.homepage-grid .activity-list li,.homepage-grid .activity-list li:first-child,.homepage-grid .activity-list li:last-child{padding-left:0;padding-right:0}}
