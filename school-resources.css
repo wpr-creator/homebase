@@ -48,3 +48,21 @@
 .hb-site .homepage-layout #free-tardy-names .tardy-detail{font-size:11px;margin-bottom:0}
 @media(max-width:900px){.hb-site .homepage-layout .detention-notice{grid-template-columns:repeat(3,minmax(0,1fr))}.hb-site .homepage-layout .detention-notice .detention-type:nth-of-type(3){border-left:1px solid var(--line);padding-left:14px}}
 @media(max-width:520px){.hb-site .homepage-layout .detention-notice{grid-template-columns:1fr;gap:16px}.hb-site .homepage-layout .detention-notice .detention-type,.hb-site .homepage-layout .detention-notice .detention-type:nth-of-type(3){border-left:0;padding-left:0}}
+
+/* Projectable bell schedule, with native modal focus and Escape handling. */
+.schedule-tools #schedule-enlarge{background:white;color:var(--navy-dark);white-space:nowrap}
+.schedule-dialog{position:fixed;inset:0;margin:auto;width:calc(100vw - 40px);max-width:1400px;height:calc(100dvh - 40px);max-height:none;border:0;border-top:7px solid var(--gold);padding:clamp(16px,3vw,44px);background:#fff;color:var(--ink);overflow:auto;box-shadow:0 20px 100px #0005}
+.schedule-dialog::backdrop{background:rgba(8,24,44,.86)}
+.schedule-dialog-controls{display:flex;justify-content:flex-end;margin:0 0 4px}
+.schedule-dialog-controls button{padding:10px 18px;border:1px solid var(--navy-dark);background:white;color:var(--navy-dark);font:500 16px var(--font-body);cursor:pointer;min-height:44px}
+.schedule-dialog button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.schedule-dialog .native-schedule{padding-top:0}
+.hb-site[data-hb-page='home'] .schedule-dialog .schedule-date-label{font-size:clamp(16px,2.4vh,24px)}
+.schedule-dialog .native-schedule h3{font-size:clamp(32px,5.4vh,60px);margin-bottom:12px}
+.hb-site[data-hb-page='home'] .schedule-dialog .schedule-now{font-size:clamp(17px,2.8vh,28px);margin-bottom:12px}
+.schedule-dialog .schedule-table{font-size:clamp(20px,3.7vh,38px);line-height:1.3}
+.schedule-dialog .schedule-table thead{font-size:clamp(13px,1.8vh,20px)}
+.schedule-dialog .schedule-table th,.schedule-dialog .schedule-table td{padding:clamp(6px,1.2vh,14px) 12px}
+.schedule-dialog .schedule-now-tag{font-size:clamp(12px,1.8vh,20px);margin-left:14px}
+.hb-site[data-hb-page='home'] .schedule-dialog .schedule-note{font-size:clamp(16px,2.2vh,23px)}
+@media(max-width:600px){.schedule-tools{flex-wrap:wrap}.schedule-tools label{flex-basis:100%}.schedule-dialog{width:calc(100vw - 16px);height:calc(100dvh - 16px);padding:16px}.schedule-dialog .schedule-table{font-size:19px}.schedule-dialog .schedule-table td{white-space:normal}.schedule-dialog .schedule-table th,.schedule-dialog .schedule-table td{padding:10px 5px}}

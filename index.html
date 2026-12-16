@@ -476,7 +476,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 <section class="week-panel" aria-labelledby="week-panel-title">
   <p class="week-eyebrow">O’Farrell · 2026–27</p>
   <h2 id="week-panel-title">Today at Homebase</h2>
-  <div class="schedule-tools"><label for="schedule-date">View date<input id="schedule-date" type="date" min="2026-08-04" max="2027-05-27"></label><button id="schedule-today" type="button">Today</button></div>
+  <div class="schedule-tools"><label for="schedule-date">View date<input id="schedule-date" type="date" min="2026-08-04" max="2027-05-27"></label><button id="schedule-today" type="button">Today</button><button id="schedule-enlarge" type="button" aria-haspopup="dialog" aria-controls="schedule-dialog">Enlarge ↗</button></div>
   <section class="native-schedule" aria-labelledby="schedule-title">
     <p class="schedule-date-label" id="schedule-date-label"></p>
     <h3 id="schedule-title">Bell schedule</h3>
@@ -580,6 +580,11 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
     </aside>
   </div>
 </section>
+
+<dialog class="schedule-dialog" id="schedule-dialog" aria-labelledby="schedule-title">
+  <form method="dialog" class="schedule-dialog-controls"><button type="submit" autofocus aria-label="Close enlarged bell schedule">Close ×</button></form>
+  <div id="schedule-dialog-content"></div>
+</dialog>
 
 <div class="admin-overlay" id="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-title" hidden>
   <div class="admin-panel">

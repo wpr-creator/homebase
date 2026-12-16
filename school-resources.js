@@ -40,3 +40,27 @@ document.getElementById('schedule-today').addEventListener('click',()=>{followTo
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
 setInterval(render,30000);
 render();
+
+// Move the live schedule into the modal so period updates continue unchanged.
+const schedulePanel=document.querySelector('.native-schedule');
+const scheduleHome=document.createComment('Bell schedule position');
+schedulePanel.before(scheduleHome);
+const scheduleDialog=document.getElementById('schedule-dialog');
+const enlargeButton=document.getElementById('schedule-enlarge');
+let previousOverflow='';
+enlargeButton.addEventListener('click',()=>{
+  document.getElementById('schedule-dialog-content').append(schedulePanel);
+  previousOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+  scheduleDialog.showModal();
+});
+scheduleDialog.addEventListener('close',()=>{
+  scheduleHome.after(schedulePanel);
+  document.body.style.overflow=previousOverflow;
+  enlargeButton.focus();
+});
+scheduleDialog.addEventListener('click',event=>{
+  if(event.target!==scheduleDialog)return;
+  const box=scheduleDialog.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)scheduleDialog.close();
+});
