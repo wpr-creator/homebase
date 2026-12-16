@@ -1,0 +1,53 @@
+/* Homebase daily workspace: clear sans-serif hierarchy and readable task rows. */
+.hb-site[data-hb-page='home']{--font-heading:'Public Sans',Arial,sans-serif;--font-label:'Public Sans',Arial,sans-serif;background:#edf2f7;font-size:18px;line-height:1.5}
+.hb-site[data-hb-page='home'] :is(h1,h2,h3){font-family:var(--font-body);font-style:normal;letter-spacing:-.035em;font-weight:700;text-transform:none}
+.hb-site .homepage-layout{max-width:1480px;padding:36px 4%;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:'welcome school' 'desk school' 'reminders reminders';grid-template-rows:auto 1fr auto;gap:24px 40px}
+.hb-site .homepage-layout .hero{padding:0 0 8px}
+.hb-site .homepage-layout .hero p{font:600 14px/1.5 var(--font-body);letter-spacing:.02em;color:#526174;margin-bottom:12px;text-transform:none}
+.hb-site .homepage-layout .hero h1{font:750 clamp(36px,4vw,58px)/1.08 var(--font-body);letter-spacing:-.055em;color:var(--navy-dark)}
+.hb-site .homepage-layout .hero h1 span{font:inherit;letter-spacing:inherit;color:var(--navy);margin:0;display:block}
+.hb-site .homepage-layout .home-main{background:#fff;border:1px solid #d5deea;border-top:5px solid var(--navy);padding:24px 26px}
+.hb-site .home-section-heading{font:700 24px/1.2 var(--font-body);margin:0 0 18px;color:var(--navy-dark);letter-spacing:-.025em}
+.hb-site .homepage-layout .activity-list{display:block;border:0}
+.hb-site .homepage-layout .activity-list li,.hb-site .homepage-layout .activity-list li:first-child,.hb-site .homepage-layout .activity-list li:last-child{padding:0;border:0;border-top:1px solid var(--line)}
+.hb-site .homepage-layout .activity-row,.hb-site .homepage-layout .activity-row:hover{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;min-height:112px;padding:18px 0;position:relative;transition:background .15s}
+.hb-site .homepage-layout .activity-row:hover{background:#f2f6fb}
+.hb-site .homepage-layout .activity-index{font:650 14px/1.4 var(--font-body);letter-spacing:0;text-transform:none;color:#526174}
+.hb-site .homepage-layout .activity-row h3{font:700 25px/1.2 var(--font-body);letter-spacing:-.025em;margin:0 0 5px;color:var(--navy)}
+.hb-site .homepage-layout .activity-row p{font:400 16px/1.5 var(--font-body);color:#42556d}
+.hb-site .activity-arrow{display:none}
+.hb-site .week-panel{background:#fff;border:1px solid #d5deea;border-top:5px solid var(--gold);padding:24px 28px;min-width:0}
+.hb-site[data-hb-page='home'] .week-eyebrow{font:600 14px/1.5 var(--font-body);letter-spacing:0;text-transform:none;color:#526174;margin-bottom:5px}
+.hb-site .week-panel h2{font:700 30px/1.2 var(--font-body);letter-spacing:-.035em;margin:0 0 20px}
+.hb-site .schedule-tools{gap:8px;padding-bottom:18px}
+.hb-site .schedule-tools label{font:500 14px/1.4 var(--font-body)}
+.hb-site .schedule-tools input{height:44px;font-size:16px;border-color:#aab9ca}
+.hb-site .schedule-tools button{height:44px;font-size:15px;padding:8px 14px;border-radius:4px}
+.hb-site .native-schedule{padding-top:18px}
+.hb-site[data-hb-page='home'] .schedule-date-label{font-size:16px;color:#526174;margin-bottom:6px}
+.hb-site .native-schedule h3{font:700 25px/1.2 var(--font-body);letter-spacing:-.025em;margin-bottom:14px}
+.hb-site[data-hb-page='home'] .schedule-now{font:600 16px/1.5 var(--font-body);background:#fff6dc;color:#493500;padding:8px 12px;margin-bottom:12px}
+.hb-site .schedule-table{font:450 18px/1.45 var(--font-body)}
+.hb-site .schedule-table thead{font:600 13px/1.5 var(--font-body);letter-spacing:.025em}
+.hb-site .schedule-table th,.hb-site .schedule-table td{padding:11px 8px}
+.hb-site .schedule-table th{font-weight:600}
+.hb-site .schedule-now-tag{font:700 11px/1.4 var(--font-body);letter-spacing:.02em}
+.hb-site[data-hb-page='home'] .schedule-note{font-size:14px;line-height:1.5}
+.hb-site .week-slides{margin-top:20px;padding-top:16px}
+.hb-site .week-label{font:700 14px/1.5 var(--font-body);letter-spacing:0;text-transform:none}
+.hb-site .week-slides a>span:last-child{font-size:16px}.hb-site .week-portal{font-size:16px;padding-top:14px;margin-top:16px}
+.hb-site .homepage-layout .detention-notice{grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid #d5deea;padding:24px 26px;gap:18px 26px;margin:4px 0 0}
+.hb-site .homepage-layout .detention-notice .detention-heading{font:700 23px/1.25 var(--font-body);color:var(--navy-dark);letter-spacing:-.025em;margin:0}
+.hb-site .homepage-layout .detention-notice .detention-type h3{font:650 18px/1.3 var(--font-body);letter-spacing:-.015em;margin-bottom:8px}
+.hb-site .homepage-layout .detention-notice .detention-names li{font:600 18px/1.5 var(--font-body)}
+.hb-site .homepage-layout .detention-notice .detention-empty{font:400 16px/1.5 var(--font-body)}
+.hb-site .homepage-layout #free-tardy-names .tardy-detail{font:400 14px/1.5 var(--font-body);color:#526174}
+.hb-site .homepage-layout #free-tardy-names{gap:10px 26px}
+.hb-site .schedule-dialog{--font-heading:'Public Sans',Arial,sans-serif;border-radius:6px}
+.hb-site .schedule-dialog .native-schedule h3{font-size:clamp(30px,5.4vh,58px)}
+.hb-site .schedule-dialog .schedule-table{font-size:clamp(20px,3.7vh,38px)}
+@media(min-width:1500px){.hb-site .homepage-layout{padding-top:48px}.hb-site .schedule-table{font-size:20px}}
+@media(max-width:1000px){.hb-site .homepage-layout{gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.hb-site .week-panel{padding:22px}.hb-site .homepage-layout .home-main{padding:22px}.hb-site .homepage-layout .activity-row{grid-template-columns:1fr;gap:5px}.hb-site .schedule-tools{flex-wrap:wrap}.hb-site .schedule-tools label{flex-basis:100%}}
+@media(max-width:760px){.hb-site .homepage-layout{grid-template-columns:1fr;grid-template-areas:'welcome' 'school' 'desk' 'reminders';grid-template-rows:auto;padding:24px 18px;gap:22px}.hb-site .homepage-layout .hero h1{font-size:40px}.hb-site .homepage-layout .activity-row{grid-template-columns:70px minmax(0,1fr)}.hb-site .homepage-layout .detention-notice{grid-template-columns:1fr;padding:22px}.hb-site .homepage-layout .detention-notice .detention-type,.hb-site .homepage-layout .detention-notice .detention-type:nth-of-type(3){padding:14px 0 0;border:0;border-top:1px solid var(--line)}.hb-site .schedule-table{font-size:17px}.hb-site .schedule-table td{white-space:normal}.hb-site .week-panel h2{font-size:28px}.hb-site .native-schedule h3{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.hb-site .activity-row{transition:none}}
+@media(max-width:760px){.hb-site .homepage-layout{grid-template-areas:'welcome' 'desk' 'school' 'reminders'}.hb-site .week-panel .schedule-table td{font-size:16px;white-space:nowrap}.hb-site .week-panel .schedule-table th{font-size:16px}.hb-site .week-panel .schedule-table th,.hb-site .week-panel .schedule-table td{padding-left:4px;padding-right:4px}}

@@ -15,3 +15,7 @@ Use the editorial style of https://wpr-creator.github.io/APG/ with Homebase's O'
 The separate Apps Script Grade Check uses the same fonts and palette in its embedded HTML. Its classroom display retains the requested brown desks, amber-yellow bulbs, dark pegboard, and status-only access rules; surrounding typography follows this identity. Update the Apps Script HTML when changing the shared identity so both experiences stay consistent.
 
 Branding is text-only: do not reintroduce a school logo on any page. Detention subheadings use Newsreader; descriptions use Public Sans. Classroom names must stay on one line, using container-relative sizing. The classroom display uses a black pegboard with discrete amber glass LEDs above the student names. Do not reintroduce desk artwork. Keep the glow restrained and names on one line.
+
+## Homepage daily workspace (December 16, 2026)
+
+The homepage now uses Public Sans throughout, with bold practical headings, readable schedule times and full-width action rows. `homepage.css` is scoped to the homepage and loads last; it supersedes the editorial homepage rules above. Preserve O'Farrell navy/gold/red. Keep the schedule prominent, date and status labels readable, and student actions easy to scan. Preserve the enlarged live schedule modal. Activity pages and the separate Grade Check retain their existing designs until separately requested.
