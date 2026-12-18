@@ -1461,6 +1461,26 @@
         background: #214d41;
       }
       .studyTopics h2 { font-size: clamp(36px,5vw,56px); }
+      .language {
+        background: #f2f7ef;
+        padding: 11px 15px;
+        border-radius: 13px;
+        margin: 12px 0 16px;
+        font-size: 16px;
+      }
+      .language summary { font-size: 15px; font-weight: 600; }
+      .language summary span { font-weight: 750; }
+      .language [lang="es"], #list [lang="es"] { color: #18584e; }
+      .termPairs { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+      .termPairs > span { padding: 4px 0; border-bottom: 1px solid var(--line); }
+      .sentence { border-left: 3px solid #418272; padding: 6px 12px; background: white; }
+      .hero .wordLink { display: block; margin: 16px 0 4px; color: white; font-size: 16px; }
+      .cogFilter { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 14px 0; }
+      .cogFilter input { width: 20px; height: 20px; accent-color: var(--ink); }
+      #lookup { width: 100%; margin-top: 6px; }
+      #recall:not(:empty) { background: var(--lilac); border-radius: 18px; padding: 18px; }
+      #recall details { padding: 10px 14px; margin: 10px 0; }
+      .cogMark { display: inline-block; background: var(--lime); padding: 1px 5px; border-radius: 4px; font-size: 11px; }
     </style>
   </head>
   <body>
@@ -1476,7 +1496,7 @@
         <div>
           <a id="miss" href="#missed">Retry</a>
           <a href="#book">My work</a>
-          <a href="#words">Glossary</a>
+          <a href="#words">Glossary · <span lang="es">Español</span></a>
           <a href="#write">Writing</a>
           <a href="#mix">Mixed practice</a>
           <a href="#info">Final &amp; milestones</a>
@@ -3939,7 +3959,7 @@
         let item = items[d.pos],
           q = bank[item.id],
           n = items.filter((v) => v.x).length;
-        main.innerHTML = `<div class="work"><small>${title} · ${d.pos + 1} / ${total} · ${short ? "Multiple choice" : units[unit(q.t)]}</small><p>${d.pos === 0 ? "Use paper if you like. Answers save as you go. Check your score at the end." : ""}</p><progress max="${total}" value="${n}" aria-label="Answered"></progress> <span id="count">${n} answered</span><section class="panel"><h2 id="stem">${notation(q.q)}</h2><div class="figure">${q.fig}</div><div role="radiogroup" aria-labelledby="stem">${item.opts.map((o) => '<label class="choice"><input name="test" type="radio" value="' + esc(o) + '" ' + (item.x === o ? "checked" : "") + ">" + o + "</label>").join("")}</div><div class="row"><button id="back" ${d.pos ? "" : "hidden"}>Back</button><button id="forward" ${d.pos === total - 1 && n === total ? "hidden" : ""} class="go">${d.pos === total - 1 ? "Find unanswered" : "Next →"}</button><button id="finish" class="go" ${n === total ? "" : "hidden"}>Score all ${total}</button></div></section><p id="notice" role="status"></p><p><a href="#home">Pause and study</a> · Return to this test to resume.</p></div>`;
+        main.innerHTML = `<div class="work"><small>${title} · ${d.pos + 1} / ${total} · ${short ? "Multiple choice" : units[unit(q.t)]}</small><p>${d.pos === 0 ? "Use paper if you like. Answers save as you go. Check your score at the end." : ""}</p><progress max="${total}" value="${n}" aria-label="Answered"></progress> <span id="count">${n} answered</span><section class="panel"><h2 id="stem">${notation(q.q)}</h2>${languageHelp(q.extra ? 14 : q.t,q.q,null,true)}<div class="figure">${q.fig}</div><div role="radiogroup" aria-labelledby="stem">${item.opts.map((o) => '<label class="choice"><input name="test" type="radio" value="' + esc(o) + '" ' + (item.x === o ? "checked" : "") + ">" + o + "</label>").join("")}</div><div class="row"><button id="back" ${d.pos ? "" : "hidden"}>Back</button><button id="forward" ${d.pos === total - 1 && n === total ? "hidden" : ""} class="go">${d.pos === total - 1 ? "Find unanswered" : "Next →"}</button><button id="finish" class="go" ${n === total ? "" : "hidden"}>Score all ${total}</button></div></section><p id="notice" role="status"></p><p><a href="#home">Pause and study</a> · Return to this test to resume.</p></div>`;
         main.querySelectorAll("input").forEach(
           (el) =>
             (el.onchange = () => {
@@ -5816,7 +5836,7 @@
         );
       }
       function extra() {
-        main.innerHTML = `<div class="work"><a href="#skills">← Topics</a><h1>Heating curves &amp; candle combustion</h1><p>From Mr. Ward’s practice exam. Follow the graph to see when a substance changes state, then track where the wax goes as a candle burns.</p>
+        main.innerHTML = `<div class="work"><a href="#skills">← Topics</a><h1>Heating curves &amp; candle combustion</h1><p>From Mr. Ward’s practice exam. Follow the graph to see when a substance changes state, then track where the wax goes as a candle burns.</p>${languageHelp(14)}
  <section class="stage" style="--tone:#d5efe7"><small>01 / Physical changes</small><h2>Where does the energy go?</h2><div class="bench"><div class="diagram" id="plot"></div><div><label>Move along the curve<input id="heat" type="range" min="0" max="4" value="1"></label><div id="phase" aria-live="polite"></div></div></div>
  <p>For a pure substance at constant pressure, which two segments show a phase change?</p><div class="arrange" id="segments">${"ABCDE"
    .split("")
@@ -5932,7 +5952,7 @@
  <a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1" aria-label="Class site, Semester 1" style="--wash:#def5ed"><svg aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="52" height="40" rx="5" fill="#bde9db"/><path d="M4 20h52M11 15h1M17 15h1M23 15h1"/><circle cx="28" cy="35" r="11" fill="#fffefa"/><ellipse cx="28" cy="35" rx="5" ry="11"/><path d="M17 35h22"/><path d="M40 34l17 9-8 2-3 9z" fill="#fcdb7c"/></svg><span>Class site</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
  </div>
 </section>
- <section class="hero start"><div><small>Extra practice · Semester 1</small><h1>Chemistry<br><em>final prep</em></h1><p>Grab scratch paper and try five questions. Use a hint if you get stuck, then check the worked example.</p><p>${message}</p><a class="btn go" href="#${dest}">${action}</a></div>${art}</section>
+ <section class="hero start"><div><small>Extra practice · Semester 1</small><h1>Chemistry<br><em>final prep</em></h1><p>Grab scratch paper and try five questions. Use a hint if you get stuck, then check the worked example.</p><p>${message}</p><a class="btn go" href="#${dest}">${action}</a><a class="wordLink" href="#words"><span lang="es">Español · Practica el vocabulario</span> →</a></div>${art}</section>
  <a class="testRoute" href="#test"><div><small>${exam?.finished ? "Your results" : exam ? "Pick up where you left off" : "Feeling confident?"}</small><strong>${test}</strong><span>${exam?.finished ? exam.items.filter((x) => x.ok).length + " of 20 correct" : exam ? exam.items.filter((x) => x.x).length + " of 20 answered" : "20 multiple-choice questions · Score at the end"}</span></div><svg aria-hidden="true" viewBox="0 0 80 60"><path d="M6 30H72M47 5L72 30L47 55" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  ${state.miss.length || state.focusFinished || exam?.finished ? '<p class="followup">' + (state.miss.length ? '<a href="#missed">Retry missed questions (' + state.miss.length + ") →</a>" : '<a href="#write">Practice two written responses on paper →</a>') + "</p>" : ""}
  <section class="studyTopics" aria-labelledby="studyHeading"><h2 id="studyHeading">Study by topic</h2>${topicList()}</section>
@@ -5958,7 +5978,7 @@ ${topicList()}
           : "";
       function topic(i) {
         let [title, q, how, ex, ask, sample, r] = topics[i];
-        main.innerHTML = `<div class="work"><a href="#skills">← Topics</a> · <small>${units[unit(i)]} / page ${i + 1}</small><h1>${title}</h1><p>${q}</p><section class="stage" id="guide"></section><details><summary>See a worked example</summary><p>${how}</p><div class="note">${ex}</div></details>${scaffold(i)}<details><summary>Try the model</summary><div class="lab" style="--tone:${colors[unit(i)]}">${motion(i)}<div id="experiment"></div></div></details><details><summary>Explain it on paper</summary><p>${ask}</p><details><summary>Compare your answer</summary><p>${sample}</p></details></details>${boardHTML}
+        main.innerHTML = `<div class="work"><a href="#skills">← Topics</a> · <small>${units[unit(i)]} / page ${i + 1}</small><h1>${title}</h1><p>${q}</p>${languageHelp(i)}<section class="stage" id="guide"></section><details><summary>See a worked example</summary><p>${how}</p><div class="note">${ex}</div></details>${scaffold(i)}<details><summary>Try the model</summary><div class="lab" style="--tone:${colors[unit(i)]}">${motion(i)}<div id="experiment"></div></div></details><details><summary>Explain it on paper</summary><p>${ask}</p><details><summary>Compare your answer</summary><p>${sample}</p></details></details>${boardHTML}
 <details><summary>More help · watch or explore</summary>${i === 1 ? '<a href="https://sites.google.com/ofarrellschool.org/chemistry/semester-1">Mr. Ward · Semester 1 audio review</a><p>When you need to hear the lab vocabulary again, use Audio Review. It covers the whole semester.</p>' : ""}${[...new Set([...(i === 1 ? [] : [r]), ...([3, 4, 5].includes(i) ? [4] : i === 1 ? [] : i === 9 ? [10] : [])])].map((k) => '<p><a target="_blank" rel="noopener noreferrer" href="' + links[k] + '">' + help[k][0] + " ↗</a><br>" + help[k][1] + "</p>").join("")}</details>
 <div class="row"><a class="btn go" href="#p${i}">Practice →</a><a href="${i === 13 ? "#write" : "#t" + (i + 1)}">Next · ${topics[i + 1]?.[0] || "Writing"}</a></div></div>`;
         guide(i);
@@ -8032,7 +8052,7 @@ ${topicList()}
         }
         d.opts ??= q.options ? shuffle(q.options) : null;
         let [how, example] = helpFor(q);
-        main.innerHTML = `<div class="round"><div class="meta"><small>${focus ? "Set " + (1 + Math.floor(d.pos / 5)) + " of 4" : mix ? "Mixed review" : retry ? "Retry" : "Practice"} · ${focus ? 1 + (d.pos % 5) : d.pos + 1} of ${focus ? 5 : d.ids.length}</small>${questionLink(q)}</div><progress aria-label="Questions finished" value="${d.pos + (d.done ? 1 : 0)}" max="${d.ids.length}"></progress><section class="panel"><h2 id="question">${notation(q.q)}</h2><div id="scene" class="figure ${d.second ? "rethink" : ""}">${!d.second && !d.done && ([366, 375, 333, 334, 335, 336, 350, 389, 265, 267, 269, 271, 273, 275, 277, 279].includes(id) || (id >= 13 && id <= 23)) ? "" : modelCard(q, false)}</div>
+        main.innerHTML = `<div class="round"><div class="meta"><small>${focus ? "Set " + (1 + Math.floor(d.pos / 5)) + " of 4" : mix ? "Mixed review" : retry ? "Retry" : "Practice"} · ${focus ? 1 + (d.pos % 5) : d.pos + 1} of ${focus ? 5 : d.ids.length}</small>${questionLink(q)}</div><progress aria-label="Questions finished" value="${d.pos + (d.done ? 1 : 0)}" max="${d.ids.length}"></progress><section class="panel"><h2 id="question">${notation(q.q)}</h2>${languageHelp(q.extra ? 14 : i,q.q)}<div id="scene" class="figure ${d.second ? "rethink" : ""}">${!d.second && !d.done && ([366, 375, 333, 334, 335, 336, 350, 389, 265, 267, 269, 271, 273, 275, 277, 279].includes(id) || (id >= 13 && id <= 23)) ? "" : modelCard(q, false)}</div>
 <div id="explore"></div><div id="nudge" tabindex="-1" role="status"></div><form><div role="group" aria-labelledby="question">${d.opts ? d.opts.map((o) => '<label class="choice"><input type="radio" name="answer" value="' + esc(o) + '" ' + (o === d.value ? "checked" : "") + " required>" + o + "</label>").join("") : '<label>Your answer <input name="answer" autocomplete="off" spellcheck="false" required value="' + esc(d.value) + '"></label>'}</div>
 ${["formula", "config", "charge"].includes(q.mode) ? '<div class="mathline"><span>' + (q.mode === "charge" ? "Signed charge" : "Regular digits work. Capitals matter.") + '</span><output id="mathPreview">' + esc(preview(q, d.value || "")) + "</output></div>" : ""}
 <div class="tools"><details ${d.hint ? "open" : ""} id="hint"><summary>${d.second ? "See an example" : "I need a hint"}</summary>${d.second ? `<p><b>${how}</b></p><p>${example}</p>` : `<p>${q.h}</p><details class="coach"><summary>${how} · example</summary><p>${example}</p></details>`}</details>
@@ -8233,8 +8253,8 @@ ${["formula", "config", "charge"].includes(q.mode) ? '<div class="mathline"><spa
             "</select></label><p>" +
             prompts[id] +
             "</p><b>Use these terms</b><p>" +
-            terms[id] +
-            "</p><details><summary>Check your answer</summary><p>" +
+            terms[id] + "</p>" + languageHelp(writingTopics[id],"",id) +
+            "<details><summary>Check your answer</summary><p>" +
             checks[id] +
             "</p><p>Underline each term on your paper. Did you use it to explain why?</p>" +
             topLink(writingTopics[id]) +
@@ -8349,25 +8369,279 @@ VSEPR|Electron regions spread apart, shaping the molecule.`
               ]),
           )
           .sort((a, b) => a[0].localeCompare(b[0]));
+      const pairRows = text => text.split("\n").map(row => row.split("|"));
+      const spanishTerms = new Map(pairRows(`Abundance|abundancia*|Proporción de un tipo de átomo en una muestra.
+Alkali metal|metal alcalino*|Metal del grupo 1. El hidrógeno no es un metal alcalino.
+Alkaline earth metal|metal alcalinotérreo|Metal del grupo 2.
+aluminum|aluminio*|Metal que forma el ion Al³⁺.
+ammonium|amonio*|Ion positivo NH₄⁺.
+Anion|anión*|Ion con carga negativa.
+Aquatic hazard|peligro para el medio acuático|Puede dañar a los organismos que viven en el agua.
+Atomic mass|masa atómica*|Masa de un átomo, generalmente expresada en u.
+Atomic number|número atómico*|Cantidad de protones del núcleo. Identifica al elemento.
+Atomic radius|radio atómico*|Medida del tamaño de un átomo.
+Aufbau principle|principio de construcción|Al construir la configuración electrónica, se ocupan primero los orbitales de menor energía disponible.
+Average atomic mass|masa atómica promedio|Promedio de las masas de los isótopos según su abundancia.
+Balance|balanza|Instrumento para medir la masa.
+Beaker|vaso de precipitados|Recipiente para mezclar o contener líquidos. Sus marcas dan volúmenes aproximados.
+Beaker tongs|pinzas para vasos de precipitados|Sirven para sujetar un vaso caliente.
+Bohr model|modelo de Bohr*|Representa los electrones en niveles de energía alrededor del núcleo.
+Bunsen burner|mechero de Bunsen|Produce una llama para calentar sustancias.
+calcium|calcio*|Metal que forma el ion Ca²⁺.
+carbonate|carbonato*|Ion negativo CO₃²⁻.
+Cation|catión*|Ion con carga positiva.
+Chemical symbol|símbolo químico*|Abreviatura de un elemento. La primera letra es mayúscula.
+chloride|cloruro|Ion Cl⁻ en sales como el cloruro de sodio.
+Coefficient|coeficiente*|Número delante de una fórmula que multiplica toda la fórmula.
+Combustion|combustión*|Reacción con un oxidante, como el oxígeno, que libera energía.
+Conservation of mass|conservación de la masa*|En un sistema cerrado, la masa total se mantiene durante una reacción química.
+copper(II)|cobre(II)|En una sal simple, el ion Cu²⁺.
+Corrosive|corrosivo*|Puede dañar tejidos o atacar metales.
+Coulomb’s law|ley de Coulomb|La fuerza eléctrica entre dos cargas puntuales depende de las cargas y de la distancia entre ellas.
+Covalent bond|enlace covalente|Unión en la que dos átomos comparten electrones.
+Crystal lattice|red cristalina|Patrón tridimensional que se repite en un cristal.
+Delocalized electrons|electrones deslocalizados*|Electrones distribuidos entre varios átomos.
+Ductility|ductilidad*|Capacidad de estirarse para formar alambres.
+Effective nuclear charge|carga nuclear efectiva*|Atracción neta del núcleo que siente un electrón al considerar el efecto de los demás electrones.
+Electron|electrón*|Partícula con carga negativa.
+Electron affinity|afinidad electrónica*|Cambio de energía cuando un átomo gaseoso neutro acepta un electrón.
+Electron configuration|configuración electrónica*|Distribución de los electrones en los orbitales.
+Electronegativity|electronegatividad*|Capacidad de un átomo para atraer los electrones de un enlace.
+Element|elemento*|Sustancia cuyos átomos tienen el mismo número de protones.
+Emission spectrum|espectro de emisión*|Conjunto de longitudes de onda de la luz que emite una sustancia.
+Energy level|nivel de energía|Uno de los valores de energía permitidos en un átomo.
+Erlenmeyer flask|matraz Erlenmeyer|Recipiente cónico de cuello estrecho para mezclar líquidos.
+Excited state|estado excitado*|Estado con más energía que el estado fundamental.
+Explosion hazard|peligro de explosión|Indica riesgo de explosión.
+First ionization energy|primera energía de ionización|Energía necesaria para quitar un electrón a un átomo neutro gaseoso en su estado fundamental.
+Flammable|inflamable|Puede encenderse fácilmente.
+Formula unit|unidad fórmula*|Proporción entera mínima de iones en un compuesto iónico.
+Gas under pressure|gas a presión|Gas almacenado a presión en un recipiente.
+Graduated cylinder|probeta graduada|Instrumento con marcas para medir el volumen de un líquido.
+Ground state|estado fundamental|Estado de menor energía.
+Group|grupo*|Columna vertical de la tabla periódica.
+Halogen|halógeno*|Elemento del grupo 17.
+Hund’s rule|regla de Hund|Los orbitales de igual energía se ocupan primero con un electrón cada uno y espines paralelos.
+hydroxide|hidróxido*|Ion negativo OH⁻.
+Ion|ion*|Átomo o grupo de átomos con carga neta.
+Ionic bond|enlace iónico|Atracción eléctrica entre iones de cargas opuestas.
+iron(III)|hierro(III)|En una sal simple, el ion Fe³⁺.
+Irritant or harmful exposure|irritante o nocivo|La exposición puede irritar o causar daño.
+Isotope|isótopo*|Una de las variantes de un elemento que se distinguen por su número de neutrones.
+Lattice energy|energía de red|En la convención de separación, energía para separar un mol de sólido iónico en iones gaseosos.
+Lewis structure|estructura de Lewis*|Dibujo que muestra enlaces y electrones de valencia no compartidos.
+Lone pair|par no compartido|Dos electrones de valencia de un átomo que no forman un enlace.
+Main-group elements|elementos de los grupos principales|Elementos de los grupos 1, 2 y del 13 al 18.
+Malleability|maleabilidad*|Capacidad de formar láminas al aplicar presión sin romperse.
+Mass|masa*|Medida de la cantidad de materia. Se puede expresar en gramos.
+Mass number|número másico*|Suma de protones y neutrones de un núcleo.
+Meniscus|menisco*|Curva de la superficie de un líquido en un recipiente.
+Metal|metal*|Elemento que suele conducir bien el calor y la electricidad.
+Metallic bond|enlace metálico|Atracción entre los centros positivos del metal y los electrones deslocalizados.
+Metalloid|metaloide*|Elemento con algunas propiedades de metales y otras de no metales.
+Molecular polarity|polaridad molecular*|Separación neta de carga en una molécula. Depende de los enlaces y de la geometría.
+Molecule|molécula*|Grupo eléctricamente neutro de dos o más átomos unidos por enlaces químicos.
+Net charge|carga neta*|Suma de todas las cargas positivas y negativas.
+Neutron|neutrón*|Partícula del núcleo sin carga eléctrica.
+nitrate|nitrato*|Ion negativo NO₃⁻.
+Noble gas|gas noble*|Elemento del grupo 18.
+Nonmetal|no metal*|Elemento que generalmente conduce mal la electricidad.
+Nonpolar covalent bond|enlace covalente no polar|Los electrones se comparten de manera igual o casi igual.
+Nuclear charge|carga nuclear*|Carga positiva total de los protones del núcleo.
+Nucleus|núcleo*|Centro del átomo que contiene los protones y, generalmente, neutrones.
+Octet rule|regla del octeto|Muchos átomos forman enlaces o iones con ocho electrones de valencia. Hay excepciones.
+Orbital|orbital*|Describe la distribución de probabilidad de encontrar un electrón.
+oxide|óxido*|En óxidos iónicos simples, el ion O²⁻.
+Oxidizer|oxidante*|Sustancia que acepta electrones y puede favorecer la combustión.
+Partial charge|carga parcial*|Distribución desigual de la carga en un enlace, indicada con δ⁺ o δ⁻.
+Pauli exclusion principle|principio de exclusión de Pauli*|Un orbital admite como máximo dos electrones con espines opuestos.
+Period|período*|Fila horizontal de la tabla periódica.
+Phase change|cambio de fase|Cambio de estado físico sin cambiar la identidad química.
+phosphate|fosfato*|Ion negativo PO₄³⁻.
+Photon|fotón*|Paquete de energía de la luz.
+Pipette|pipeta*|Instrumento para transferir pequeñas cantidades de líquido.
+Plateau|tramo horizontal|Parte plana de una curva de calentamiento donde la temperatura se mantiene constante.
+Polar covalent bond|enlace covalente polar|Los electrones se comparten de manera desigual.
+Polyatomic ion|ion poliatómico*|Grupo de átomos enlazados con una carga neta.
+PPE|equipo de protección personal|Equipo que protege de riesgos, como las gafas de seguridad.
+Precipitate|precipitado*|Sólido que se forma en una disolución.
+Prefix|prefijo*|Parte inicial de una palabra. En nombres moleculares indica cantidad.
+Proton|protón*|Partícula del núcleo con carga positiva.
+Reactivity|reactividad*|Tendencia de una sustancia a reaccionar químicamente.
+Ring stand and clamp|soporte universal y pinza|Sostienen el material de laboratorio en su lugar.
+Roman numeral|número romano*|En el nombre de una sal indica el estado de oxidación del metal.
+Scoopula|espátula de laboratorio|Utensilio para transferir sólidos.
+Semiconductor|semiconductor*|Material cuya conductividad eléctrica se puede modificar.
+Serious health hazard|peligro grave para la salud|Advierte de posibles daños graves a la salud.
+Severe acute toxicity|toxicidad aguda grave|Una exposición breve puede causar intoxicación grave o mortal.
+Shielding|apantallamiento|Los demás electrones reducen la atracción neta del núcleo sobre un electrón.
+sodium|sodio*|Metal que forma el ion Na⁺.
+Solubility|solubilidad*|Cantidad máxima de soluto que se disuelve en una cantidad dada de disolvente en condiciones específicas.
+Spectroscope|espectroscopio*|Instrumento que separa la luz para observar su espectro.
+Sublevel|subnivel|División de un nivel de energía, como 2s o 2p en el segundo nivel.
+Subscript|subíndice|Número pequeño abajo a la derecha. Indica cuántos átomos o grupos hay.
+sulfate|sulfato*|Ion negativo SO₄²⁻.
+Tare|tarar|Poner la balanza en cero con el recipiente vacío encima.
+Test tube rack|gradilla|Soporte para tubos de ensayo.
+Thermometer|termómetro*|Instrumento para medir la temperatura.
+Transition metals|metales de transición*|Metales de la zona central de la tabla periódica. Muchos forman iones con distintas cargas.
+Valence electrons|electrones de valencia*|Electrones que participan en los enlaces químicos.
+Volume|volumen*|Espacio que ocupa una muestra.
+VSEPR|repulsión de pares de electrones de la capa de valencia|Modelo que predice la geometría a partir de la repulsión entre regiones de electrones.
+Wavelength|longitud de onda|Distancia entre dos crestas consecutivas de una onda.`).map(([en,es,meaning]) =>
+        [en,{en,es:es.replace("*",""),meaning,cognate:es.endsWith("*")}]));
+      const languageTopics = pairRows(`Seguridad en el laboratorio|PPE,Flammable,Corrosive,Oxidizer|Look for the hazard and the first safe action.|Identifica el peligro y la primera acción segura. Inflamable significa que puede arder.|The hazard is ___, so I would ___ first.|El peligro es ___, así que primero ___.
+Instrumentos y mediciones|Balance,Graduated cylinder,Meniscus,Mass,Volume,Tare|Circle the unit. Say what you need to measure before choosing a tool.|Encierra la unidad. Di qué necesitas medir antes de elegir un instrumento.|I would use ___ to measure ___ in ___.|Usaría ___ para medir ___ en ___.
+Elementos y fórmulas|Element,Chemical symbol,Subscript,Coefficient|Trace each symbol. Point to what each number multiplies.|Señala cada símbolo y la parte de la fórmula que multiplica cada número.|The ___ applies to ___, so I count ___ atoms.|El ___ se aplica a ___, así que cuento ___ átomos.
+Átomos, iones e isótopos|Proton,Neutron,Electron,Atomic number,Mass number,Isotope|Make three columns for protons, neutrons and electrons. Mark what changes.|Haz tres columnas para protones, neutrones y electrones. Marca lo que cambia.|Both have ___, but they differ in ___.|Ambos tienen ___, pero se diferencian en ___.
+Luz y espectros|Photon,Wavelength,Energy level,Emission spectrum,Excited state|Draw an arrow between the energy levels. Does energy enter or leave?|Dibuja una flecha entre los niveles. ¿Entra o sale energía?|The electron moves from ___ to ___, so energy is ___.|El electrón pasa de ___ a ___, así que la energía se ___.
+Configuraciones electrónicas|Electron configuration,Orbital,Sublevel,Valence electrons,Period|Read one part at a time. In 2p³, say the level, sublevel and electron count.|Lee 2p³ por partes. Identifica el nivel, el subnivel y la cantidad de electrones.|I placed ___ electrons in ___ because ___.|Coloqué ___ electrones en ___ porque ___.
+Familias y propiedades|Group,Metal,Nonmetal,Metalloid,Semiconductor|Point to each element on the table. Compare one property at a time.|Ubica cada elemento en la tabla. Compara una propiedad a la vez.|Compared with ___, ___ conducts electricity ___.|En comparación con ___, ___ conduce la electricidad ___.
+Atracción y radio atómico|Atomic radius,Shielding,Nuclear charge,Energy level|Draw the direction you move on the table. Name what changes along the way.|Dibuja la dirección en que avanzas en la tabla. Nombra lo que cambia.|___ has a larger radius than ___ because ___.|___ tiene un radio mayor que ___ porque ___.
+Energía y reactividad|First ionization energy,Reactivity,Electronegativity,Alkali metal|Underline the verb. Removing an electron and attracting shared electrons are different tasks.|Subraya el verbo. Quitar un electrón y atraer electrones compartidos son procesos distintos.|It takes ___ energy to remove an electron from ___ than from ___.|Se necesita ___ energía para quitarle un electrón a ___ que a ___.
+Transferencia de electrones|Electron,Cation,Anion,Net charge,Ionic bond|Draw a before and after picture. Label which atom gains or loses electrons.|Dibuja el antes y el después. Indica qué átomo gana o pierde electrones.|___ gains or loses ___ electrons, so its charge is ___.|___ gana o pierde ___ electrones, así que su carga es ___.
+Enlaces y materiales|Ionic bond,Covalent bond,Metallic bond,Delocalized electrons|Sketch the particles. Which charged particles can move in this state?|Dibuja las partículas. ¿Qué partículas con carga pueden moverse en este estado?|___ conducts electricity when ___ because ___ can move.|___ conduce la electricidad cuando ___ porque ___ puede moverse.
+Nombres y fórmulas iónicas|Cation,Anion,Polyatomic ion,Roman numeral,Formula unit|Write each ion with its charge. Check your total before writing the formula.|Anota la carga de cada ion. Comprueba la suma antes de escribir la fórmula.|I need ___ of each ion because ___.|Necesito ___ de cada ion porque ___.
+Moléculas y polaridad|Molecule,Electronegativity,Partial charge,Polar covalent bond,Molecular polarity|Draw the shape and bond arrows. Compare their directions.|Dibuja la forma y las flechas de los enlaces. Compara sus direcciones.|The bond arrows ___, so the molecule is ___.|Las flechas de los enlaces ___, así que la molécula es ___.
+Estructuras de Lewis|Valence electrons,Lone pair,Lewis structure,Octet rule|Count all the valence electrons. Check the dots and lines against that total.|Cuenta los electrones de valencia. Compara el total con los puntos y las líneas del dibujo.|I counted ___ electrons in bonds and ___ in lone pairs.|Conté ___ electrones en enlaces y ___ en pares no compartidos.
+Curvas de calentamiento y combustión de una vela|Phase change,Plateau,Combustion,Conservation of mass|Compare a sloped line with a flat one. For the candle, track both wax and air.|Compara un tramo inclinado con uno horizontal. Para la vela, sigue tanto la cera como el aire.|I observe ___. This is evidence of ___ because ___.|Observo ___. Esto indica ___ porque ___.`);
+      const paperFrames = pairRows(`First I would ___ to measure ___. To exclude the container, I would ___.|Primero ___ para medir ___. Para excluir el recipiente, ___.
+The light forms when ___. One line alone ___, so I would compare ___.|La luz se produce cuando ___. Una sola línea ___, así que compararía ___.
+The element is ___ because ___. Its mass number is ___, while the table shows ___.|El elemento es ___ porque ___. Su número másico es ___, mientras que la tabla muestra ___.
+I filled ___ before ___ because ___. The highest occupied level tells me ___.|Llené ___ antes de ___ porque ___. El nivel ocupado más alto me indica ___.
+I classify ___ as ___ because ___. Compared with ___, it conducts ___.|Clasifico ___ como ___ porque ___. En comparación con ___, conduce ___.
+Removing an electron from ___ takes more energy because ___.|Quitarle un electrón a ___ requiere más energía porque ___.
+Both atoms ___, so their ions ___. Their reactivity differs because ___.|Ambos átomos ___, así que sus iones ___. Su reactividad es distinta porque ___.
+Moving down a group, ___. Moving across a period, ___. This places Mg ___.|Al bajar en un grupo, ___. Al avanzar por un período, ___. Por eso el Mg ___.
+Calcium is in group ___. I predict ___ because ___. Its ion would be ___.|El calcio está en el grupo ___. Predigo ___ porque ___. Su ion sería ___.
+Each magnesium atom ___, while each fluorine atom ___. The charges balance when ___.|Cada átomo de magnesio ___, mientras que cada átomo de flúor ___. Las cargas se equilibran cuando ___.
+In ___ the electrons ___. The particles that can move are ___, so ___.|En ___ los electrones ___. Las partículas que pueden moverse son ___, por eso ___.
+In Cl–Cl the electrons ___, whereas in H–Cl ___. This changes the charge distribution by ___.|En Cl–Cl los electrones ___, mientras que en H–Cl ___. Esto cambia la distribución de la carga así ___.`);
+      const promptsES = `Describe cómo medir 13.5 mL de agua y 4.5 g de sal sin incluir la masa del recipiente.
+Un gas desconocido y dos gases de referencia tienen una línea a 470 nm. Explica cómo se produce la luz y qué más revisarías para identificar el gas.
+Un átomo neutro tiene 12 protones y 14 neutrones. Identifica el elemento, cuenta sus partículas y explica por qué puede ser distinta la masa que aparece en la tabla periódica.
+Escribe la configuración electrónica del nitrógeno neutro (7 electrones). Explica el orden de llenado, el período y el número de electrones de valencia.
+Clasifica el cobre, el germanio y el azufre. Compara su capacidad de conducir electricidad.
+Compara la energía necesaria para quitar un electrón al Na y al Cl. Usa el hecho de que están en el mismo período.
+Explica por qué el Na y el Rb forman iones similares pero reaccionan de manera diferente.
+Compara el tamaño del Mg con el del Ca y el del Cl usando dos tendencias periódicas.
+Usa la posición del calcio en la tabla para predecir una propiedad y el ion que forma.
+Sigue la transferencia de electrones del magnesio al flúor. Justifica la fórmula y el nombre del compuesto.
+Compara los enlaces y los electrones de valencia en el KCl sólido, el nitrógeno gaseoso y el aluminio sólido. ¿Cuál conduce electricidad? ¿Por qué?
+Compara cómo se comparten los electrones y cómo se distribuye la carga en Cl–Cl y H–Cl.`.split("\n");
+      const directionPairs = pairRows(`which|cuál / qué
+how many|cuántos
+how much|cuánto
+what|qué
+why|por qué
+best|mejor
+first|primero
+least|menos / menor
+most|más / mayor
+except|excepto
+not|no
+incorrect|incorrecto
+false|falso
+without|sin
+more|más
+less|menos
+greater|mayor
+fewer|menos
+larger|más grande
+smaller|más pequeño
+largest|el más grande
+smallest|el más pequeño
+highest|el más alto
+lowest|el más bajo
+before|antes
+after|después
+same|igual / mismo
+different|diferente
+increase|aumento / aumentar
+decrease|disminución / disminuir
+gains|gana
+loses|pierde
+remove|quitar
+shared|compartido
+compared with|en comparación con
+from left to right|de izquierda a derecha
+across|a lo largo de
+down|hacia abajo
+total|total
+per|por cada
+remaining|restante
+nearest|más cercano
+round|redondear
+choose|elegir
+identify|identificar
+calculate|calcular
+predict|predecir
+compare|comparar
+explain|explicar
+evidence|evidencia / prueba
+supports|respalda
+matches|corresponde a
+required|necesario
+constant|constante
+correct|correcto
+order|orden`);
+      function languageHelp(i, question="", writingId=null, test=false) {
+        const [title,keys,tip,pista,...topicFrame]=languageTopics[i];
+        const [frame,marco]=writingId===null?topicFrame:paperFrames[writingId];
+        const matches=directionPairs.filter(([word])=>new RegExp("\\b"+word+"\\b","i").test(question));
+        const dir=matches.length ? '<div class="termPairs">'+matches.map(([a,b])=>'<span><b>'+a+'</b> · <span lang="es">'+b+'</span></span>').join("")+'</div>' : "";
+        const pairs=keys.split(",").map(key=>spanishTerms.get(key));
+        const lesson = '<p lang="es"><strong>'+title+'</strong></p>'+
+          (writingId===null ? "" : '<p lang="es">'+promptsES[writingId]+'</p>')+
+          '<div class="termPairs">'+pairs.map(t=>'<span><b>'+t.en+'</b> · <span lang="es">'+t.es+'</span></span>').join("")+'</div>'+
+          '<p>'+tip+'<br><span lang="es">'+pista+'</span></p>'+
+          '<div class="sentence">'+frame+'<br><span lang="es">'+marco+'</span></div>';
+        return '<details class="language"><summary><span lang="es">Ayuda en español</span> · '+(test?'Question wording':'Words &amp; sentence starters')+'</summary>'+
+          (question?'<p>Find what the question asks. Watch for <b>not</b> or <b>except</b>.<br><span lang="es">Identifica qué te piden. Fíjate si dice <b>no</b> o <b>excepto</b>.</span></p>'+dir:"")+
+          (test?'<p lang="es">Elige una opción. Back = volver · Next = siguiente · Find unanswered = buscar preguntas sin responder · Score = ver resultado.</p>':lesson)+
+          '</details>';
+      }
+      const languageSearch = x => norm(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
       function words() {
-        main.innerHTML =
-          '<div class="work"><h1>Word lab</h1><label>Search terms, ions or definitions <input type="search"></label><p>Say the meaning before you reveal it.</p><div id="list"></div></div>';
-        let el = $("input");
-        el.oninput = () => {
-          $("#list").innerHTML =
-            glossary
-              .filter((pair) =>
-                norm(pair.join(" "))
-                  .toLowerCase()
-                  .includes(norm(el.value).toLowerCase()),
-              )
-              .map(
-                ([x, y]) =>
-                  "<details><summary>" + x + "</summary>" + y + "</details>",
-              )
-              .join("") || "Try a shorter word.";
-        };
-        el.oninput();
+        main.innerHTML = `<div class="work"><a href="#home">← Chemistry Studio</a><h1>Word lab · <span lang="es">Vocabulario</span></h1>
+        <p>Cognates share a root and a similar meaning. <b>Atom</b> and <b lang="es">átomo</b> are a pair.<br><span lang="es">Los cognados tienen una raíz y un significado en común. Busca las partes que se parecen.</span></p>
+        <label>Search in either language · <span lang="es">Busca en inglés o español</span><input id="lookup" type="search" placeholder="e.g. electron, electrón, carga"></label>
+        <label class="cogFilter"><input type="checkbox" id="cogs"> Cognates only · <span lang="es">Solo cognados</span></label>
+        <div id="recall"></div><p id="found" role="status"></p><div id="list"></div></div>`;
+        let results=[],last="";
+        function card(){
+          const options=results.filter(([en])=>en!==last);
+          const pick=(!last && $("#lookup").value.trim()) ? results[0] : options.length?options[Math.floor(Math.random()*options.length)]:results[0];
+          const box=$("#recall");
+          if(!pick){box.innerHTML="";return}
+          last=pick[0];
+          const t=spanishTerms.get(last);
+          box.innerHTML='<small>Say it in English · <span lang="es">Dilo en inglés</span></small><h2 lang="es">'+t.es+'</h2><details><summary>Check · <span lang="es">Comprobar</span></summary><strong>'+last+'</strong><p lang="es">'+t.meaning+'</p></details>'+
+            (results.length>1?'<button type="button" id="nextWord">Next word · <span lang="es">Otra palabra</span> →</button>':'');
+          if($("#nextWord")) $("#nextWord").onclick=()=>{card();$("#recall summary").focus()};
+        }
+        function filter(){
+          last="";
+          const term=languageSearch($("#lookup").value);
+          results=glossary.filter(([en,meaning])=>{
+            const t=spanishTerms.get(en);
+            return (!$("#cogs").checked||t.cognate)&&languageSearch([en,meaning,t.es,t.meaning].join(" ")).includes(term)
+          });
+          const rank=([en])=>{
+            const names=[languageSearch(en),languageSearch(spanishTerms.get(en).es)];
+            return names.includes(term)?0:names.some(x=>x.startsWith(term))?1:names.some(x=>x.includes(term))?2:3;
+          };
+          if(term)results.sort((a,b)=>rank(a)-rank(b));
+          $("#found").textContent=results.length?results.length+" · English / Español":"Try a shorter word or turn off the filter. Prueba con menos letras o quita el filtro.";
+          $("#list").innerHTML=results.map(([en,meaning])=>{
+            const t=spanishTerms.get(en);
+            return '<details><summary>'+en+' · <span lang="es">'+t.es+'</span>'+(t.cognate?' <small class="cogMark">Cognate</small>':'')+'</summary><p>'+meaning+'</p><p lang="es">'+t.meaning+'</p></details>'
+          }).join("");
+          card();
+        }
+        $("#lookup").oninput=filter;
+        $("#cogs").onchange=filter;
+        filter();
       }
       function report() {
         let lines = [
