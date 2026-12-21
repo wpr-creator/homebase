@@ -418,7 +418,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 </style>
 <link rel="stylesheet" href="homebase-theme.css?v=20261215-type-palette">
 <style>
-/* Secondary reminders sit below the full-width student desk. */
+/* Secondary reminders sit below the weekly work grid. */
 .home-content{grid-template-columns:minmax(0,1fr);gap:34px}
 .hb-site .detention-notice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin:0;padding:20px 0 0;border-left:0;border-top:1px solid var(--line)}
 .hb-site .detention-notice .detention-heading{grid-column:1/-1;font:500 22px/1.2 'Newsreader',Georgia,serif;letter-spacing:-.025em;margin:0 0 12px;color:var(--muted)}
@@ -462,7 +462,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 </style>
 <link rel="stylesheet" href="school-resources.css?v=20261215-clean">
 <script type="module" src="school-resources.js?v=20261215-native"></script>
-<link rel="stylesheet" href="homepage.css?v=20261216-refined">
+<link rel="stylesheet" href="homepage.css?v=weekly-work">
 </head>
 <body class="hb-site" data-hb-page="home">
 
@@ -482,35 +482,45 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
     <p class="schedule-note" id="schedule-note">Loading the school schedule…</p>
     <noscript><p>Enable JavaScript to display the daily school schedule.</p></noscript>
   </section>
-  <div class="week-slides">
-    <a target="_blank" rel="noopener" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwhg1P29K4xrwUvu7jn865F0V6jrGiGJu_sbNIXdyJEGV4ekasYqj5AlNXG8yoGZi6MCw/exec?day=tuesday&amp;grade=10&amp;view=display"><span class="week-label">Tuesday</span><span>This week’s slides ↗</span></a>
-    <a target="_blank" rel="noopener" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwhg1P29K4xrwUvu7jn865F0V6jrGiGJu_sbNIXdyJEGV4ekasYqj5AlNXG8yoGZi6MCw/exec?day=thursday&amp;grade=10&amp;view=display"><span class="week-label">Thursday</span><span>This week’s slides ↗</span></a>
-  </div>
   <a class="week-portal" href="https://sites.google.com/ofarrellschool.org/homebase/Sophomore">Full Sophomore Portal <span aria-hidden="true">→</span></a>
 </section>
 </div>
 <section class="section" id="home" data-view="home">
 <div class="home-content">
-<main class="home-main" id="student-links"><h2 class="home-section-heading">Your student desk</h2>
+<main class="home-main" id="student-links"><h2 class="home-section-heading">This Week’s Work</h2>
       <ul class="activity-list">
         <li>
           <a class="activity-row" href="./avid-check/">
             <span class="activity-index">Monday</span>
-            <span><h3>AVID Check</h3><p>Spin for today’s whole-class check</p></span>
+            <div><h3>AVID Check</h3><p>Spin for the class organization check.</p></div>
             <span class="activity-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
         <li>
-          <a class="activity-row" href="https://sites.google.com/ofarrellschool.org/homebase/ispe" aria-label="Open ISPE, Independent Study PE">
-            <span class="activity-index">Wed</span>
-            <span><h3>ISPE</h3><p>Independent Study PE information and activities</p></span>
+          <a class="activity-row" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwhg1P29K4xrwUvu7jn865F0V6jrGiGJu_sbNIXdyJEGV4ekasYqj5AlNXG8yoGZi6MCw/exec?day=tuesday&amp;grade=10&amp;view=display" target="_blank" rel="noopener">
+            <span class="activity-index">Tuesday</span>
+            <div><h3>Homebase Slides</h3><p>Open Tuesday’s slides for this week.</p></div>
+            <span class="activity-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="activity-row" href="https://sites.google.com/ofarrellschool.org/homebase/ispe">
+            <span class="activity-index">Wednesday</span>
+            <div><h3>ISPE</h3><p>Log your physical activity minutes.</p></div>
+            <span class="activity-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="activity-row" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwhg1P29K4xrwUvu7jn865F0V6jrGiGJu_sbNIXdyJEGV4ekasYqj5AlNXG8yoGZi6MCw/exec?day=thursday&amp;grade=10&amp;view=display" target="_blank" rel="noopener">
+            <span class="activity-index">Thursday</span>
+            <div><h3>Homebase Slides</h3><p>Open Thursday’s slides for this week.</p></div>
             <span class="activity-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
         <li>
           <a class="activity-row" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbyTlmf-qRkpWc_uRXry2GgxvPpMSDtVQNLqRIA299nyR0rSpZlJZ5dp6X6DLPGvi-kExQ/exec?mode=grades">
             <span class="activity-index">Friday</span>
-            <span><h3>Grade Check</h3><p>Enter your current grades and see your progress in each class</p></span>
+            <div><h3>Grade Check</h3><p>Enter your grades and weekly reflection.</p></div>
             <span class="activity-arrow" aria-hidden="true">↗</span>
           </a>
         </li>

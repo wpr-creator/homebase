@@ -85,3 +85,16 @@
 @media(max-width:760px){.hb-site .homepage-layout .hero h1{font-size:58px}.hb-site .week-panel{border-radius:16px;padding:24px 18px}.hb-site .homepage-layout .detention-notice{padding:24px 0}}
 
 .hb-site .week-panel .schedule-table tr.is-current th{border-left-color:var(--gold)}
+
+/* Five weekday rows beside the daily schedule. */
+.hb-site .homepage-layout .activity-list{display:grid;grid-template-columns:minmax(0,1fr)}
+.hb-site .homepage-layout .activity-row,
+.hb-site .homepage-layout .activity-row:hover{grid-template-columns:94px minmax(0,1fr) 20px;gap:12px;min-height:82px;padding:12px 4px 12px 0}
+.hb-site .homepage-layout .activity-row h3{font-size:22px;margin:0 0 2px}
+.hb-site .homepage-layout .activity-row p{font-size:15px;line-height:1.4}
+.hb-site .homepage-layout .activity-arrow{display:block;position:static;color:var(--navy);font-size:18px}
+@media(max-width:520px){
+  .hb-site .homepage-layout .activity-row,
+  .hb-site .homepage-layout .activity-row:hover{grid-template-columns:minmax(0,1fr) 20px;gap:4px 10px}
+  .hb-site .homepage-layout .activity-arrow{grid-column:2;grid-row:1/3}
+}
