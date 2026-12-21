@@ -462,7 +462,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 </style>
 <link rel="stylesheet" href="school-resources.css?v=20261215-clean">
 <script type="module" src="school-resources.js?v=20261215-native"></script>
-<link rel="stylesheet" href="homepage.css?v=weekly-work">
+<link rel="stylesheet" href="homepage.css?v=weekday-cues">
 </head>
 <body class="hb-site" data-hb-page="home">
 
@@ -493,13 +493,13 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
           <a class="activity-row" href="./avid-check/">
             <span class="activity-index">Monday</span>
             <div><h3>AVID Check</h3><p>Spin for the class organization check.</p></div>
-            <span class="activity-arrow" aria-hidden="true">↗</span>
+            <span class="activity-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a class="activity-row" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwhg1P29K4xrwUvu7jn865F0V6jrGiGJu_sbNIXdyJEGV4ekasYqj5AlNXG8yoGZi6MCw/exec?day=tuesday&amp;grade=10&amp;view=display" target="_blank" rel="noopener">
             <span class="activity-index">Tuesday</span>
-            <div><h3>Homebase Slides</h3><p>Open Tuesday’s slides for this week.</p></div>
+            <div><h3>Homebase Slides</h3><p>Tuesday’s slides. Opens in a new tab.</p></div>
             <span class="activity-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -507,13 +507,13 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
           <a class="activity-row" href="https://sites.google.com/ofarrellschool.org/homebase/ispe">
             <span class="activity-index">Wednesday</span>
             <div><h3>ISPE</h3><p>Log your physical activity minutes.</p></div>
-            <span class="activity-arrow" aria-hidden="true">↗</span>
+            <span class="activity-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a class="activity-row" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwhg1P29K4xrwUvu7jn865F0V6jrGiGJu_sbNIXdyJEGV4ekasYqj5AlNXG8yoGZi6MCw/exec?day=thursday&amp;grade=10&amp;view=display" target="_blank" rel="noopener">
             <span class="activity-index">Thursday</span>
-            <div><h3>Homebase Slides</h3><p>Open Thursday’s slides for this week.</p></div>
+            <div><h3>Homebase Slides</h3><p>Thursday’s slides. Opens in a new tab.</p></div>
             <span class="activity-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -521,7 +521,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
           <a class="activity-row" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbyTlmf-qRkpWc_uRXry2GgxvPpMSDtVQNLqRIA299nyR0rSpZlJZ5dp6X6DLPGvi-kExQ/exec?mode=grades">
             <span class="activity-index">Friday</span>
             <div><h3>Grade Check</h3><p>Enter your grades and weekly reflection.</p></div>
-            <span class="activity-arrow" aria-hidden="true">↗</span>
+            <span class="activity-arrow" aria-hidden="true">→</span>
           </a>
         </li>
       </ul>
@@ -814,6 +814,30 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
       cursor.setDate(cursor.getDate() + 1);
     }
   }
+
+  const schoolWeekday = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long', timeZone: 'America/Los_Angeles'
+  });
+  const weekdayLinks = new Map(Array.from(document.querySelectorAll('.activity-index'),
+    label => [label.textContent.trim(), label.closest('a')]));
+  const todayBadge = document.createElement('span');
+  todayBadge.className = 'today-badge';
+  todayBadge.textContent = 'Today';
+
+  function updateToday() {
+    const link = weekdayLinks.get(schoolWeekday.format(new Date()));
+    const previous = todayBadge.closest('a');
+    if (previous === link) return;
+    previous?.removeAttribute('aria-current');
+    todayBadge.remove();
+    if (link) {
+      link.setAttribute('aria-current', 'date');
+      link.querySelector('.activity-index').append(todayBadge);
+    }
+  }
+  updateToday();
+  setInterval(updateToday, 60000);
+  document.addEventListener('visibilitychange', updateToday);
 
   function renderHBWork() {
     document.getElementById('hb-work-title').textContent = siteContent.hbWork?.title || 'HB WORK';
