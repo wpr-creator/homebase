@@ -516,11 +516,12 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
         </li>
       </ul>
 </main>
+    <!-- Use first and last initials only for detention and free-tardy entries. -->
     <aside class="detention-notice" aria-labelledby="detention-title">
       <h2 class="detention-heading" id="detention-title">Detentions Due</h2>
       <section class="detention-type" aria-labelledby="regular-detention-title">
         <h3 id="regular-detention-title">20-Minute Detention</h3>
-        <ul class="detention-names" aria-label="Students with a 20-minute detention due"><li>A.</li></ul>
+        <ul class="detention-names" aria-label="Students with a 20-minute detention due"><li>A.D.</li></ul>
       </section>
       <section class="detention-type" aria-labelledby="wednesday-detention-title">
         <h3 id="wednesday-detention-title">Wednesday Detention</h3>
@@ -531,14 +532,8 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
         <p class="detention-empty">None currently assigned</p>
       </section>
       <section class="detention-type" aria-labelledby="free-tardy-title">
-        <h3 id="free-tardy-title">Free Tardy of the Month Used</h3>
-        <ul class="detention-names" id="free-tardy-names" aria-label="Students who have used their free tardy this month">
-          <li>A. <span class="tardy-detail">Dec. 2, Period 1B</span></li>
-          <li>E. <span class="tardy-detail">Dec. 3, Period 1A</span></li>
-          <li>Y. <span class="tardy-detail">Dec. 8, Period 3B</span></li>
-          <li>D. <span class="tardy-detail">Dec. 9, Period 1A</span></li>
-          <li>C. <span class="tardy-detail">Dec. 14, Period 3A</span></li>
-        </ul>
+        <h3 id="free-tardy-title">Free Tardy Used · January</h3>
+        <p class="detention-empty">None used yet</p>
       </section>
     </aside>
 </div></section>
