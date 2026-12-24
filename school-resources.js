@@ -1,4 +1,4 @@
-import {schoolClock,scheduleFor,minutes,clockLabel,dateLabel} from './bell-schedule.mjs';
+import {schoolClock,scheduleFor,minutes,clockLabel,dateLabel} from './bell-schedule.mjs?v=fast-schedule';
 const picker=document.getElementById('schedule-date');
 const tbody=document.getElementById('schedule-rows');
 const schedulePanel=document.querySelector('.native-schedule');
@@ -7,6 +7,7 @@ const dateError=document.getElementById('schedule-error');
 const shortDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 const rangeHint=`Choose a date from ${shortDate.format(new Date(picker.min))} through ${shortDate.format(new Date(picker.max))}, or select Today.`;
 let followToday=true;
+let lastPreview;
 let signature='';
 function render() {
   const now=schoolClock();
@@ -20,14 +21,16 @@ function render() {
     signature='';
     return;
   }
-  picker.removeAttribute('aria-invalid');
-  dateError.textContent='';
-  schedulePanel.hidden=false;
-  enlargeButton.disabled=false;
+  if(schedulePanel.hidden){
+    picker.removeAttribute('aria-invalid');
+    dateError.textContent='';
+    schedulePanel.hidden=false;
+    enlargeButton.disabled=false;
+  }
   const schedule=scheduleFor(selected);
   const live=selected===now.date;
   const active=live?schedule.rows.findIndex(([,start,end])=>now.minute>=minutes(start)&&now.minute<minutes(end)):-1;
-  const key=JSON.stringify([schedule,active,live]);
+  const key=`${selected}/${active}/${live}`;
   if(key===signature) return;
   signature=key;
   document.getElementById('schedule-date-label').textContent=(live?'':'Viewing · ')+dateLabel(selected);
@@ -52,6 +55,9 @@ function render() {
   note.classList.toggle('needs-confirmation',schedule.status==='pending');
 }
 function previewDate(){
+  // Native date pickers can emit both input and change for a single edit.
+  if (!followToday && picker.value === lastPreview) return;
+  lastPreview=picker.value;
   followToday=false;
   render();
 }

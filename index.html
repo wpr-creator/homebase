@@ -7,6 +7,7 @@
 <meta name="description" content="Mr. Rogers' Homebase for weekly check-ins and activities.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="bell-schedule.mjs?v=fast-schedule">
 <link rel="canonical" href="https://wpr-creator.github.io/homebase/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mr. Rogers' Homebase">
@@ -461,7 +462,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 }
 </style>
 <link rel="stylesheet" href="school-resources.css?v=20261215-clean">
-<script type="module" src="school-resources.js?v=date-recovery"></script>
+<script type="module" src="school-resources.js?v=fast-schedule"></script>
 <link rel="stylesheet" href="homepage.css?v=date-recovery">
 </head>
 <body class="hb-site" data-hb-page="home">
@@ -472,7 +473,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 <section class="hero"><p>O’Farrell Charter School / Class of 2029</p><h1>Mr. Rogers’<span>Homebase.</span></h1></section>
 <section class="week-panel" aria-labelledby="week-panel-title">
   <p class="week-eyebrow">O’Farrell · 2026–27</p>
-  <h2 id="week-panel-title">Today at Homebase</h2>
+  <h2 id="week-panel-title">Bell schedule</h2>
   <div class="schedule-tools"><label for="schedule-date">View date<input id="schedule-date" type="date" required aria-describedby="schedule-error" min="2026-08-04" max="2027-05-27"></label><button id="schedule-today" type="button">Today</button><button id="schedule-enlarge" type="button" aria-haspopup="dialog" aria-controls="schedule-dialog">Enlarge</button></div>
   <p id="schedule-error" role="alert"></p>
   <section class="native-schedule" aria-labelledby="schedule-title">
@@ -905,7 +906,19 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
     setAgendaFormEnabled();
   }
 
-  function openAdmin() {
+  // Only the editor uses the saved agenda and work settings.
+  let settingsReady;
+  let openingAdmin = false;
+  async function openAdmin() {
+    if (openingAdmin) return;
+    openingAdmin = true;
+    try {
+      settingsReady ??= loadSiteContent();
+      await settingsReady;
+      if (!openingAdmin) return;
+    } finally {
+      openingAdmin = false;
+    }
     const dateKey = iso(renderedAgendaDate);
     document.getElementById('admin-agenda-date').value = dateKey;
     loadAgendaForm(dateKey);
@@ -973,6 +986,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
   });
   document.getElementById('admin-overlay').addEventListener('click', event => { if (event.target.id === 'admin-overlay') closeAdmin(); });
   document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') openingAdmin = false;
     if (event.key === 'Escape' && !document.getElementById('admin-overlay').hidden) closeAdmin();
     if (!event.metaKey && !event.ctrlKey && !event.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
       devKeys = (devKeys + event.key.toLowerCase()).slice(-3);
@@ -982,10 +996,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
       }
     }
   });
-  renderHBWork();
-  renderAgenda(renderedAgendaDate);
   route();
-  loadSiteContent();
 })();
 </script>
 

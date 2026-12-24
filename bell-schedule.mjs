@@ -67,11 +67,12 @@ const luau = [
   ['Homebase','15:10','15:15'],['Luau','15:15','16:00']
 ];
 
-export function schoolClock(now = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US',{
+const pacificClock=new Intl.DateTimeFormat('en-US',{
     timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',
     hour:'2-digit',minute:'2-digit',hourCycle:'h23'
-  }).formatToParts(now).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+  });
+export function schoolClock(now = new Date()) {
+  const parts = Object.fromEntries(pacificClock.formatToParts(now).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
   return {date:`${parts.year}-${parts.month}-${parts.day}`,minute:Number(parts.hour)*60+Number(parts.minute)};
 }
 export function minutes(time) {const [h,m]=time.split(':').map(Number);return h*60+m;}
@@ -79,8 +80,9 @@ export function clockLabel(time) {
   const [h,m]=time.split(':').map(Number);
   return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;
 }
+const calendarLabel=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'});
 export function dateLabel(date) {
-  return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date(date+'T12:00:00Z'));
+  return calendarLabel.format(new Date(date+'T12:00:00Z'));
 }
 function result(date,title,rows=[],status='school',note='') {return {date,title,rows,status,note};}
 export function scheduleFor(date) {
