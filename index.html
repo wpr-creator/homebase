@@ -461,8 +461,8 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 }
 </style>
 <link rel="stylesheet" href="school-resources.css?v=20261215-clean">
-<script type="module" src="school-resources.js?v=20261215-native"></script>
-<link rel="stylesheet" href="homepage.css?v=weekday-cues">
+<script type="module" src="school-resources.js?v=date-recovery"></script>
+<link rel="stylesheet" href="homepage.css?v=date-recovery">
 </head>
 <body class="hb-site" data-hb-page="home">
 
@@ -473,7 +473,8 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 <section class="week-panel" aria-labelledby="week-panel-title">
   <p class="week-eyebrow">O’Farrell · 2026–27</p>
   <h2 id="week-panel-title">Today at Homebase</h2>
-  <div class="schedule-tools"><label for="schedule-date">View date<input id="schedule-date" type="date" min="2026-08-04" max="2027-05-27"></label><button id="schedule-today" type="button">Today</button><button id="schedule-enlarge" type="button" aria-haspopup="dialog" aria-controls="schedule-dialog">Enlarge</button></div>
+  <div class="schedule-tools"><label for="schedule-date">View date<input id="schedule-date" type="date" required aria-describedby="schedule-error" min="2026-08-04" max="2027-05-27"></label><button id="schedule-today" type="button">Today</button><button id="schedule-enlarge" type="button" aria-haspopup="dialog" aria-controls="schedule-dialog">Enlarge</button></div>
+  <p id="schedule-error" role="alert"></p>
   <section class="native-schedule" aria-labelledby="schedule-title">
     <p class="schedule-date-label" id="schedule-date-label"></p>
     <h3 id="schedule-title">Bell schedule</h3>
@@ -499,7 +500,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
         <li>
           <a class="activity-row" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwhg1P29K4xrwUvu7jn865F0V6jrGiGJu_sbNIXdyJEGV4ekasYqj5AlNXG8yoGZi6MCw/exec?day=tuesday&amp;grade=10&amp;view=display" target="_blank" rel="noopener">
             <span class="activity-index">Tuesday</span>
-            <div><h3>Homebase Slides</h3><p>Tuesday’s slides. Opens in a new tab.</p></div>
+            <div><h3>Homebase Slides</h3><p>Opens in a new tab.</p></div>
             <span class="activity-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -513,7 +514,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
         <li>
           <a class="activity-row" href="https://script.google.com/a/macros/ofarrellschool.org/s/AKfycbwhg1P29K4xrwUvu7jn865F0V6jrGiGJu_sbNIXdyJEGV4ekasYqj5AlNXG8yoGZi6MCw/exec?day=thursday&amp;grade=10&amp;view=display" target="_blank" rel="noopener">
             <span class="activity-index">Thursday</span>
-            <div><h3>Homebase Slides</h3><p>Thursday’s slides. Opens in a new tab.</p></div>
+            <div><h3>Homebase Slides</h3><p>Opens in a new tab.</p></div>
             <span class="activity-arrow" aria-hidden="true">↗</span>
           </a>
         </li>

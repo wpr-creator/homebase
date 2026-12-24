@@ -1,13 +1,29 @@
 import {schoolClock,scheduleFor,minutes,clockLabel,dateLabel} from './bell-schedule.mjs';
 const picker=document.getElementById('schedule-date');
 const tbody=document.getElementById('schedule-rows');
+const schedulePanel=document.querySelector('.native-schedule');
+const enlargeButton=document.getElementById('schedule-enlarge');
+const dateError=document.getElementById('schedule-error');
+const shortDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const rangeHint=`Choose a date from ${shortDate.format(new Date(picker.min))} through ${shortDate.format(new Date(picker.max))}, or select Today.`;
 let followToday=true;
 let signature='';
 function render() {
   const now=schoolClock();
   if(followToday) picker.value=now.date;
   const selected=picker.value;
-  if(!selected) return;
+  if(!selected || (!followToday && !picker.validity.valid)){
+    schedulePanel.hidden=true;
+    enlargeButton.disabled=true;
+    picker.setAttribute('aria-invalid','true');
+    if(!dateError.textContent) dateError.textContent=rangeHint;
+    signature='';
+    return;
+  }
+  picker.removeAttribute('aria-invalid');
+  dateError.textContent='';
+  schedulePanel.hidden=false;
+  enlargeButton.disabled=false;
   const schedule=scheduleFor(selected);
   const live=selected===now.date;
   const active=live?schedule.rows.findIndex(([,start,end])=>now.minute>=minutes(start)&&now.minute<minutes(end)):-1;
@@ -35,18 +51,21 @@ function render() {
   note.textContent=schedule.note;note.hidden=!schedule.note;
   note.classList.toggle('needs-confirmation',schedule.status==='pending');
 }
-picker.addEventListener('change',()=>{if(!picker.value||!picker.validity.valid)return;followToday=false;render();});
+function previewDate(){
+  followToday=false;
+  render();
+}
+picker.addEventListener('input',previewDate);
+picker.addEventListener('change',previewDate);
 document.getElementById('schedule-today').addEventListener('click',()=>{followToday=true;render();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
 setInterval(render,30000);
 render();
 
 // Move the live schedule into the modal so period updates continue unchanged.
-const schedulePanel=document.querySelector('.native-schedule');
 const scheduleHome=document.createComment('Bell schedule position');
 schedulePanel.before(scheduleHome);
 const scheduleDialog=document.getElementById('schedule-dialog');
-const enlargeButton=document.getElementById('schedule-enlarge');
 let previousOverflow='';
 enlargeButton.addEventListener('click',()=>{
   document.getElementById('schedule-dialog-content').append(schedulePanel);

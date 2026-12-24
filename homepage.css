@@ -111,3 +111,11 @@
   letter-spacing: normal;
   text-transform: none;
 }
+
+.hb-site .week-panel #schedule-error:not(:empty) {
+  margin-top: 14px;
+  color: #ffe3a1;
+  font: 600 16px/1.5 var(--font-body);
+}
+.hb-site .week-panel #schedule-date[aria-invalid="true"] { border-color: var(--gold); }
+.hb-site .week-panel #schedule-enlarge:disabled { opacity: .55; cursor: not-allowed; }
