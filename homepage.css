@@ -28,7 +28,8 @@
 .hb-site[data-hb-page='home'] .schedule-date-label{font-size:16px;color:#526174;margin-bottom:6px}
 .hb-site .native-schedule h3{font:700 25px/1.2 var(--font-body);letter-spacing:-.025em;margin-bottom:14px}
 .hb-site[data-hb-page='home'] .schedule-now{font:600 16px/1.5 var(--font-body);background:#fff6dc;color:#493500;padding:8px 12px;margin-bottom:12px}
-.hb-site .schedule-table{font:450 18px/1.45 var(--font-body)}
+.hb-site .schedule-table{font:450 18px/1.45 var(--font-body);font-variant-numeric:tabular-nums}
+.hb-site .schedule-table td{font-kerning:none}
 .hb-site .schedule-table thead{font:600 13px/1.5 var(--font-body);letter-spacing:.025em}
 .hb-site .schedule-table th,.hb-site .schedule-table td{padding:11px 8px}
 .hb-site .schedule-table th{font-weight:600}
