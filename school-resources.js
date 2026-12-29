@@ -9,8 +9,19 @@ const rangeHint=`Choose a date from ${shortDate.format(new Date(picker.min))} th
 let followToday=true;
 let lastPreview;
 let signature='';
+let timer, lastDay;
 function render() {
-  const now=schoolClock();
+  clearTimeout(timer);
+  if(document.hidden)return;
+  const instant=new Date();
+  const now=schoolClock(instant);
+  if(now.date!==lastDay)document.dispatchEvent(new Event('schooldaychange'));
+  lastDay=now.date;
+  // Check at each bell and at the next hour for midnight, DST and clock changes.
+  let wait=60-now.minute%60;
+  function wake(){
+    timer=setTimeout(render,wait*60000-instant.getSeconds()*1000-instant.getMilliseconds());
+  }
   if(followToday) picker.value=now.date;
   const selected=picker.value;
   if(!selected || (!followToday && !picker.validity.valid)){
@@ -19,7 +30,7 @@ function render() {
     picker.setAttribute('aria-invalid','true');
     if(!dateError.textContent) dateError.textContent=rangeHint;
     signature='';
-    return;
+    return wake();
   }
   if(schedulePanel.hidden){
     picker.removeAttribute('aria-invalid');
@@ -29,7 +40,14 @@ function render() {
   }
   const schedule=scheduleFor(selected);
   const live=selected===now.date;
-  const active=live?schedule.rows.findIndex(([,start,end])=>now.minute>=minutes(start)&&now.minute<minutes(end)):-1;
+  let active=-1;
+  if(live)schedule.rows.forEach(([,start,end],i)=>{
+    const from=minutes(start)-now.minute, to=minutes(end)-now.minute;
+    if(from<=0 && to>0 && active<0)active=i;
+    if(from>0)wait=Math.min(wait,from);
+    if(to>0)wait=Math.min(wait,to);
+  });
+  wake();
   const key=`${selected}/${active}/${live}`;
   if(key===signature) return;
   signature=key;
@@ -64,8 +82,7 @@ function previewDate(){
 picker.addEventListener('input',previewDate);
 picker.addEventListener('change',previewDate);
 document.getElementById('schedule-today').addEventListener('click',()=>{followToday=true;render();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
-setInterval(render,30000);
+document.addEventListener('visibilitychange',render);
 render();
 
 // Move the live schedule into the modal so period updates continue unchanged.
