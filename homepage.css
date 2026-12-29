@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap');
 /* Homebase: open student workspace, condensed masthead, navy daily schedule. */
 .hb-site[data-hb-page='home']{--font-heading:'Public Sans',Arial,sans-serif;--font-label:'Public Sans',Arial,sans-serif;background:#fcfdff;font-size:18px;line-height:1.5}
 .hb-site[data-hb-page='home'] :is(h1,h2,h3){font-family:var(--font-body);font-style:normal;letter-spacing:-.035em;font-weight:700;text-transform:none}

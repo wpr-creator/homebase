@@ -1,4 +1,4 @@
-import {schoolClock,scheduleFor,minutes,clockLabel,dateLabel} from './bell-schedule.mjs?v=fast-schedule';
+import {schoolClock,scheduleFor,minutes,clockLabel,dateLabel} from './bell-schedule.mjs?v=b72f7b318678';
 const picker=document.getElementById('schedule-date');
 const tbody=document.getElementById('schedule-rows');
 const schedulePanel=document.querySelector('.native-schedule');
