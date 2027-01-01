@@ -1,4 +1,4 @@
-/* Native school schedule: Newsreader headings, Public Sans body, Plex labels. */
+/* Native school schedule: Bree Serif headings, Atkinson Hyperlegible Next body, Plex labels. */
 .homepage-layout{max-width:1440px;margin:auto;padding:28px 4.5%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:'welcome school' 'desk school' 'reminders school';grid-template-rows:220px auto auto;gap:24px 5%;align-items:start}
 .homepage-layout .home-opening,.homepage-layout #home.section,.homepage-layout .home-content{display:contents}
 .homepage-layout .hero{grid-area:welcome;padding-top:12px}

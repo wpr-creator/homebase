@@ -1,14 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap');
+
 /* Homebase: open student workspace, condensed masthead, navy daily schedule. */
-.hb-site[data-hb-page='home']{--font-heading:'Public Sans',Arial,sans-serif;--font-label:'Public Sans',Arial,sans-serif;background:#fcfdff;font-size:18px;line-height:1.5}
+.hb-site[data-hb-page='home']{--font-heading:'Atkinson Hyperlegible Next',Arial,sans-serif;--font-label:'Atkinson Hyperlegible Next',Arial,sans-serif;background:#fcfdff;font-size:18px;line-height:1.5}
 .hb-site[data-hb-page='home'] :is(h1,h2,h3){font-family:var(--font-body);font-style:normal;letter-spacing:-.035em;font-weight:700;text-transform:none}
 .hb-site .homepage-layout{max-width:1480px;padding:36px 4%;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:'welcome school' 'desk school' 'reminders reminders';grid-template-rows:auto 1fr auto;gap:22px 64px}
 .hb-site .homepage-layout .hero{padding:0 0 8px}
 .hb-site .homepage-layout .hero p{font:600 14px/1.5 var(--font-body);letter-spacing:.02em;color:#526174;margin-bottom:12px;text-transform:none}
-.hb-site .homepage-layout .hero h1{font:600 clamp(48px,5.2vw,76px)/.94 'Barlow Condensed',Arial,sans-serif;letter-spacing:-.025em;color:var(--navy-dark)}
+.hb-site .homepage-layout .hero h1{font:400 clamp(36px,4.6vw,66px)/1.03 'Bree Serif',Arial,sans-serif;letter-spacing:-.025em;color:var(--navy-dark)}
 .hb-site .homepage-layout .hero h1 span{font:inherit;letter-spacing:inherit;color:var(--navy);margin:5px 0 0;display:block}
 .hb-site .homepage-layout .home-main{background:transparent;border:0;padding:14px 0 0}
-.hb-site .home-section-heading{font:600 25px/1.2 'Barlow Condensed',Arial,sans-serif;margin:0 0 18px;color:var(--navy-dark);letter-spacing:-.025em}
+.hb-site .home-section-heading{font:400 25px/1.2 'Bree Serif',Arial,sans-serif;margin:0 0 18px;color:var(--navy-dark);letter-spacing:-.025em}
 .hb-site .homepage-layout .activity-list{display:block;border:0}
 .hb-site .homepage-layout .activity-list li,.hb-site .homepage-layout .activity-list li:first-child,.hb-site .homepage-layout .activity-list li:last-child{padding:0;border:0;border-top:1px solid var(--line)}
 .hb-site .homepage-layout .activity-row,.hb-site .homepage-layout .activity-row:hover{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;min-height:112px;padding:18px 10px 18px 0;position:relative;transition:background .15s}
@@ -19,7 +19,7 @@
 .hb-site .activity-arrow{display:none}
 .hb-site .week-panel{background:var(--navy-dark);color:#fff;border:0;border-radius:22px;padding:28px 30px;min-width:0;box-shadow:0 14px 36px #10294618}
 .hb-site[data-hb-page='home'] .week-eyebrow{font:600 14px/1.5 var(--font-body);letter-spacing:0;text-transform:none;color:#526174;margin-bottom:5px}
-.hb-site .week-panel h2{font:600 34px/1.2 'Barlow Condensed',Arial,sans-serif;letter-spacing:-.035em;margin:0 0 20px}
+.hb-site .week-panel h2{font:400 34px/1.2 'Bree Serif',Arial,sans-serif;letter-spacing:-.035em;margin:0 0 20px}
 .hb-site .schedule-tools{gap:8px;padding-bottom:18px}
 .hb-site .schedule-tools label{font:500 14px/1.4 var(--font-body)}
 .hb-site .schedule-tools input{height:44px;font-size:16px;border-color:#aab9ca}
@@ -45,7 +45,7 @@
 .hb-site .homepage-layout .detention-notice .detention-empty{font:400 16px/1.5 var(--font-body)}
 .hb-site .homepage-layout #free-tardy-names .tardy-detail{font:400 14px/1.5 var(--font-body);color:#526174}
 .hb-site .homepage-layout #free-tardy-names{gap:10px 26px}
-.hb-site .schedule-dialog{--font-heading:'Public Sans',Arial,sans-serif;border-radius:6px}
+.hb-site .schedule-dialog{--font-heading:'Atkinson Hyperlegible Next',Arial,sans-serif;border-radius:6px}
 .hb-site .schedule-dialog .native-schedule h3{font-size:clamp(30px,5.4vh,58px)}
 .hb-site .schedule-dialog .schedule-table{font-size:clamp(20px,3.7vh,38px)}
 @media(min-width:1500px){.hb-site .homepage-layout{padding-top:48px}.hb-site .schedule-table{font-size:20px}}
@@ -81,9 +81,9 @@
 .hb-site .week-panel a{color:#fff}
 .hb-site .week-panel .week-label{color:#ffe3a1}
 .hb-site .week-panel a:hover{color:#ffe3a1}
-.hb-site .homepage-layout .detention-notice .detention-heading{font:600 30px/1.2 'Barlow Condensed',Arial,sans-serif}
+.hb-site .homepage-layout .detention-notice .detention-heading{font:400 30px/1.2 'Bree Serif',Arial,sans-serif}
 @media(max-width:1000px){.hb-site .homepage-layout .home-main{padding:12px 0 0}.hb-site .homepage-layout{gap:24px 32px}}
-@media(max-width:760px){.hb-site .homepage-layout .hero h1{font-size:58px}.hb-site .week-panel{border-radius:16px;padding:24px 18px}.hb-site .homepage-layout .detention-notice{padding:24px 0}}
+@media(max-width:760px){.hb-site .homepage-layout .hero h1{font-size:clamp(36px,11vw,54px)}.hb-site .week-panel{border-radius:16px;padding:24px 18px}.hb-site .homepage-layout .detention-notice{padding:24px 0}}
 
 .hb-site .week-panel .schedule-table tr.is-current th{border-left-color:var(--gold)}
 
@@ -120,3 +120,6 @@
 }
 .hb-site .week-panel #schedule-date[aria-invalid="true"] { border-color: var(--gold); }
 .hb-site .week-panel #schedule-enlarge:disabled { opacity: .55; cursor: not-allowed; }
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#week-panel-title:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
